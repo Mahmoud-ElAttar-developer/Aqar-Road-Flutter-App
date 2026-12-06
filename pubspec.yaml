@@ -60,9 +60,9 @@ flutter:
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  assets:
+    - assets/images/
+    - assets/icons/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -75,10 +75,50 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
+  fonts:
+    - family: CairoRegular
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+    - family: CairoMedium
+      fonts:
+        - asset: assets/fonts/Cairo-Medium.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+    - family: CairoSemiBold
+      fonts:
+        - asset: assets/fonts/Cairo-SemiBold.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+    - family: CairoBold
+      fonts:
+        - asset: assets/fonts/Cairo-Bold.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+    - family: CairoExtraBold
+      fonts:
+        - asset: assets/fonts/Cairo-ExtraBold.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+    - family: TajawalRegular
+      fonts:
+        - asset: assets/fonts/Tajawal-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+    - family: TajawalMedium
+      fonts:
+        - asset: assets/fonts/Tajawal-Medium.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+    - family: TajawalBold
+      fonts:
+        - asset: assets/fonts/Tajawal-Bold.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+    - family: TajawalExtraBold
+      fonts:
+        - asset: assets/fonts/Tajawal-ExtraBold.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro
