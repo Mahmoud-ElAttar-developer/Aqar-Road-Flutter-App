@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
-
 import 'core/localization/language_cubit.dart';
 import 'core/localization/language_state.dart';
+import 'core/widgets/test_screen.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async{
@@ -45,7 +45,7 @@ class MyApp extends StatelessWidget {
             localizationsDelegates:
             AppLocalizations.localizationsDelegates,
 
-            home: const MyHomePage(title: 'Flutter Demo Home Page'),
+            home: const TestScreen(),
           );
         },
       ),
