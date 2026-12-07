@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import 'core/di/injection_container.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
@@ -19,6 +22,8 @@ Future<void> main() async{
       ),
   );
 
+  await setupDependencies();
+
   runApp(const MyApp());
 }
 
@@ -29,7 +34,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => LanguageCubit(),
+      create: (_) => getIt<LanguageCubit>(),
       child: BlocBuilder<LanguageCubit, LanguageState>(
         builder: (context, state) {
           return MaterialApp(

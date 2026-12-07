@@ -1,12 +1,23 @@
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../localization/language_cubit.dart';
+import '../services/token_storage.dart';
 
 final getIt = GetIt.instance;
 
 /// Initializes all application dependencies.
 Future<void> setupDependencies() async {
-  // Core dependencies will be registered here.
+  // Register SharedPreferences.
+  final sharedPreferences = await SharedPreferences.getInstance();
 
-  // Data sources and repositories will be registered here.
+  getIt.registerSingleton<SharedPreferences>(sharedPreferences);
 
-  // Cubits and Blocs will be registered here.
+  // Register TokenStorage.
+  getIt.registerLazySingleton<TokenStorage>(
+    () => TokenStorage(getIt<SharedPreferences>()),
+  );
+
+  // Register LanguageCubit.
+  getIt.registerFactory<LanguageCubit>(() => LanguageCubit());
 }
