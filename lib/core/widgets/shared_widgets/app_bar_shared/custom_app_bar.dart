@@ -37,15 +37,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     return Directionality(
       textDirection: TextDirection.ltr,
       child: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: const Color(0xffF8F6F0),
         centerTitle: true,
-        automaticallyImplyLeading: false,
-        toolbarHeight: preferredSize.height,
-
-        leadingWidth: showGuest || (showNotifications && showMessages)
-            ? 100
-            : 56,
-
         leading: showNotifications || showMessages
             ? Row(
                 children: [
@@ -68,18 +61,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                       ),
                     ),
                 ],
-              )
-            : showGuest
-            ? TextButton(
-                onPressed: () {},
-                child: const Text(
-                  'تصفح كزائر',
-                  style: TextStyle(
-                    color: Color(0xFF6F643D),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
               )
             : showBackButton
             ? IconButton(
@@ -106,6 +87,19 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             : null,
 
         actions: [
+          if (showGuest)
+            TextButton(
+              onPressed: () {},
+              child: const Text(
+                'تصفح كزائر',
+                style: TextStyle(
+                  color: Color(0xFF6F643D),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+
           if (showLanguage)
             TextButton(
               onPressed: () {},
