@@ -35,7 +35,6 @@ class CustomCardShared extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
             CustomCardSlider(images: images),
             const SizedBox(height: 10),

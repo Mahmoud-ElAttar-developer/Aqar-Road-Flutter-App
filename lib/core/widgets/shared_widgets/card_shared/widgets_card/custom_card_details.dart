@@ -40,10 +40,9 @@ class CustomCardDetails extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontFamily: 'Cairo',
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: Colors.black,
+                    color: Color(0xff1C2638),
                   ),
                 ),
                 Row(
@@ -60,7 +59,6 @@ class CustomCardDetails extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontFamily: 'Cairo',
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: Color(0xFF5E5D5D),
@@ -101,22 +99,19 @@ class CustomCardDetails extends StatelessWidget {
             child: Text(
               '$price جنيه',
               style: const TextStyle(
-                fontFamily: 'Cairo',
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF6F643D),
+                color: Color(0xff6F643D),
               ),
             ),
           ),
 
           const SizedBox(height: 4),
-
           Align(
             alignment: Alignment.centerLeft,
             child: Text(
               savedTime,
               style: const TextStyle(
-                fontFamily: 'Cairo',
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: Color(0xFF74777F),
