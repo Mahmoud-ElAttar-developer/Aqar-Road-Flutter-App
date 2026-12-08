@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import 'core/di/injection_container.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
@@ -7,17 +10,16 @@ import 'core/localization/language_cubit.dart';
 import 'core/localization/language_state.dart';
 import 'l10n/app_localizations.dart';
 
-Future<void> main() async{
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  final storageDirectory =
-  await getApplicationDocumentsDirectory();
+  final storageDirectory = await getApplicationDocumentsDirectory();
 
   HydratedBloc.storage = await HydratedStorage.build(
-      storageDirectory: HydratedStorageDirectory(
-          storageDirectory.path,
-      ),
+    storageDirectory: HydratedStorageDirectory(storageDirectory.path),
   );
+
+  await setupDependencies();
 
   runApp(const MyApp());
 }
@@ -29,7 +31,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => LanguageCubit(),
+      create: (_) => getIt<LanguageCubit>(),
       child: BlocBuilder<LanguageCubit, LanguageState>(
         builder: (context, state) {
           return MaterialApp(
@@ -37,19 +39,15 @@ class MyApp extends StatelessWidget {
 
             locale: state.locale,
 
-            supportedLocales: const [
-              Locale('ar'),
-              Locale('en'),
-            ],
+            supportedLocales: const [Locale('ar'), Locale('en')],
 
-            localizationsDelegates:
-            AppLocalizations.localizationsDelegates,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
 
             home: const MyHomePage(title: 'Flutter Demo Home Page'),
           );
         },
       ),
-    );;
+    );
   }
 }
 
