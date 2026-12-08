@@ -1,0 +1,171 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+
+class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final String? title; // عنوان الصفحة
+  final bool showLogo; // إظهار اللوجو
+  final bool showBackButton; // إظهار زر الرجوع
+  final bool showGuest; // إظهار تصفح كزائر
+  final bool showLanguage; // إظهار اللغة
+  final bool showFilter; // إظهار الفلتر
+  final bool showSupport; // إظهار الدعم
+  final bool showShare; // إظهار المشاركة
+  final bool showNotifications; // إظهار الإشعارات
+  final bool showMessages; // إظهار الرسائل
+  final bool showProfile; // إظهار الحساب الشخصي
+
+  const CustomAppBar({
+    super.key,
+    this.title,
+    this.showLogo = false,
+    this.showBackButton = false,
+    this.showGuest = false,
+    this.showLanguage = false,
+    this.showFilter = false,
+    this.showSupport = false,
+    this.showShare = false,
+    this.showNotifications = false,
+    this.showMessages = false,
+    this.showProfile = false,
+  });
+
+  @override
+  Size get preferredSize => Size.fromHeight(showSupport ? 70 : kToolbarHeight);
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: AppBar(
+        backgroundColor: const Color(0xffF8F6F0),
+        centerTitle: true,
+        leading: showNotifications || showMessages
+            ? Row(
+                children: [
+                  if (showNotifications)
+                    IconButton(
+                      onPressed: () {},
+                      icon: SvgPicture.asset(
+                        'assets/images/notifications_icon.svg',
+                        width: 20,
+                        height: 20,
+                      ),
+                    ),
+                  if (showMessages)
+                    IconButton(
+                      onPressed: () {},
+                      icon: SvgPicture.asset(
+                        'assets/images/massage_icon.svg',
+                        width: 20,
+                        height: 20,
+                      ),
+                    ),
+                ],
+              )
+            : showBackButton
+            ? IconButton(
+                onPressed: () => Navigator.maybePop(context),
+                icon: const Icon(
+                  Icons.arrow_back_ios_new,
+                  color: Color(0xFF1C2638),
+                  size: 24,
+                ),
+              )
+            : null,
+
+        title: showLogo
+            ? SvgPicture.asset('assets/images/logo_icon.svg',
+          width: 55,
+                height: 55,
+              )
+            : title != null
+            ? Text(
+                title!,
+                style: const TextStyle(
+                  color: Color(0xFF1C2638),
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
+                ),
+              )
+            : null,
+
+        actions: [
+          if (showGuest)
+            TextButton(
+              onPressed: () {},
+              child: const Text(
+                'تصفح كزائر',
+                style: TextStyle(
+                  color: Color(0xFF6F643D),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+
+          if (showLanguage)
+            TextButton(
+              onPressed: () {},
+              child: const Text(
+                'EN',
+                style: TextStyle(
+                  color: Color(0xFF1C2638),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+
+          if (showFilter)
+            IconButton(
+              onPressed: () {},
+              icon: SvgPicture.asset(
+                'assets/images/filter_icon.svg',
+                width: 20,
+                height: 20,
+              ),
+            ),
+
+          if (showSupport)
+            TextButton(
+              onPressed: () {},
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SvgPicture.asset(
+                    'assets/images/support_icon.svg',
+                    width: 20,
+                    height: 20,
+                  ),
+                  const Text(
+                    'دعم',
+                    style: TextStyle(color: Color(0xFF666666), fontSize: 14),
+                  ),
+                ],
+              ),
+            ),
+
+          if (showShare)
+            IconButton(
+              onPressed: () {},
+              icon: SvgPicture.asset(
+                'assets/images/share_icon.svg',
+                width: 20,
+                height: 20,
+              ),
+            ),
+
+          if (showProfile)
+            IconButton(
+              onPressed: () {},
+              icon: const Icon(
+                Icons.account_circle_outlined,
+                color: Color(0xFF1C2638),
+                size: 30,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
