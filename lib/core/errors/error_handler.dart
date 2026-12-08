@@ -1,53 +1,61 @@
+import 'package:dio/dio.dart';
+
 import 'failures.dart';
 
 class ErrorHandler {
   ErrorHandler._();
 
-  // Handles general application errors.
+  // Handles application and network errors.
   static Failure handle(Object error) {
+    if (error is DioException) {
+      return _handleDioException(error);
+    }
+
     if (error is FormatException) {
-      return const ServerFailure(
-        'The server returned data in an invalid format.',
+      return const Failure(
+        message: 'The server returned data in an invalid format.',
       );
     }
 
-    return const UnknownFailure();
+    return const Failure(message: 'An unexpected error occurred.');
   }
 
-  // Handles API errors using HTTP status codes.
-  static Failure handleApiError(int? statusCode, [Object? responseData]) {
-    final message = _extractMessage(responseData);
+  // Handles Dio exceptions based on their type.
+  static Failure _handleDioException(DioException exception) {
+    final responseMessage = _extractMessage(exception.response?.data);
 
-    switch (statusCode) {
-      case 400:
-      case 422:
-        return ValidationFailure(message ?? 'Invalid input data.');
+    String message;
 
-      case 401:
-        return UnauthorizedFailure(message ?? 'You are not authorized.');
+    switch (exception.type) {
+      case DioExceptionType.connectionTimeout:
+      case DioExceptionType.sendTimeout:
+      case DioExceptionType.receiveTimeout:
+      case DioExceptionType.transformTimeout:
+        message = 'The request timed out.';
+        break;
 
-      case 403:
-        return ForbiddenFailure(
-          message ?? 'Access to this resource is forbidden.',
-        );
+      case DioExceptionType.connectionError:
+        message = 'Please check your internet connection.';
+        break;
 
-      case 404:
-        return NotFoundFailure(
-          message ?? 'The requested resource was not found.',
-        );
+      case DioExceptionType.badResponse:
+        message = responseMessage ?? 'Server error occurred.';
+        break;
 
-      case 408:
-      case 504:
-        return TimeoutFailure(message ?? 'The request timed out.');
+      case DioExceptionType.cancel:
+        message = 'The request was cancelled.';
+        break;
 
-      case 500:
-      case 502:
-      case 503:
-        return ServerFailure(message ?? 'Server error occurred.');
+      case DioExceptionType.badCertificate:
+        message = 'A secure connection could not be established.';
+        break;
 
-      default:
-        return UnknownFailure(message ?? 'An unexpected error occurred.');
+      case DioExceptionType.unknown:
+        message = exception.message ?? 'An unexpected error occurred.';
+        break;
     }
+
+    return Failure(message: message, dioException: exception);
   }
 
   // Extracts an error message from the API response.
