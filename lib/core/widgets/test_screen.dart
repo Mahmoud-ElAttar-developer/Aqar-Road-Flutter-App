@@ -10,7 +10,7 @@ class TestScreen extends StatelessWidget {
     return Scaffold(
       appBar: CustomAppBar(
         showBackButton: true,
-        title: 'المفضلة',
+        showLogo: true,
         showFilter: true,
       ),
       body: SafeArea(

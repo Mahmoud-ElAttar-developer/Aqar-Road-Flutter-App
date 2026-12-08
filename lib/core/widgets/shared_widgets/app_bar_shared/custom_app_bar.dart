@@ -74,7 +74,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             : null,
 
         title: showLogo
-            ? Image.asset('assets/images/logo_icon.png')
+            ? SvgPicture.asset('assets/images/logo_icon.svg',
+          width: 55,
+                height: 55,
+              )
             : title != null
             ? Text(
                 title!,
