@@ -9,20 +9,14 @@ class CustomCardSlider extends StatefulWidget {
   final List<String> images;
 
   const CustomCardSlider({super.key, required this.images});
-
   @override
   State<CustomCardSlider> createState() => _CustomCardSliderState();
 }
-
 class _CustomCardSliderState extends State<CustomCardSlider> {
   int currentIndex = 0;
 
   @override
   Widget build(BuildContext context) {
-    if (widget.images.isEmpty) {
-      return const SizedBox.shrink();
-    }
-
     return Stack(
       alignment: Alignment.bottomCenter,
       children: [
@@ -39,6 +33,7 @@ class _CustomCardSliderState extends State<CustomCardSlider> {
             aspectRatio: 356 / 260,
             viewportFraction: 1,
             autoPlay: true,
+            autoPlayInterval: const Duration(seconds: 5),
             onPageChanged: (index, reason) {
               setState(() {
                 currentIndex = index;

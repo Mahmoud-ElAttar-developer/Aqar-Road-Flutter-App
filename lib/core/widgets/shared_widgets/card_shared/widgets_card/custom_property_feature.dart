@@ -25,7 +25,6 @@ class CustomPropertyFeature extends StatelessWidget {
         Text(
           text,
           style: const TextStyle(
-            fontFamily: 'Cairo',
             fontSize: 14,
             fontWeight: FontWeight.w600,
             color: Color(0xFF1C2638),

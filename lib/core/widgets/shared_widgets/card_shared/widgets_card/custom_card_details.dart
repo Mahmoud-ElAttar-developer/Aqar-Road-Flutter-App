@@ -37,8 +37,6 @@ class CustomCardDetails extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -57,7 +55,6 @@ class CustomCardDetails extends StatelessWidget {
                       child: Text(
                         location,
                         maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -75,7 +72,6 @@ class CustomCardDetails extends StatelessWidget {
 
           Wrap(
             spacing: 14,
-            runSpacing: 4,
             children: [
               CustomPropertyFeature(
                 iconPath: 'assets/images/bathroom.svg',
