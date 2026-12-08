@@ -1,76 +1,128 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'package:real_estate_app/core/errors/error_handler.dart';
 import 'package:real_estate_app/core/errors/failures.dart';
 
 void main() {
   group('ErrorHandler', () {
     group('handle()', () {
-      test('should return ServerFailure for FormatException', () {
+      test('should return Failure for FormatException', () {
         final result = ErrorHandler.handle(const FormatException());
 
-        expect(result, isA<ServerFailure>());
+        expect(result, isA<Failure>());
         expect(
           result.message,
           'The server returned data in an invalid format.',
         );
       });
 
-      test('should return UnknownFailure for unknown errors', () {
+      test('should return Failure for unknown errors', () {
         final result = ErrorHandler.handle(Exception('Unexpected error'));
 
-        expect(result, isA<UnknownFailure>());
-      });
-    });
-
-    group('handleApiError()', () {
-      test('should return UnauthorizedFailure for 401', () {
-        final result = ErrorHandler.handleApiError(401);
-
-        expect(result, isA<UnauthorizedFailure>());
+        expect(result, isA<Failure>());
+        expect(result.message, 'An unexpected error occurred.');
       });
 
-      test('should return ForbiddenFailure for 403', () {
-        final result = ErrorHandler.handleApiError(403);
+      test('should handle connection timeout', () {
+        final exception = DioException(
+          requestOptions: RequestOptions(path: '/'),
+          type: DioExceptionType.connectionTimeout,
+        );
 
-        expect(result, isA<ForbiddenFailure>());
+        final result = ErrorHandler.handle(exception);
+
+        expect(result.message, 'The request timed out.');
+        expect(result.dioException, same(exception));
       });
 
-      test('should return NotFoundFailure for 404', () {
-        final result = ErrorHandler.handleApiError(404);
+      test('should handle transform timeout', () {
+        final exception = DioException(
+          requestOptions: RequestOptions(path: '/'),
+          type: DioExceptionType.transformTimeout,
+        );
 
-        expect(result, isA<NotFoundFailure>());
+        final result = ErrorHandler.handle(exception);
+
+        expect(result.message, 'The request timed out.');
       });
 
-      test('should return TimeoutFailure for 408', () {
-        final result = ErrorHandler.handleApiError(408);
+      test('should handle connection error', () {
+        final exception = DioException(
+          requestOptions: RequestOptions(path: '/'),
+          type: DioExceptionType.connectionError,
+        );
 
-        expect(result, isA<TimeoutFailure>());
+        final result = ErrorHandler.handle(exception);
+
+        expect(result.message, 'Please check your internet connection.');
       });
 
-      test('should return ServerFailure for 500', () {
-        final result = ErrorHandler.handleApiError(500);
+      test('should handle cancelled request', () {
+        final exception = DioException(
+          requestOptions: RequestOptions(path: '/'),
+          type: DioExceptionType.cancel,
+        );
 
-        expect(result, isA<ServerFailure>());
+        final result = ErrorHandler.handle(exception);
+
+        expect(result.message, 'The request was cancelled.');
       });
 
-      test('should return UnknownFailure for unknown status codes', () {
-        final result = ErrorHandler.handleApiError(418);
+      test('should extract message from server response', () {
+        final exception = DioException(
+          requestOptions: RequestOptions(path: '/'),
+          type: DioExceptionType.badResponse,
+          response: Response(
+            requestOptions: RequestOptions(path: '/'),
+            statusCode: 401,
+            data: {'message': 'Session expired'},
+          ),
+        );
 
-        expect(result, isA<UnknownFailure>());
-      });
-
-      test('should extract message from API response', () {
-        final result = ErrorHandler.handleApiError(401, {
-          'message': 'Session expired',
-        });
+        final result = ErrorHandler.handle(exception);
 
         expect(result.message, 'Session expired');
+        expect(result.dioException, same(exception));
       });
 
       test('should use default message when response has no message', () {
-        final result = ErrorHandler.handleApiError(401);
+        final exception = DioException(
+          requestOptions: RequestOptions(path: '/'),
+          type: DioExceptionType.badResponse,
+          response: Response(
+            requestOptions: RequestOptions(path: '/'),
+            statusCode: 500,
+            data: {},
+          ),
+        );
 
-        expect(result.message, 'You are not authorized.');
+        final result = ErrorHandler.handle(exception);
+
+        expect(result.message, 'Server error occurred.');
+      });
+
+      test('should handle bad certificate', () {
+        final exception = DioException(
+          requestOptions: RequestOptions(path: '/'),
+          type: DioExceptionType.badCertificate,
+        );
+
+        final result = ErrorHandler.handle(exception);
+
+        expect(result.message, 'A secure connection could not be established.');
+      });
+
+      test('should handle unknown DioException', () {
+        final exception = DioException(
+          requestOptions: RequestOptions(path: '/'),
+          type: DioExceptionType.unknown,
+          message: 'Unexpected Dio error',
+        );
+
+        final result = ErrorHandler.handle(exception);
+
+        expect(result.message, 'Unexpected Dio error');
       });
     });
   });
