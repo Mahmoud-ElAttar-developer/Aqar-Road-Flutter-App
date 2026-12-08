@@ -10,16 +10,13 @@ import 'core/localization/language_cubit.dart';
 import 'core/localization/language_state.dart';
 import 'l10n/app_localizations.dart';
 
-Future<void> main() async{
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  final storageDirectory =
-  await getApplicationDocumentsDirectory();
+  final storageDirectory = await getApplicationDocumentsDirectory();
 
   HydratedBloc.storage = await HydratedStorage.build(
-      storageDirectory: HydratedStorageDirectory(
-          storageDirectory.path,
-      ),
+    storageDirectory: HydratedStorageDirectory(storageDirectory.path),
   );
 
   await setupDependencies();
@@ -42,19 +39,15 @@ class MyApp extends StatelessWidget {
 
             locale: state.locale,
 
-            supportedLocales: const [
-              Locale('ar'),
-              Locale('en'),
-            ],
+            supportedLocales: const [Locale('ar'), Locale('en')],
 
-            localizationsDelegates:
-            AppLocalizations.localizationsDelegates,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
 
             home: const MyHomePage(title: 'Flutter Demo Home Page'),
           );
         },
       ),
-    );;
+    );
   }
 }
 
