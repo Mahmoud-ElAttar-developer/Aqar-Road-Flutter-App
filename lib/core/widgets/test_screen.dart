@@ -18,11 +18,10 @@ class TestScreen extends StatelessWidget {
           itemCount: 3,
           itemBuilder: (context, index) {
             return CustomCardShared(
-              images: const [
-                'assets/images/property_1.png',
-                'assets/images/property_2.png',
-                'assets/images/property_3.png',
-                'assets/images/property_4.png',
+              images:  [
+                'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800',
+                'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800',
+                'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800',
               ],
               title: 'فيلا في القاهرة الجديدة',
               location: 'القاهرة الجديدة',

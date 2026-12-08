@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'custom_card_slider.dart';
-import 'custom_card_details.dart';
+import 'widgets_card/custom_card_slider.dart';
+import 'widgets_card/custom_card_details.dart';
 
 class CustomCardShared extends StatelessWidget {
   final List<String> images;

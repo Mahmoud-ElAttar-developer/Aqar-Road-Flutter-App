@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import 'custom_property_feature.dart';
 
 class CustomCardDetails extends StatelessWidget {
   final String title;
@@ -27,7 +30,6 @@ class CustomCardDetails extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // عنوان العقار والموقع
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Column(
@@ -44,17 +46,14 @@ class CustomCardDetails extends StatelessWidget {
                     color: Colors.black,
                   ),
                 ),
-
                 Row(
                   children: [
-                    const Icon(
-                      Icons.location_on_outlined,
-                      color: Color(0xFF6F643D),
-                      size: 24,
+                    SvgPicture.asset(
+                      'assets/images/location.svg',
+                      width: 24,
+                      height: 24,
                     ),
-
                     const SizedBox(width: 2),
-
                     Expanded(
                       child: Text(
                         location,
@@ -76,31 +75,27 @@ class CustomCardDetails extends StatelessWidget {
 
           const SizedBox(height: 4),
 
-          // مواصفات العقار
           Wrap(
             spacing: 14,
             runSpacing: 4,
             children: [
-              buildFeature(
-                Icons.bathtub_outlined,
-                '$bathrooms حمام',
+              CustomPropertyFeature(
+                iconPath: 'assets/images/bathroom.svg',
+                text: '$bathrooms حمام',
               ),
-
-              buildFeature(
-                Icons.bed_outlined,
-                '$bedrooms غرف',
+              CustomPropertyFeature(
+                iconPath: 'assets/images/bedroom.svg',
+                text: '$bedrooms غرف',
               ),
-
-              buildFeature(
-                Icons.aspect_ratio,
-                '${area.toStringAsFixed(0)} م²',
+              CustomPropertyFeature(
+                iconPath: 'assets/images/area.svg',
+                text: '$area م2',
               ),
             ],
           ),
 
           const SizedBox(height: 4),
 
-          // سعر العقار
           Align(
             alignment: Alignment.centerLeft,
             child: Text(
@@ -116,7 +111,6 @@ class CustomCardDetails extends StatelessWidget {
 
           const SizedBox(height: 4),
 
-          // وقت حفظ العقار
           Align(
             alignment: Alignment.centerLeft,
             child: Text(
@@ -131,32 +125,6 @@ class CustomCardDetails extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  // تصميم مشترك لمواصفات العقار
-  Widget buildFeature(IconData icon, String text) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          icon,
-          size: 24,
-          color: const Color(0xFF6F643D),
-        ),
-
-        const SizedBox(width: 4),
-
-        Text(
-          text,
-          style: const TextStyle(
-            fontFamily: 'Cairo',
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF1C2638),
-          ),
-        ),
-      ],
     );
   }
 }

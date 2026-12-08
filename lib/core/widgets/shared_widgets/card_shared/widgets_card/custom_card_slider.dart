@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
-import '../property_status/custom_property_status.dart';
+import '../../property_status/custom_property_status.dart';
 import 'custom_card_image.dart';
 
 class CustomCardSlider extends StatefulWidget {
@@ -29,7 +29,11 @@ class _CustomCardSliderState extends State<CustomCardSlider> {
         CarouselSlider.builder(
           itemCount: widget.images.length,
           itemBuilder: (context, index, realIndex) {
-            return CustomCardImage(image: widget.images[index]);
+            return CustomCardImage(
+              image: widget.images[index],
+              width: double.infinity,
+              height: double.infinity,
+            );
           },
           options: CarouselOptions(
             aspectRatio: 356 / 260,
