@@ -8,90 +8,38 @@ import 'package:real_estate_app/features/search/presentation/widgets/filter_bott
 import 'package:real_estate_app/features/search/presentation/widgets/search_result_card.dart';
 import 'package:real_estate_app/features/search/presentation/widgets/sort_bottom_sheet.dart';
 
-class SearchView extends StatefulWidget {
+class SearchView extends StatelessWidget {
   const SearchView({super.key});
 
-  @override
-  State<SearchView> createState() => _SearchViewState();
-}
-
-class _SearchViewState extends State<SearchView> {
-  final TextEditingController _searchController = TextEditingController();
-  String currentSort = 'الأحدث إضافة';
-  Map<String, String?> activeFilters = {};
-
-  final List<Map<String, dynamic>> allProperties = [
+  static const List<Map<String, dynamic>> _dummyProperties = [
     {
       'title': 'كمبوند بادية - بالم هيلز',
       'location': '6 أكتوبر، الجيزة',
-      'city': '6 أكتوبر',
       'price': '15,450,000',
-      'numericPrice': 15450000,
       'area': 320,
       'rooms': 5,
       'baths': 3,
-      'type': 'فيلا',
     },
     {
       'title': 'ماونتن فيو أي سيتي',
       'location': 'التجمع الخامس، القاهرة الجديدة',
-      'city': 'القاهرة الجديدة',
       'price': '8,200,000',
-      'numericPrice': 8200000,
       'area': 185,
       'rooms': 3,
       'baths': 2,
-      'type': 'شقة',
     },
     {
       'title': 'سوديك إيست',
       'location': 'هليوبوليس الجديدة، القاهرة',
-      'city': 'القاهرة الجديدة',
       'price': '11,900,000',
-      'numericPrice': 11900000,
       'area': 240,
       'rooms': 4,
       'baths': 3,
-      'type': 'دوبلكس',
     },
   ];
 
-  List<Map<String, dynamic>> get filteredProperties {
-    final query = _searchController.text.trim();
-    var list = allProperties.where((item) {
-      final matchesQuery = query.isEmpty ||
-          item['title'].toString().contains(query) ||
-          item['location'].toString().contains(query);
-      final matchesType = activeFilters['propertyType'] == null ||
-          item['type'] == activeFilters['propertyType'];
-      final matchesCity = activeFilters['city'] == null ||
-          activeFilters['city'] == 'كل المدن' ||
-          item['city'] == activeFilters['city'];
-      return matchesQuery && matchesType && matchesCity;
-    }).toList();
-
-    if (currentSort == 'السعر: من الأقل إلى الأعلى') {
-      list.sort((a, b) => a['numericPrice'].compareTo(b['numericPrice']));
-    } else if (currentSort == 'السعر: من الأعلى إلى الأقل') {
-      list.sort((a, b) => b['numericPrice'].compareTo(a['numericPrice']));
-    } else if (currentSort == 'المساحة: من الأكبر إلى الأصغر') {
-      list.sort((a, b) => b['area'].compareTo(a['area']));
-    }
-    return list;
-  }
-
-  
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
-    final results = filteredProperties;
-
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -110,7 +58,7 @@ class _SearchViewState extends State<SearchView> {
             Row(
               children: [
                 GestureDetector(
-                  onTap: _openFilterSheet,
+                  onTap: () => _openFilterSheet(context),
                   child: Container(
                     height: 46.h,
                     width: 46.w,
@@ -123,7 +71,7 @@ class _SearchViewState extends State<SearchView> {
                 ),
                 SizedBox(width: AppSpacing.s8),
                 GestureDetector(
-                  onTap: _openSortSheet,
+                  onTap: () => _openSortSheet(context),
                   child: Container(
                     height: 46.h,
                     width: 46.w,
@@ -131,22 +79,32 @@ class _SearchViewState extends State<SearchView> {
                       color: AppColors.lightBlue,
                       borderRadius: BorderRadius.circular(12.r),
                     ),
-                    child: Icon(Icons.swap_vert, color: AppColors.normalBlue, size: 22.sp),
+                    child: Icon(
+                      Icons.swap_vert,
+                      color: AppColors.normalBlue,
+                      size: 22.sp,
+                    ),
                   ),
                 ),
                 SizedBox(width: AppSpacing.s8),
                 Expanded(
                   child: TextField(
-                    controller: _searchController,
                     textAlign: TextAlign.right,
-                    onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
                       hintText: 'ابحث عن كمبوند أو مدينة...',
-                      hintStyle: AppTextStyles.cairoFont10SecondaryMediumW500(fontSize: 12),
-                      prefixIcon: Icon(Icons.search, color: AppColors.colorTextSecondary, size: 20.sp),
+                      hintStyle: AppTextStyles.cairoFont10SecondaryMediumW500(
+                        fontSize: 12,
+                      ),
+                      prefixIcon: Icon(
+                        Icons.search,
+                        color: AppColors.colorTextSecondary,
+                        size: 20.sp,
+                      ),
                       filled: true,
                       fillColor: AppColors.lightGrey.withValues(alpha: 0.6),
-                      contentPadding: EdgeInsets.symmetric(horizontal: AppSpacing.s12),
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: AppSpacing.s12,
+                      ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12.r),
                         borderSide: BorderSide.none,
@@ -161,34 +119,29 @@ class _SearchViewState extends State<SearchView> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  currentSort,
+                  'الأحدث إضافة',
                   style: AppTextStyles.cairoFont12DarkGoldHoverSemiBoldW600(),
                 ),
                 Text(
-                  'النتائج المتاحة (${results.length})',
+                  'النتائج المتاحة (${_dummyProperties.length})',
                   style: AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(),
                 ),
               ],
             ),
             SizedBox(height: AppSpacing.v12),
             Expanded(
-              child: results.isEmpty
-                  ? CustomEmptyState(
+              child: _dummyProperties.isEmpty
+                  ? const CustomEmptyState(
                       icon: Icons.search_off_rounded,
                       title: 'لا توجد عقارات مطابقة',
                       description: 'جرب تغيير كلمات البحث أو إعادة ضبط الفلاتر لعرض خيارات أكثر.',
-                      actionLabel: 'إعادة ضبط الفلاتر',
-                      onAction: () {
-                        setState(() {
-                          _searchController.clear();
-                          activeFilters.clear();
-                        });
-                      },
                     )
                   : ListView.builder(
-                      itemCount: results.length,
+                      itemCount: _dummyProperties.length,
                       itemBuilder: (context, index) {
-                        return SearchResultCard(property: results[index]);
+                        return SearchResultCard(
+                          property: _dummyProperties[index],
+                        );
                       },
                     ),
             ),
@@ -197,29 +150,22 @@ class _SearchViewState extends State<SearchView> {
       ),
     );
   }
-  void _openFilterSheet() {
+
+  void _openFilterSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => FilterBottomSheet(
-        onApplyFilters: (filters) {
-          setState(() => activeFilters = filters);
-        },
-      ),
+      builder: (_) => FilterBottomSheet(onApplyFilters: (_) {}),
     );
   }
 
-  void _openSortSheet() {
+  void _openSortSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
-      builder: (_) => SortBottomSheet(
-        currentSort: currentSort,
-        onSelectSort: (selected) {
-          setState(() => currentSort = selected);
-        },
-      ),
+      builder: (_) =>
+          SortBottomSheet(currentSort: 'الأحدث إضافة', onSelectSort: (_) {}),
     );
   }
 }
