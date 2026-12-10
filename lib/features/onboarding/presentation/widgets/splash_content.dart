@@ -17,33 +17,45 @@ class SplashContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox.expand(
-      child: ColoredBox(
-        color: AppColors.darkerBlue,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Container(
-              width: circleDiameter,
-              height: circleDiameter,
-              decoration: const BoxDecoration(
-                color: AppColors.splashBG,
-                shape: BoxShape.circle,
-              ),
-            ),
-            Opacity(
-              opacity: logoOpacity,
-              child: Transform.scale(
-                scale: logoScale,
-                child: Image.asset(
-                  'assets/images/logo.png',
-                  width: 180,
-                  height: 180,
-                  fit: BoxFit.contain,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final screenWidth = constraints.maxWidth;
+          final screenHeight = constraints.maxHeight;
+
+          return ColoredBox(
+            color: AppColors.darkerBlue,
+            child: Stack(
+              alignment: Alignment.center,
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(
+                  left: (screenWidth - circleDiameter) / 2,
+                  top: (screenHeight - circleDiameter) / 2,
+                  width: circleDiameter,
+                  height: circleDiameter,
+                  child: const DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: AppColors.splashBG,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
                 ),
-              ),
+                Opacity(
+                  opacity: logoOpacity,
+                  child: Transform.scale(
+                    scale: logoScale,
+                    child: Image.asset(
+                      'assets/images/logo.png',
+                      width: 180,
+                      height: 180,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

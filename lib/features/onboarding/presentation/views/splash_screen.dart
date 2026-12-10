@@ -84,10 +84,13 @@ class _SplashScreenState extends State<SplashScreen>
     return Scaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          final maxDiameter = math.sqrt(
-            math.pow(constraints.maxWidth, 2) +
-                math.pow(constraints.maxHeight, 2),
-          );
+          final maxDiameter =
+              2 *
+              math.sqrt(
+                math.pow(constraints.maxWidth / 2, 2) +
+                    math.pow(constraints.maxHeight / 2, 2),
+              ) *
+              1.5;
 
           return AnimatedBuilder(
             animation: Listenable.merge([
