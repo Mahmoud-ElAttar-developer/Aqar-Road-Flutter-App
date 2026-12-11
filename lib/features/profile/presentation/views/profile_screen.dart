@@ -4,8 +4,8 @@ import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custo
 import 'package:real_estate_app/features/profile/presentation/widgets/profile_section_account.dart';
 import 'package:real_estate_app/features/profile/presentation/widgets/profile_section_preferences.dart';
 import 'package:real_estate_app/features/profile/presentation/widgets/user_profile_card.dart';
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_font_family.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font_family.dart';
 
 
 class ProfileScreen extends StatelessWidget {

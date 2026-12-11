@@ -11,7 +11,7 @@ import 'core/di/injection_container.dart';
 import 'core/localization/language_cubit.dart';
 import 'core/localization/language_state.dart';
 import 'features/onboarding/presentation/views/splash_screen.dart';
-import 'features/profile/profile_screen.dart';
+import 'features/profile/presentation/views/profile_screen.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
