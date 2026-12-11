@@ -7,7 +7,7 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
 import 'core/localization/language_cubit.dart';
 import 'core/localization/language_state.dart';
-import 'core/widgets/test_screen.dart';
+import 'features/profile/profile_screen.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
@@ -35,14 +35,10 @@ class MyApp extends StatelessWidget {
         builder: (context, state) {
           return MaterialApp(
             debugShowCheckedModeBanner: false,
-
             locale: state.locale,
-
             supportedLocales: const [Locale('ar'), Locale('en')],
-
             localizationsDelegates: AppLocalizations.localizationsDelegates,
-
-            home: const TestScreen(),
+            home: const ProfileScreen(),
           );
         },
       ),

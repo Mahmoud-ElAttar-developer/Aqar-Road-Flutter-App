@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../presentation/views/change_password_view.dart';
 import '../screens/notifications/notifications_screen.dart';
 import '../widgets/profile_menu_item.dart';
 import '../widgets/profile_section.dart';
@@ -49,7 +50,13 @@ class ProfileSectionAccount extends StatelessWidget {
               title: 'تغيير كلمة المرور',
               icon: const Icon(Icons.lock_outline),
               onTap: () {
-                // Navigator.push(...);
+                // Navigator.push(
+                //   context,
+                //   MaterialPageRoute(
+                //     builder: (context) =>
+                //         const ChangePasswordView(profile: null),
+                //   ),
+                // );
               },
             ),
           ],

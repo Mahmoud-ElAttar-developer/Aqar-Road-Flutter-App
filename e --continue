@@ -1,0 +1,88 @@
+[1mdiff --cc lib/main.dart[m
+[1mindex 500adae,93a6720..0000000[m
+[1m--- a/lib/main.dart[m
+[1m+++ b/lib/main.dart[m
+[36m@@@ -1,16 -1,14 +1,21 @@@[m
+[32m +import 'package:flutter/foundation.dart';[m
+  import 'package:flutter/material.dart';[m
+[31m -[m
+[31m -import 'core/di/injection_container.dart';[m
+[31m -[m
+  import 'package:flutter_bloc/flutter_bloc.dart';[m
+[32m +import 'package:flutter_screenutil/flutter_screenutil.dart';[m
+  import 'package:hydrated_bloc/hydrated_bloc.dart';[m
+  import 'package:path_provider/path_provider.dart';[m
+[32m +[m
+[32m +import 'core/widgets/next_screen_placeholder.dart';[m
+[32m +[m
+[32m +import 'core/di/injection_container.dart';[m
+  import 'core/localization/language_cubit.dart';[m
+  import 'core/localization/language_state.dart';[m
+[32m++<<<<<<< HEAD[m
+[32m +import 'features/onboarding/presentation/views/splash_screen.dart';[m
+[32m++=======[m
+[32m+ import 'core/widgets/test_screen.dart';[m
+[32m+ import 'features/profile/profile_screen.dart';[m
+[32m++>>>>>>> e95d4c0 (Save my profile changes)[m
+  import 'l10n/app_localizations.dart';[m
+  [m
+  Future<void> main() async {[m
+[36m@@@ -34,38 -30,23 +39,58 @@@[m [mclass MyApp extends StatelessWidget [m
+  [m
+    @override[m
+    Widget build(BuildContext context) {[m
+[32m++<<<<<<< HEAD[m
+[32m +    return ScreenUtilInit([m
+[32m +      designSize: const Size(390, 844),[m
+[32m +      minTextAdapt: true,[m
+[32m +      splitScreenMode: true,[m
+[32m +      builder: (context, child) {[m
+[32m +        return BlocProvider([m
+[32m +          create: (_) => getIt<LanguageCubit>(),[m
+[32m +          child: BlocBuilder<LanguageCubit, LanguageState>([m
+[32m +            builder: (context, state) {[m
+[32m +              return MaterialApp([m
+[32m +                debugShowCheckedModeBanner: false,[m
+[32m +                locale: state.locale,[m
+[32m +                supportedLocales: const [Locale('ar'), Locale('en')],[m
+[32m +                localizationsDelegates: AppLocalizations.localizationsDelegates,[m
+[32m +                home: Builder([m
+[32m +                  builder: (context) {[m
+[32m +                    return SplashScreen([m
+[32m +                      onCompleted: () {[m
+[32m +                        Navigator.of(context).pushReplacement([m
+[32m +                          MaterialPageRoute([m
+[32m +                            builder: (_) => const NextScreenPlaceholder(),[m
+[32m +                          ),[m
+[32m +                        );[m
+[32m +                      },[m
+[32m +                    );[m
+[32m +                  },[m
+[32m +                ),[m
+[32m +              );[m
+[32m +            },[m
+[32m +          ),[m
+[32m +        );[m
+[32m +      },[m
+[32m++=======[m
+[32m+     return BlocProvider([m
+[32m+       create: (_) => getIt<LanguageCubit>(),[m
+[32m+       child: BlocBuilder<LanguageCubit, LanguageState>([m
+[32m+         builder: (context, state) {[m
+[32m+           return MaterialApp([m
+[32m+             debugShowCheckedModeBanner: false,[m
+[32m+ [m
+[32m+             locale: state.locale,[m
+[32m+ [m
+[32m+             supportedLocales: const [Locale('ar'), Locale('en')],[m
+[32m+ [m
+[32m+             localizationsDelegates: AppLocalizations.localizationsDelegates,[m
+[32m+ [m
+[32m+             home: const ProfileScreen(),[m
+[32m+           );[m
+[32m+         },[m
+[32m+       ),[m
+[32m++>>>>>>> e95d4c0 (Save my profile changes)[m
+      );[m
+    }[m
+  }[m

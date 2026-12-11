@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../presentation/views/privacy_policy_view.dart';
 import '../screens/help_and_support/help_and_support_screen.dart';
 import '../screens/terms/terms_screen.dart';
 import '../widgets/profile_menu_item.dart';
@@ -45,8 +46,12 @@ class ProfileSectionPreferences extends StatelessWidget {
               title: 'سياسة الخصوصية',
               icon: const Icon(Icons.privacy_tip_outlined),
               onTap: () {
-                // Navigator.push(...);
-              },
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const PrivacyPolicyView(),
+                  ),
+                );              },
             ),
           ],
         ),
