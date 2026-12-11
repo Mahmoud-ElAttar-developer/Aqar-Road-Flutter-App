@@ -23,7 +23,7 @@ class ProfileSectionAccount extends StatelessWidget {
               title: 'العقارات المفضلة',
               icon: const Icon(Icons.favorite_border),
               onTap: () {
-                // Navigator.push(...);
+                // Navigator.favorites
               },
             ),
             const Divider(),
