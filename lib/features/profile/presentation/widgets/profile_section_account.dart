@@ -4,9 +4,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/models/profile_model.dart';
 import '../views/change_password_view.dart';
-import '../views/notifications/notifications_screen.dart';
-import '../widgets/widgets_menu_card/profile_menu_item.dart';
-import '../widgets/widgets_menu_card/profile_section.dart';
+import '../views/notifications_screen.dart';
+import 'profile_menu_item.dart';
+import 'profile_section.dart';
 
 
 class ProfileSectionAccount extends StatelessWidget {

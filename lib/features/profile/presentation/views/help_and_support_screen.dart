@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
-import 'package:real_estate_app/features/profile/presentation/views/help_and_support/widgets/faq_item.dart';
-import 'package:real_estate_app/features/profile/presentation/views/help_and_support/widgets/support_contact_card.dart';
-import '../../../../../core/theme/app_colors.dart';
-import '../../../../../core/theme/app_font_family.dart';
+import 'package:real_estate_app/features/profile/presentation/widgets/faq_item.dart';
+import 'package:real_estate_app/features/profile/presentation/widgets/support_contact_card.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font_family.dart';
 
 class HelpAndSupportScreen extends StatelessWidget {
   const HelpAndSupportScreen({super.key});

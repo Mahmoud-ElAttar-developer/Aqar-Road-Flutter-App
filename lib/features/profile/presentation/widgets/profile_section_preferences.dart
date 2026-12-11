@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../views/help_and_support/help_and_support_screen.dart';
+import '../views/help_and_support_screen.dart';
 import '../views/privacy_policy_view.dart';
 import '../views/terms_screen.dart';
-import '../widgets/widgets_menu_card/profile_menu_item.dart';
-import '../widgets/widgets_menu_card/profile_section.dart';
+import 'profile_menu_item.dart';
+import 'profile_section.dart';
 
 
 class ProfileSectionPreferences extends StatelessWidget {
