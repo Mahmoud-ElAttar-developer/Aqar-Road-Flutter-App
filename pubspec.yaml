@@ -1,8 +1,7 @@
-
 name: real_estate_app
 description: "A new Flutter project."
 
-publish_to: 'none'
+publish_to: "none"
 
 version: 1.0.0+1
 
@@ -30,6 +29,7 @@ dependencies:
   cached_network_image: ^4.1.1
   flutter_screenutil: ^5.9.3
   get_it: ^9.3.0
+  pinput: ^6.0.2
 
 dev_dependencies:
   flutter_test:
@@ -42,6 +42,7 @@ flutter:
 
   assets:
      - assets/images/
+     - assets/icons/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

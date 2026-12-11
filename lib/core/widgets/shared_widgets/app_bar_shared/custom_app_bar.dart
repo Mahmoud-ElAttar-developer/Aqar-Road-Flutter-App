@@ -41,6 +41,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             ? 100
             : 56,
         backgroundColor: const Color(0xffF8F6F0),
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
+        elevation: 0,
         centerTitle: true,
         leading: showNotifications || showMessages
             ? Row(
@@ -77,8 +80,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             : null,
 
         title: showLogo
-            ? SvgPicture.asset('assets/images/logo_icon.svg',
-          width: 55,
+            ? SvgPicture.asset(
+                'assets/images/logo_icon.svg',
+                width: 55,
                 height: 55,
               )
             : title != null
