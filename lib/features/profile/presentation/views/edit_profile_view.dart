@@ -69,31 +69,6 @@ class _EditProfileViewState extends State<EditProfileView> {
     super.dispose();
   }
 
-  // Pick an image from the device gallery.
-  Future<void> _pickImage() async {
-    try {
-      final XFile? pickedImage = await _imagePicker.pickImage(
-        source: ImageSource.gallery,
-        imageQuality: 80,
-      );
-
-      if (pickedImage == null) return;
-
-      setState(() {
-        _selectedImage = File(pickedImage.path);
-      });
-    } catch (e) {
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('حدث خطأ أثناء اختيار الصورة'),
-        ),
-      );
-    }
-  }
-
-  // Validate and save profile data.
   void _saveProfile() {
     if (!_formKey.currentState!.validate()) {
       return;
@@ -121,12 +96,7 @@ class _EditProfileViewState extends State<EditProfileView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            ProfileAvatar(
-              imageUrl: null,
-              imageFile: _selectedImage,
-              onTap: _pickImage,
-            ),
-
+            const ProfileAvatar(),
             SizedBox(height: AppSpacing.v24),
 
             Form(

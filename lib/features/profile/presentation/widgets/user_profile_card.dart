@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_font_family.dart';
-
+import '../../data/models/profile_model.dart';
+import '../views/edit_profile_view.dart';
+import 'profile_avatar.dart';
 
 class UserProfileCard extends StatelessWidget {
   const UserProfileCard({
@@ -40,50 +43,9 @@ class UserProfileCard extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  CircleAvatar(
-                    radius: 48.r,
-                    backgroundColor: AppColors.lightBlue,
-                    foregroundImage: avatarImage,
-                    child: Icon(
-                      Icons.person_outline,
-                      size: 48.sp,
-                      color: AppColors.normalBlue,
-                    ),
-                  ),
-                  Positioned(
-                    right: 0,
-                    bottom: 0,
-                    child: Tooltip(
-                      message: 'تغيير الصورة',
-                      child: Material(
-                        color: AppColors.normalBlue,
-                        shape: CircleBorder(
-                          side: BorderSide(
-                            color: AppColors.lightGold,
-                            width: 2.w,
-                          ),
-                        ),
-                        child: InkWell(
-                          onTap: () {},
-                          customBorder: const CircleBorder(),
-                          child: Padding(
-                            padding: EdgeInsets.all(5.r),
-                            child: Icon(
-                              Icons.edit_outlined,
-                              size: 16.sp,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              const ProfileAvatar(),
               SizedBox(height: 24.h),
+
               Text(
                 name,
                 textAlign: TextAlign.center,
@@ -93,6 +55,7 @@ class UserProfileCard extends StatelessWidget {
                   color: AppColors.colorTextPrimary,
                 ),
               ),
+
               Text(
                 email,
                 textDirection: TextDirection.ltr,
@@ -103,6 +66,7 @@ class UserProfileCard extends StatelessWidget {
                   color: AppColors.colorTextSecondary,
                 ),
               ),
+
               Text(
                 phone,
                 textDirection: TextDirection.ltr,
@@ -113,9 +77,26 @@ class UserProfileCard extends StatelessWidget {
                   color: AppColors.colorTextSecondary,
                 ),
               ),
+
               SizedBox(height: 16.h),
+
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => EditProfileView(
+                        profile: ProfileModel(
+                          name: 'أحمد محمد',
+                          email: 'ahmed@example.com',
+                          phone: '1012345678',
+                          countryCode: '+20',
+                          id: '1',
+                        ),
+                      ),
+                    ),
+                  );
+                },
                 style: ElevatedButton.styleFrom(
                   elevation: 0,
                   backgroundColor: AppColors.normalGold,
