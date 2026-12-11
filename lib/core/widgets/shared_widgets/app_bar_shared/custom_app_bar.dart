@@ -37,6 +37,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     return Directionality(
       textDirection: TextDirection.ltr,
       child: AppBar(
+        leadingWidth: showNotifications && showMessages
+            ? 100
+            : 56,
         backgroundColor: const Color(0xffF8F6F0),
         centerTitle: true,
         leading: showNotifications || showMessages
