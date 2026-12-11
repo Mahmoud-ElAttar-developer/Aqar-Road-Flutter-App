@@ -15,7 +15,6 @@ class PrivacyPolicyView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.lightGold,
-
       appBar: const CustomAppBar(
         title: 'سياسة الخصوصية',
         showBackButton: true,
