@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'core/di/injection_container.dart';
 
@@ -33,16 +34,20 @@ class MyApp extends StatelessWidget {
       create: (_) => getIt<LanguageCubit>(),
       child: BlocBuilder<LanguageCubit, LanguageState>(
         builder: (context, state) {
-          return MaterialApp(
-            debugShowCheckedModeBanner: false,
-
-            locale: state.locale,
-
-            supportedLocales: const [Locale('ar'), Locale('en')],
-
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-
-            home: const TestScreen(),
+          return ScreenUtilInit(
+            designSize: const Size(390, 844),
+            minTextAdapt: true,
+            child: MaterialApp(
+              debugShowCheckedModeBanner: false,
+            
+              locale: state.locale,
+            
+              supportedLocales: const [Locale('ar'), Locale('en')],
+            
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+            
+              home: const TestScreen(),
+            ),
           );
         },
       ),
