@@ -5,7 +5,9 @@ import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
+import 'package:real_estate_app/features/appointments/data/datasources/fake_appointment_data.dart';
 import 'package:real_estate_app/features/appointments/presentation/views/add_new_appointment_view.dart';
+import 'package:real_estate_app/features/appointments/presentation/views/appointment_details_view.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/appointment_card.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/appointments_count_widget.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/calendar_widget.dart';
@@ -147,54 +149,92 @@ class _AppointmentsViewState extends State<AppointmentsView> {
               ),
             ),
             SizedBox(height: AppSpacing.v16),
+            Padding(
+              padding: EdgeInsetsGeometry.symmetric(horizontal: AppSpacing.s16),
+              child: ListView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: FakeAppointmentData.fakeAppointments
+                    .where((appo) => appo.status != AppointmentStatus.expired)
+                    .toList()
+                    .length,
+                itemBuilder: (context, index) {
+                  final appointment = FakeAppointmentData.fakeAppointments
+                      .where((appo) => appo.status != AppointmentStatus.expired)
+                      .toList()[index];
+                  return Column(
+                    children: [
+                      AppointmentCard(
+                        title: appointment.title,
+                        date: appointment.date,
+                        status: appointment.status,
+                        onTap: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (context) => AppointmentDetailsView(
+                                appointment: appointment,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                      SizedBox(height: 12.h),
+                    ],
+                  );
+                },
+              ),
+            ),
+            SizedBox(height: 20.h),
 
             Padding(
               padding: EdgeInsetsGeometry.symmetric(horizontal: AppSpacing.s16),
-              child: Column(
-                children: [
-                  AppointmentCard(
-                    title: 'معاينة شقة مدينة نصر',
-                    date: '10:00 ص - 17 أغسطس',
-                    status: AppointmentStatus.confirmed,
-                    onTap: () {},
-                  ),
-
-                  SizedBox(height: 12.h),
-
-                  AppointmentCard(
-                    title: 'اجتماع مع وكيل عقارات',
-                    date: '02:00 م - 17 أغسطس',
-                    status: AppointmentStatus.confirmed,
-                  ),
-
-                  SizedBox(height: 12.h),
-
-                  AppointmentCard(
-                    title: 'معاينة فيلا الشيخ زايد',
-                    date: '11:30 ص - 20 أغسطس',
-                    status: AppointmentStatus.pending,
-                  ),
-
-                  SizedBox(height: 20.h),
-
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      'المواعيد المنتهية',
-                      style: AppTextStyles.cairoFont16BlueBoldW700(),
-                    ),
-                  ),
-
-                  SizedBox(height: 12.h),
-
-                  AppointmentCard(
-                    title: 'معاينة شقة المعادي',
-                    date: '04:00 م - 10 أغسطس',
-                    status: AppointmentStatus.expired,
-                  ),
-                ],
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  'المواعيد المنتهية',
+                  style: AppTextStyles.cairoFont16BlueBoldW700(),
+                ),
               ),
             ),
+
+            SizedBox(height: 12.h),
+
+            Padding(
+              padding: EdgeInsetsGeometry.symmetric(horizontal: AppSpacing.s16),
+              child: ListView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: FakeAppointmentData.fakeAppointments
+                    .where((appo) => appo.status == AppointmentStatus.expired)
+                    .toList()
+                    .length,
+                itemBuilder: (context, index) {
+                  final appointment = FakeAppointmentData.fakeAppointments
+                      .where((appo) => appo.status == AppointmentStatus.expired)
+                      .toList()[index];
+                  return Column(
+                    children: [
+                      AppointmentCard(
+                        title: appointment.title,
+                        date: appointment.date,
+                        status: appointment.status,
+                        onTap: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (context) => AppointmentDetailsView(
+                                appointment: appointment,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                      SizedBox(height: 12.h),
+                    ],
+                  );
+                },
+              ),
+            ),
+
             SizedBox(height: AppSpacing.s32),
             SizedBox(height: AppSpacing.s32),
           ],

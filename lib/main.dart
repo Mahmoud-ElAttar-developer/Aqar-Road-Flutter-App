@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:real_estate_app/features/appointments/presentation/views/appointments_view.dart';
 
 import 'core/di/injection_container.dart';
 
@@ -48,7 +47,7 @@ class MyApp extends StatelessWidget {
 
               localizationsDelegates: AppLocalizations.localizationsDelegates,
 
-              home: AppointmentsView(),
+              home: const TestScreen(),
             ),
           );
         },
