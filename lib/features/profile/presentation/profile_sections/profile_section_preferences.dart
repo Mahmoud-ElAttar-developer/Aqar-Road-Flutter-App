@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../presentation/views/privacy_policy_view.dart';
-import '../screens/help_and_support/help_and_support_screen.dart';
-import '../screens/terms/terms_screen.dart';
-import '../widgets/profile_menu_item.dart';
-import '../widgets/profile_section.dart';
+import '../views/help_and_support/help_and_support_screen.dart';
+import '../views/privacy_policy_view.dart';
+import '../views/terms_screen.dart';
+import '../widgets/widgets_menu_card/profile_menu_item.dart';
+import '../widgets/widgets_menu_card/profile_section.dart';
+
 
 class ProfileSectionPreferences extends StatelessWidget {
   const ProfileSectionPreferences({super.key});

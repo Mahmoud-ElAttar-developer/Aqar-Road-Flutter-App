@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
-import 'package:real_estate_app/features/profile/screens/notifications/widgets/notification_card.dart';
-import 'package:real_estate_app/features/profile/screens/notifications/widgets/notification_section.dart';
+import 'package:real_estate_app/features/profile/presentation/views/notifications/widgets/notification_card.dart';
+import 'package:real_estate_app/features/profile/presentation/views/notifications/widgets/notification_section.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_font_family.dart';
+import '../../../../../core/theme/app_colors.dart';
+
+
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});

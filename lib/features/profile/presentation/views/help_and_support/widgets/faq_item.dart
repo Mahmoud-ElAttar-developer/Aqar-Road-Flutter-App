@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../../../core/theme/app_colors.dart';
-import '../../../../../core/theme/app_font_family.dart';
+import '../../../../../../core/theme/app_colors.dart';
+import '../../../../../../core/theme/app_font_family.dart';
+
 
 class FaqItem extends StatelessWidget {
   const FaqItem({super.key, required this.question});

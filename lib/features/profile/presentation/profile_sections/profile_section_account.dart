@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../data/models/profile_model.dart';
+import '../views/change_password_view.dart';
+import '../views/notifications/notifications_screen.dart';
+import '../widgets/widgets_menu_card/profile_menu_item.dart';
+import '../widgets/widgets_menu_card/profile_section.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../presentation/views/change_password_view.dart';
-import '../screens/notifications/notifications_screen.dart';
-import '../widgets/profile_menu_item.dart';
-import '../widgets/profile_section.dart';
 
 class ProfileSectionAccount extends StatelessWidget {
   const ProfileSectionAccount({super.key});
@@ -50,13 +51,20 @@ class ProfileSectionAccount extends StatelessWidget {
               title: 'تغيير كلمة المرور',
               icon: const Icon(Icons.lock_outline),
               onTap: () {
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(
-                //     builder: (context) =>
-                //         const ChangePasswordView(profile: null),
-                //   ),
-                // );
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ChangePasswordView(
+                      profile: ProfileModel(
+                        id: '1',
+                        name: 'Test User',
+                        email: 'test@example.com',
+                        countryCode: '+20',
+                        phone: '01000000000',
+                      ),
+                    ),
+                  ),
+                );
               },
             ),
           ],

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_font_family.dart';
+import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/theme/app_font_family.dart';
 
 class ProfileMenuItem extends StatelessWidget {
   const ProfileMenuItem({

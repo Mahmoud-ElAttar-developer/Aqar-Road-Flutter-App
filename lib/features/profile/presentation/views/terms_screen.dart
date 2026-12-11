@@ -4,6 +4,7 @@ import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custo
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_font_family.dart';
 
+
 class TermsScreen extends StatelessWidget {
   const TermsScreen({super.key});
 
