@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../core/theme/app_colors.dart';
+import '../screens/notifications/notifications_screen.dart';
+import '../widgets/profile_menu_item.dart';
+import '../widgets/profile_section.dart';
+
+class ProfileSectionAccount extends StatelessWidget {
+  const ProfileSectionAccount({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        ProfileSection(
+          title: 'الحساب',
+          children: [
+            ProfileMenuItem(
+              title: 'العقارات المفضلة',
+              icon: const Icon(Icons.favorite_border),
+              onTap: () {
+                // Navigator.push(...);
+              },
+            ),
+            const Divider(),
+            ProfileMenuItem(
+              title: 'الإشعارات',
+              icon: SvgPicture.asset(
+                'assets/images/notifications_icon.svg',
+                width: 20,
+                height: 20,
+                colorFilter: const ColorFilter.mode(
+                  AppColors.normalBlue,
+                  BlendMode.srcIn,
+                ),
+              ),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const NotificationsScreen(),
+                  ),
+                );
+              },
+            ),
+            const Divider(),
+            ProfileMenuItem(
+              title: 'تغيير كلمة المرور',
+              icon: const Icon(Icons.lock_outline),
+              onTap: () {
+                // Navigator.push(...);
+              },
+            ),
+          ],
+        ),
+        const SizedBox(height: 25),
+      ],
+    );
+  }
+}
