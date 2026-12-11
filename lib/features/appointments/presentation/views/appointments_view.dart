@@ -5,6 +5,7 @@ import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
+import 'package:real_estate_app/features/appointments/presentation/views/add_new_appointment_view.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/appointment_card.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/appointments_count_widget.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/calendar_widget.dart';
@@ -76,7 +77,13 @@ class _AppointmentsViewState extends State<AppointmentsView> {
               padding: EdgeInsetsGeometry.symmetric(horizontal: AppSpacing.s16),
               child: CustomPrimaryButton(
                 text: 'موعد جديد +',
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => AddNewAppointmentView(),
+                    ),
+                  );
+                },
                 backgroundColor: AppColors.normalGold,
                 textColor: Color(0xffffffff),
               ),
@@ -188,6 +195,8 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                 ],
               ),
             ),
+            SizedBox(height: AppSpacing.s32),
+            SizedBox(height: AppSpacing.s32),
           ],
         ),
       ),
