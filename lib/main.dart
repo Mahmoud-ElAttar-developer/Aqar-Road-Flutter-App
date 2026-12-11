@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:real_estate_app/features/appointments/presentation/views/appointments_view.dart';
 
 import 'core/di/injection_container.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
+
 import 'core/localization/language_cubit.dart';
 import 'core/localization/language_state.dart';
 import 'core/widgets/test_screen.dart';
@@ -39,14 +41,14 @@ class MyApp extends StatelessWidget {
             minTextAdapt: true,
             child: MaterialApp(
               debugShowCheckedModeBanner: false,
-            
+
               locale: state.locale,
-            
+
               supportedLocales: const [Locale('ar'), Locale('en')],
-            
+
               localizationsDelegates: AppLocalizations.localizationsDelegates,
-            
-              home: const TestScreen(),
+
+              home: AppointmentsView(),
             ),
           );
         },
@@ -54,4 +56,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-

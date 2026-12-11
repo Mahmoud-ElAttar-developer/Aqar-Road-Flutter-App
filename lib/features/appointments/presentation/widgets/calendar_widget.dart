@@ -9,14 +9,14 @@ class CalendarWidget extends StatefulWidget {
   const CalendarWidget({super.key, this.initialDate, this.onDateSelected});
 
   final DateTime? initialDate;
-  final ValueChanged<DateTime>? onDateSelected;
+  final ValueChanged<DateTime?>? onDateSelected;
 
   @override
-  State<CalendarWidget> createState() => _CalendarWidgetState();
+  CalendarWidgetState createState() => CalendarWidgetState();
 }
 
-class _CalendarWidgetState extends State<CalendarWidget> {
-  late DateTime _selectedDate;
+class CalendarWidgetState extends State<CalendarWidget> {
+  DateTime? _selectedDate;
   late DateTime _displayedMonth;
 
   static const List<String> _months = [
@@ -35,21 +35,26 @@ class _CalendarWidgetState extends State<CalendarWidget> {
   ];
 
   static const List<String> _weekDays = [
-    'الأحد',
-    'الإثنين',
-    'الثلاثاء',
-    'الأربعاء',
-    'الخميس',
-    'الجمعة',
-    'السبت',
+    'أحد',
+    'إثن',
+    'ثلاث',
+    'أرب',
+    'خمس',
+    'جمع',
+    'سبت',
   ];
 
   @override
   void initState() {
     super.initState();
 
-    _selectedDate = _dateOnly(widget.initialDate ?? DateTime.now());
-    _displayedMonth = DateTime(_selectedDate.year, _selectedDate.month);
+    _selectedDate = widget.initialDate == null
+        ? null
+        : _dateOnly(widget.initialDate!);
+
+    final initialMonth = widget.initialDate ?? DateTime.now();
+
+    _displayedMonth = DateTime(initialMonth.year, initialMonth.month);
   }
 
   DateTime _dateOnly(DateTime date) {
@@ -57,9 +62,10 @@ class _CalendarWidgetState extends State<CalendarWidget> {
   }
 
   bool _isSelected(DateTime date) {
-    return date.year == _selectedDate.year &&
-        date.month == _selectedDate.month &&
-        date.day == _selectedDate.day;
+    return _selectedDate != null &&
+        date.year == _selectedDate!.year &&
+        date.month == _selectedDate!.month &&
+        date.day == _selectedDate!.day;
   }
 
   void _changeMonth(int amount) {
@@ -77,6 +83,14 @@ class _CalendarWidgetState extends State<CalendarWidget> {
     });
 
     widget.onDateSelected?.call(date);
+  }
+
+  void clearSelection() {
+    setState(() {
+      _selectedDate = null;
+    });
+
+    widget.onDateSelected?.call(null);
   }
 
   @override
