@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:real_estate_app/features/home/presentation/views/home_screen.dart';
 
 import 'core/di/injection_container.dart';
 
@@ -33,16 +35,23 @@ class MyApp extends StatelessWidget {
       create: (_) => getIt<LanguageCubit>(),
       child: BlocBuilder<LanguageCubit, LanguageState>(
         builder: (context, state) {
-          return MaterialApp(
-            debugShowCheckedModeBanner: false,
+          return ScreenUtilInit(
+            designSize: const Size(375, 812),
+            minTextAdapt: true,
+            splitScreenMode: true,
+            builder: (context, child) {
+              return MaterialApp(
+              debugShowCheckedModeBanner: false,
 
-            locale: state.locale,
+              locale: Locale("ar"),
 
-            supportedLocales: const [Locale('ar'), Locale('en')],
+              supportedLocales: const [Locale('ar'), Locale('en')],
 
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
 
-            home: const TestScreen(),
+              home: const HomeScreen(),
+            );
+              },
           );
         },
       ),
