@@ -1,3 +1,4 @@
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -10,16 +11,32 @@ import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/core/widgets/custom_dialogs.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
+
 import 'package:real_estate_app/features/auth/presentation/view_models/forgot_password_cubit.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/forgot_password_state.dart';
 import 'package:real_estate_app/features/auth/presentation/views/reset_password_view.dart';
+
 import 'package:real_estate_app/features/auth/presentation/widgets/auth_header.dart';
 import 'package:real_estate_app/features/auth/presentation/widgets/auth_stepper.dart';
 import 'package:real_estate_app/features/auth/presentation/widgets/otp_input_field.dart';
+
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class VerifyCodeView extends StatefulWidget {
-  const VerifyCodeView({super.key});
+  final VoidCallback? onVerified;
+  final String? verificationMessage;
+  final String? contactInfo;
+  final VoidCallback? onBack;
+  final String? backButtonText;
+
+  const VerifyCodeView({
+    super.key,
+    this.onVerified,
+    this.verificationMessage,
+    this.contactInfo,
+    this.onBack,
+    this.backButtonText,
+  });
 
   @override
   State<VerifyCodeView> createState() => _VerifyCodeViewState();
@@ -104,6 +121,13 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
     if (!mounted) return;
 
     if (isVerified) {
+      // Custom action when opened from another feature.
+      if (widget.onVerified != null) {
+        widget.onVerified!();
+        return;
+      }
+
+      // Default Forgot Password flow.
       Navigator.push(
         context,
         MaterialPageRoute(
@@ -122,6 +146,15 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
         message: localization.enterVerificationCode,
       );
     }
+  }
+
+  void _handleBack() {
+    if (widget.onBack != null) {
+      widget.onBack!();
+      return;
+    }
+
+    Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
   @override
@@ -148,13 +181,18 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
 
           final isEmail = state.recoveryMethod == RecoveryMethod.email;
 
-          final verificationMessage = isEmail
+          final defaultVerificationMessage = isEmail
               ? localization.emailVerificationSent
               : localization.phoneVerificationSent;
 
-          final contactInfo = isEmail
+          final defaultContactInfo = isEmail
               ? state.email
               : '${state.countryCode} ${state.phone}';
+
+          final verificationMessage =
+              widget.verificationMessage ?? defaultVerificationMessage;
+
+          final contactInfo = widget.contactInfo ?? defaultContactInfo;
 
           final canResend =
               _remainingSeconds == 0 && !_isResending && !state.isLoading;
@@ -189,12 +227,13 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
 
                     SizedBox(height: 20.h),
 
-                    Text(
-                      contactInfo,
-                      textAlign: TextAlign.center,
-                      textDirection: TextDirection.ltr,
-                      style: AppTextStyles.cairoFont14SecondaryMediumW500(),
-                    ),
+                    if (contactInfo.isNotEmpty)
+                      Text(
+                        contactInfo,
+                        textAlign: TextAlign.center,
+                        textDirection: TextDirection.ltr,
+                        style: AppTextStyles.cairoFont14SecondaryMediumW500(),
+                      ),
 
                     SizedBox(height: 20.h),
 
@@ -259,12 +298,9 @@ class _VerifyCodeViewState extends State<VerifyCodeView> {
 
                     Center(
                       child: TextButton(
-                        onPressed: () {
-                          Navigator.of(context)
-                              .popUntil((route) => route.isFirst);
-                        },
+                        onPressed: _handleBack,
                         child: Text(
-                          localization.backToLogin,
+                          widget.backButtonText ?? localization.backToLogin,
                           style: AppTextStyles.cairoFont10SecondaryMediumW500(
                             color: AppColors.colorTextPrimary,
                           ),
