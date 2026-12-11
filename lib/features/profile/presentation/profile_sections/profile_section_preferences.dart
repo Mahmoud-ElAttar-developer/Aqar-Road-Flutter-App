@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../views/help_and_support/help_and_support_screen.dart';
 import '../views/privacy_policy_view.dart';
@@ -56,7 +57,7 @@ class ProfileSectionPreferences extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 42),
+        SizedBox(height: 42.h),
       ],
     );
   }

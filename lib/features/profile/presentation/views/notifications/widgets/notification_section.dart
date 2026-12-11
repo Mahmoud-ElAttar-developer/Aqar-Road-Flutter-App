@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../core/theme/app_font_family.dart';
 
@@ -20,13 +21,13 @@ class NotificationSection extends StatelessWidget {
       children: [
         Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: AppFontFamily.cairoBold,
-            fontSize: 16,
+            fontSize: 16.sp,
             color: Color(0xff444748),
           ),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8.h),
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: children,

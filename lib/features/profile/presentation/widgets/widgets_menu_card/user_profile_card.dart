@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_font_family.dart';
 
@@ -23,16 +24,16 @@ class UserProfileCard extends StatelessWidget {
       children: [
         Container(
           width: double.infinity,
-          constraints: const BoxConstraints(minHeight: 268),
-          padding: const EdgeInsets.all(16),
+          constraints: BoxConstraints(minHeight: 268.h),
+          padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
             color: AppColors.lightGold,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(12.r),
             border: Border.all(color: AppColors.e2White),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.05),
-                offset: const Offset(0, 1),
+                offset: Offset(0, 1.h),
               ),
             ],
           ),
@@ -43,12 +44,12 @@ class UserProfileCard extends StatelessWidget {
                 clipBehavior: Clip.none,
                 children: [
                   CircleAvatar(
-                    radius: 48,
+                    radius: 48.r,
                     backgroundColor: AppColors.lightBlue,
                     foregroundImage: avatarImage,
-                    child: const Icon(
+                    child: Icon(
                       Icons.person_outline,
-                      size: 48,
+                      size: 48.sp,
                       color: AppColors.normalBlue,
                     ),
                   ),
@@ -59,20 +60,20 @@ class UserProfileCard extends StatelessWidget {
                       message: 'تغيير الصورة',
                       child: Material(
                         color: AppColors.normalBlue,
-                        shape: const CircleBorder(
+                        shape: CircleBorder(
                           side: BorderSide(
                             color: AppColors.lightGold,
-                            width: 2,
+                            width: 2.w,
                           ),
                         ),
                         child: InkWell(
                           onTap: () {},
                           customBorder: const CircleBorder(),
                           child: Padding(
-                            padding: const EdgeInsets.all(5),
-                            child: const Icon(
+                            padding: EdgeInsets.all(5.r),
+                            child: Icon(
                               Icons.edit_outlined,
-                              size: 16,
+                              size: 16.sp,
                               color: Colors.white,
                             ),
                           ),
@@ -82,13 +83,13 @@ class UserProfileCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
+              SizedBox(height: 24.h),
               Text(
                 name,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AppFontFamily.cairoBold,
-                  fontSize: 16,
+                  fontSize: 16.sp,
                   color: AppColors.colorTextPrimary,
                 ),
               ),
@@ -96,9 +97,9 @@ class UserProfileCard extends StatelessWidget {
                 email,
                 textDirection: TextDirection.ltr,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AppFontFamily.cairoRegular,
-                  fontSize: 12,
+                  fontSize: 12.sp,
                   color: AppColors.colorTextSecondary,
                 ),
               ),
@@ -106,13 +107,13 @@ class UserProfileCard extends StatelessWidget {
                 phone,
                 textDirection: TextDirection.ltr,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AppFontFamily.cairoRegular,
-                  fontSize: 11,
+                  fontSize: 11.sp,
                   color: AppColors.colorTextSecondary,
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16.h),
               ElevatedButton(
                 onPressed: () {},
                 style: ElevatedButton.styleFrom(
@@ -120,11 +121,11 @@ class UserProfileCard extends StatelessWidget {
                   backgroundColor: AppColors.normalGold,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(8.r),
                   ),
-                  textStyle: const TextStyle(
+                  textStyle: TextStyle(
                     fontFamily: AppFontFamily.cairoBold,
-                    fontSize: 12,
+                    fontSize: 12.sp,
                   ),
                 ),
                 child: const Text('تعديل البيانات'),
@@ -132,7 +133,7 @@ class UserProfileCard extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 25),
+        SizedBox(height: 25.h),
       ],
     );
   }

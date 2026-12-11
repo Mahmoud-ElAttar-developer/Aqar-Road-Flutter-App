@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_font_family.dart';
 import 'profile_menu_card.dart';
@@ -21,13 +22,13 @@ class ProfileSection extends StatelessWidget {
         Text(
           title,
           textAlign: TextAlign.start,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: AppFontFamily.cairoSemiBold,
-            fontSize: 14,
+            fontSize: 14.sp,
             color: AppColors.colorTextSecondary,
           ),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8.h),
         ProfileMenuCard(children: children),
       ],
     );

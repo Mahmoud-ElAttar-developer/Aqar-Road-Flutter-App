@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_font_family.dart';
 
@@ -19,43 +20,43 @@ class ProfileMenuItem extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        height: 74,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        height: 74.h,
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         child: Row(
           children: [
             Container(
-              width: 40,
-              height: 40,
+              width: 40.r,
+              height: 40.r,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: AppColors.lightGrey.withValues(alpha: 0.25),
                 shape: BoxShape.circle,
               ),
               child: IconTheme(
-                data: const IconThemeData(
-                  size: 20,
+                data: IconThemeData(
+                  size: 20.sp,
                   color: AppColors.normalBlue,
                 ),
                 child: icon,
               ),
             ),
-            const SizedBox(width: 12),
+            SizedBox(width: 12.w),
             Expanded(
               child: Text(
                 title,
                 textDirection: TextDirection.rtl,
                 textAlign: TextAlign.start,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: AppFontFamily.cairoBold,
-                  fontSize: 12,
+                  fontSize: 12.sp,
                   color: AppColors.colorTextPrimary,
                 ),
               ),
             ),
-            const SizedBox(width: 12),
-            const Icon(
+            SizedBox(width: 12.w),
+            Icon(
               Icons.chevron_right,
-              size: 20,
+              size: 20.sp,
               color: AppColors.colorTextSecondary,
             ),
           ],

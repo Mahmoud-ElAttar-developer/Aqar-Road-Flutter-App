@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
@@ -37,7 +38,7 @@ class PasswordStrengthIndicator extends StatelessWidget {
 
               return Expanded(
                 child: Container(
-                  height: 4,
+                  height: 4.h,
                   margin: EdgeInsets.only(
                     right: index == 0 ? 0 : AppSpacing.s8,
                   ),
@@ -45,7 +46,7 @@ class PasswordStrengthIndicator extends StatelessWidget {
                     color: isActive
                         ? AppColors.normalGold
                         : AppColors.lightGrey,
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(10.r),
                   ),
                 ),
               );
@@ -55,8 +56,8 @@ class PasswordStrengthIndicator extends StatelessWidget {
         SizedBox(width: AppSpacing.s8),
         Text(
           'قوة كلمة المرور',
-          style: const TextStyle(
-            fontSize: 10,
+          style: TextStyle(
+            fontSize: 10.sp,
             color: AppColors.colorTextSecondary,
           ),
         ),

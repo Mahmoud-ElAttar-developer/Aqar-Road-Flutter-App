@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/models/profile_model.dart';
@@ -30,8 +31,8 @@ class ProfileSectionAccount extends StatelessWidget {
               title: 'الإشعارات',
               icon: SvgPicture.asset(
                 'assets/images/notifications_icon.svg',
-                width: 20,
-                height: 20,
+                width: 20.w,
+                height: 20.h,
                 colorFilter: const ColorFilter.mode(
                   AppColors.normalBlue,
                   BlendMode.srcIn,
@@ -69,7 +70,7 @@ class ProfileSectionAccount extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 25),
+        SizedBox(height: 25.h),
       ],
     );
   }

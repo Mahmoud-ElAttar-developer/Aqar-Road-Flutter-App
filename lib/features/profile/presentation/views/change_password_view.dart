@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:real_estate_app/core/theme/app_colors.dart';
@@ -122,7 +123,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
               backgroundColor: AppColors.normalGold,
               textColor: Colors.white,
               width: double.infinity,
-              height: 50,
+              height: 50.h,
             ),
           ],
         ),

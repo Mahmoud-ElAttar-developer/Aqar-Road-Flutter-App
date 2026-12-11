@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
 import 'package:real_estate_app/features/profile/presentation/profile_sections/profile_section_account.dart';
 import 'package:real_estate_app/features/profile/presentation/profile_sections/profile_section_preferences.dart';
@@ -18,12 +19,12 @@ class ProfileScreen extends StatelessWidget {
       body: SafeArea(
         top: false,
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16),
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: ListView(
             physics: const BouncingScrollPhysics(
               parent: AlwaysScrollableScrollPhysics(),
             ),
-            padding: EdgeInsets.only(top: 24, bottom: 32),
+            padding: EdgeInsets.only(top: 24.h, bottom: 32.h),
             children: [
               UserProfileCard(),
               ProfileSectionAccount(),
@@ -33,31 +34,31 @@ class ProfileScreen extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.lightBlueHover,
                   foregroundColor: AppColors.normalBlue,
-                  minimumSize: const Size(0, 48),
-                  padding: const EdgeInsets.all(12),
+                  minimumSize: Size(0, 48.h),
+                  padding: EdgeInsets.all(12.r),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(8.r),
                   ),
-                  textStyle: const TextStyle(
+                  textStyle: TextStyle(
                     fontFamily: AppFontFamily.cairoBold,
-                    fontSize: 12,
+                    fontSize: 12.sp,
                   ),
                 ),
-                icon: const Icon(Icons.logout, size: 20),
+                icon: Icon(Icons.logout, size: 20.sp),
                 label: const Text('تسجيل الخروج'),
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: 10.h),
               TextButton.icon(
                 onPressed: () {},
                 style: TextButton.styleFrom(
                   foregroundColor: AppColors.redColor,
-                  padding: const EdgeInsets.all(12),
-                  textStyle: const TextStyle(
+                  padding: EdgeInsets.all(12.r),
+                  textStyle: TextStyle(
                     fontFamily: AppFontFamily.cairoBold,
-                    fontSize: 12,
+                    fontSize: 12.sp,
                   ),
                 ),
-                icon: const Icon(Icons.delete_outline, size: 20),
+                icon: Icon(Icons.delete_outline, size: 20.sp),
                 label: const Text('حذف الحساب'),
               ),
             ],

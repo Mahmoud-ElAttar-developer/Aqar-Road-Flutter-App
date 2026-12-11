@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../core/theme/app_colors.dart';
 import '../../../../../../core/theme/app_font_family.dart';
 
@@ -19,17 +20,17 @@ class SupportContactCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.lightGrey.withValues(alpha: 0.4),
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(12.r),
       child: InkWell(
         onTap: () {},
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(12.r),
         child: Container(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16.r),
           child: Row(
             children: [
               Container(
-                width: 48,
-                height: 48,
+                width: 48.r,
+                height: 48.r,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: Colors.white,
@@ -40,11 +41,11 @@ class SupportContactCard extends StatelessWidget {
                 ),
                 child: Icon(
                   icon,
-                  size: 24,
+                  size: 24.sp,
                   color: Colors.black,
                 ),
               ),
-              const SizedBox(width: 16),
+              SizedBox(width: 16.w),
               Expanded(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -52,18 +53,18 @@ class SupportContactCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppFontFamily.cairoBold,
-                        fontSize: 12,
+                        fontSize: 12.sp,
                         color: AppColors.colorTextPrimary,
                       ),
                     ),
                     if (subtitle != null)
                       Text(
                         subtitle!,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: AppFontFamily.cairoRegular,
-                          fontSize: 12,
+                          fontSize: 12.sp,
                           color: AppColors.colorTextSecondary,
                         ),
                       ),

@@ -2,6 +2,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 import 'package:real_estate_app/core/theme/app_colors.dart';
@@ -29,12 +30,12 @@ class ProfileAvatar extends StatelessWidget {
           clipBehavior: Clip.none,
           children: [
             CircleAvatar(
-              radius: 50,
+              radius: 50.r,
               backgroundColor: AppColors.lightGrey,
               child: ClipOval(
                 child: SizedBox(
-                  width: 100,
-                  height: 100,
+                  width: 100.r,
+                  height: 100.r,
                   child: _buildImage(),
                 ),
               ),
@@ -45,19 +46,19 @@ class ProfileAvatar extends StatelessWidget {
               child: GestureDetector(
                 onTap: onTap,
                 child: Container(
-                  width: 30,
-                  height: 30,
+                  width: 30.r,
+                  height: 30.r,
                   decoration: BoxDecoration(
                     color: AppColors.normalBlue,
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: Colors.white,
-                      width: 2,
+                      width: 2.w,
                     ),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.edit,
-                    size: 16,
+                    size: 16.sp,
                     color: Colors.white,
                   ),
                 ),
@@ -94,17 +95,17 @@ class ProfileAvatar extends StatelessWidget {
             color: AppColors.normalBlue,
           ),
         ),
-        errorWidget: (context, url, error) => const Icon(
+        errorWidget: (context, url, error) => Icon(
           Icons.person,
-          size: 50,
+          size: 50.sp,
           color: AppColors.colorTextSecondary,
         ),
       );
     }
 
-    return const Icon(
+    return Icon(
       Icons.person,
-      size: 50,
+      size: 50.sp,
       color: AppColors.colorTextSecondary,
     );
   }

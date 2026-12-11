@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../core/theme/app_colors.dart';
 import '../../../../../../core/theme/app_font_family.dart';
@@ -22,18 +23,18 @@ class NotificationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.lightGrey.withValues(alpha: 0.4),
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(12.r),
       child: InkWell(
         onTap: () {},
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(12.r),
         child: Container(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16.r),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 44,
-                height: 44,
+                width: 44.r,
+                height: 44.r,
                 alignment: Alignment.center,
                 decoration: const BoxDecoration(
                   color: AppColors.lightBlueHover,
@@ -42,11 +43,11 @@ class NotificationCard extends StatelessWidget {
                 child: Icon(
                   icon,
                   textDirection: TextDirection.ltr,
-                  size: 24,
+                  size: 24.sp,
                   color: AppColors.normalBlue,
                 ),
               ),
-              const SizedBox(width: 16),
+              SizedBox(width: 16.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -58,19 +59,19 @@ class NotificationCard extends StatelessWidget {
                         Expanded(
                           child: Text(
                             title,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: AppFontFamily.cairoSemiBold,
-                              fontSize: 16,
+                              fontSize: 16.sp,
                               color: AppColors.darkBlueHover,
                             ),
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        SizedBox(width: 8.w),
                         Text(
                           time,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: AppFontFamily.cairoSemiBold,
-                            fontSize: 12,
+                            fontSize: 12.sp,
                             height: 1.5,
                             letterSpacing: 0,
                             color: Color(0xff444748),
@@ -78,12 +79,12 @@ class NotificationCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8.h),
                     Text(
                       description,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: AppFontFamily.cairoRegular,
-                        fontSize: 12,
+                        fontSize: 12.sp,
                         color: AppColors.colorTextSecondary,
                       ),
                     ),

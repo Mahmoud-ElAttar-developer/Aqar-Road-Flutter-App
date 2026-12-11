@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
 import 'package:real_estate_app/features/profile/presentation/views/help_and_support/widgets/faq_item.dart';
 import 'package:real_estate_app/features/profile/presentation/views/help_and_support/widgets/support_contact_card.dart';
@@ -23,47 +24,47 @@ class HelpAndSupportScreen extends StatelessWidget {
             physics: const BouncingScrollPhysics(
               parent: AlwaysScrollableScrollPhysics(),
             ),
-            padding: const EdgeInsets.all(16),
-            children: const [
+            padding: EdgeInsets.all(16.r),
+            children: [
               Text(
                 'تواصل معنا',
                 style: TextStyle(
                   fontFamily: AppFontFamily.cairoBold,
-                  fontSize: 16,
+                  fontSize: 16.sp,
                   color: Color(0xff1a1c1c),
                 ),
               ),
-              SizedBox(height: 16),
+              SizedBox(height: 16.h),
               SupportContactCard(
                 title: 'واتساب',
                 icon: Icons.chat_outlined,
               ),
-              SizedBox(height: 16),
+              SizedBox(height: 16.h),
               SupportContactCard(
                 title: 'اتصال هاتفي',
                 subtitle: '1001234567',
                 icon: Icons.phone_outlined,
               ),
-              SizedBox(height: 16),
+              SizedBox(height: 16.h),
               SupportContactCard(
                 title: 'البريد الإلكتروني',
                 subtitle: 'support@brand.com',
                 icon: Icons.mail_outline,
               ),
-              SizedBox(height: 50),
+              SizedBox(height: 50.h),
               Text(
                 'الأسئلة الشائعة',
                 style: TextStyle(
                   fontFamily: AppFontFamily.cairoBold,
-                  fontSize: 16,
+                  fontSize: 16.sp,
                   color: AppColors.colorTextPrimary,
                 ),
               ),
-              SizedBox(height: 16),
+              SizedBox(height: 16.h),
               FaqItem(question: 'كيف يمكنني إضافة عقار جديد؟'),
-              SizedBox(height: 16),
+              SizedBox(height: 16.h),
               FaqItem(question: 'كيف أقوم بتعديل بيانات حسابي؟'),
-              SizedBox(height: 16),
+              SizedBox(height: 16.h),
               FaqItem(question: 'ما هي رسوم نشر إعلان عقاري؟'),
             ],
           ),

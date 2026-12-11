@@ -2,6 +2,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'package:real_estate_app/core/theme/app_colors.dart';
@@ -151,7 +152,7 @@ class _EditProfileViewState extends State<EditProfileView> {
               backgroundColor: AppColors.normalGold,
               textColor: Colors.white,
               width: double.infinity,
-              height: 50,
+              height: 50.h,
             ),
           ],
         ),

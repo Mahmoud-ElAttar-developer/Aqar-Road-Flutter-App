@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
 import 'package:real_estate_app/features/profile/presentation/views/notifications/widgets/notification_card.dart';
 import 'package:real_estate_app/features/profile/presentation/views/notifications/widgets/notification_section.dart';
@@ -22,13 +23,13 @@ class NotificationsScreen extends StatelessWidget {
         textDirection: TextDirection.rtl,
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: ListView(
               physics: const BouncingScrollPhysics(
                 parent: AlwaysScrollableScrollPhysics(),
               ),
-              padding: const EdgeInsets.only(top: 22, bottom: 16),
-              children: const [
+              padding: EdgeInsets.only(top: 22.h, bottom: 16.h),
+              children: [
                 NotificationSection(
                   title: 'اليوم',
                   children: [
@@ -38,7 +39,7 @@ class NotificationsScreen extends StatelessWidget {
                       time: 'منذ ساعتين',
                       icon: Icons.apartment,
                     ),
-                    SizedBox(height: 8),
+                    SizedBox(height: 8.h),
                     NotificationCard(
                       title: 'انخفاض في السعر',
                       description: 'انخفض سعر الفيلا التي قمت بحفظها في المرابع العربية بنسبة 5%.',
@@ -47,7 +48,7 @@ class NotificationsScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: 24),
+                SizedBox(height: 24.h),
                 NotificationSection(
                   title: 'الأمس',
                   children: [
@@ -58,7 +59,7 @@ class NotificationsScreen extends StatelessWidget {
                       time: 'أمس، 14:30',
                       icon: Icons.chat_outlined,
                     ),
-                    SizedBox(height: 8),
+                    SizedBox(height: 8.h),
                     NotificationCard(
                       title: 'تحديث التطبيق',
                       description: 'تم تحديث التطبيق بميزات جديدة لتسهيل البحث عن عقارك.',

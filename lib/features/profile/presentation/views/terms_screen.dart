@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -23,20 +24,20 @@ class TermsScreen extends StatelessWidget {
             physics: const BouncingScrollPhysics(
               parent: AlwaysScrollableScrollPhysics(),
             ),
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(16.r),
             children: [
               Container(
                 width: double.infinity,
-                constraints: const BoxConstraints(minHeight: 329),
-                padding: const EdgeInsets.all(24),
+                constraints: BoxConstraints(minHeight: 329.h),
+                padding: EdgeInsets.all(24.r),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(12.r),
                   border: Border.all(
                     color: const Color(0xffc4c7c7),
                   ),
                 ),
-                child: const Text(
+                child: Text(
                   'مرحبًا بكم في منصتنا العقارية. باستخدامكم لهذا التطبيق، فإنكم '
                       'توافقون على الالتزام بالشروط والأحكام التالية. يرجى قراءتها بعناية '
                       'قبل استخدام خدماتنا.\n\n'
@@ -52,7 +53,7 @@ class TermsScreen extends StatelessWidget {
                   textAlign: TextAlign.right,
                   style: TextStyle(
                     fontFamily: AppFontFamily.cairoRegular,
-                    fontSize: 15,
+                    fontSize: 15.sp,
                     color: Colors.black,
                   ),
                 ),
