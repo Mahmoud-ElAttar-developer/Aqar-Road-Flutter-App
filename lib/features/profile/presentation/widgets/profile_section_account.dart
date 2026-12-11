@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/models/profile_model.dart';
 import '../views/change_password_view.dart';
-import '../views/notifications_screen.dart';
+import '../views/notifications_view.dart';
 import 'profile_menu_item.dart';
 import 'profile_section.dart';
 
@@ -42,7 +42,7 @@ class ProfileSectionAccount extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const NotificationsScreen(),
+                    builder: (context) => const NotificationsView(),
                   ),
                 );
               },

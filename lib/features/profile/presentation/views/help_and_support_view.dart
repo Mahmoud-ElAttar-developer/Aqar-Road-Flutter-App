@@ -6,8 +6,8 @@ import 'package:real_estate_app/features/profile/presentation/widgets/support_co
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_font_family.dart';
 
-class HelpAndSupportScreen extends StatelessWidget {
-  const HelpAndSupportScreen({super.key});
+class HelpAndSupportView extends StatelessWidget {
+  const HelpAndSupportView({super.key});
 
   @override
   Widget build(BuildContext context) {

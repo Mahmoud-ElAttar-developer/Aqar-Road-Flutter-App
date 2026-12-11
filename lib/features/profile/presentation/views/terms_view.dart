@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import '../widgets/legal_content.dart';
 
-class TermsScreen extends StatelessWidget {
-  const TermsScreen({super.key});
+class TermsView extends StatelessWidget {
+  const TermsView({super.key});
 
   @override
   Widget build(BuildContext context) {

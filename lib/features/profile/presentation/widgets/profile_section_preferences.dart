@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../views/help_and_support_screen.dart';
+import '../views/help_and_support_view.dart';
 import '../views/privacy_policy_view.dart';
-import '../views/terms_screen.dart';
+import '../views/terms_view.dart';
 import 'profile_menu_item.dart';
 import 'profile_section.dart';
 
@@ -25,7 +25,7 @@ class ProfileSectionPreferences extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const HelpAndSupportScreen(),
+                    builder: (context) => const HelpAndSupportView(),
                   ),
                 );
               },
@@ -38,7 +38,7 @@ class ProfileSectionPreferences extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const TermsScreen(),
+                    builder: (context) => const TermsView(),
                   ),
                 );
               },
