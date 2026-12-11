@@ -6,8 +6,6 @@ import 'package:real_estate_app/features/profile/presentation/widgets/profile_se
 import 'package:real_estate_app/features/profile/presentation/widgets/user_profile_card.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_font_family.dart';
-
-
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
 
