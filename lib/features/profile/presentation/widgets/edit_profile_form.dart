@@ -12,7 +12,7 @@ class EditProfileForm extends StatelessWidget {
   final TextEditingController emailController;
   final TextEditingController phoneController;
 
-  final String initialCountryCode;
+  final String selectedCountryCode;
   final ValueChanged<String> onCountryCodeChanged;
 
   const EditProfileForm({
@@ -20,7 +20,7 @@ class EditProfileForm extends StatelessWidget {
     required this.nameController,
     required this.emailController,
     required this.phoneController,
-    required this.initialCountryCode,
+    required this.selectedCountryCode,
     required this.onCountryCodeChanged,
   });
 
@@ -55,7 +55,7 @@ class EditProfileForm extends StatelessWidget {
           controller: phoneController,
           label: 'رقم الهاتف',
           hint: 'أدخل رقم الهاتف',
-          initialCountryCode: initialCountryCode,
+          selectedCountryCode: selectedCountryCode,
           onCountryCodeChanged: onCountryCodeChanged,
           validator: (value, countryCode) {
             return FormValidators.validatePhone(

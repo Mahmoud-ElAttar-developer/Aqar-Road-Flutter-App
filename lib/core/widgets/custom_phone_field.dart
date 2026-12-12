@@ -22,6 +22,7 @@ class CustomPhoneField extends StatefulWidget {
     this.onChanged,
     this.onCountryCodeChanged,
     this.initialCountryCode = '+20',
+    this.selectedCountryCode,
     this.countryCodes = const ['+20', '+966', '+971', '+965'],
     this.fillColor = AppColors.lightGrey,
     this.borderRadius = 8,
@@ -34,14 +35,15 @@ class CustomPhoneField extends StatefulWidget {
   final String? hint;
   final PhoneFieldValidator? validator;
   final ValueChanged<String>? onChanged;
-
-  // Called when the user picks another country code.
   final ValueChanged<String>? onCountryCodeChanged;
 
   final String initialCountryCode;
+
+  // Used when the parent controls the selected country code.
+  final String? selectedCountryCode;
+
   final List<String> countryCodes;
 
-  // Styling.
   final Color fillColor;
   final double borderRadius;
   final double codeBoxWidth;
@@ -54,11 +56,12 @@ class CustomPhoneField extends StatefulWidget {
 class _CustomPhoneFieldState extends State<CustomPhoneField> {
   late String _selectedCode = widget.initialCountryCode;
 
-  // Detects the country code from the entered phone number.
+  String get _currentCode =>
+      widget.selectedCountryCode ?? _selectedCode;
+
   String? _detectCountryCode(String phone) {
     final normalizedPhone = phone.trim();
 
-    // Detect international numbers starting with +.
     if (normalizedPhone.startsWith('+')) {
       final matchingCodes = widget.countryCodes
           .where((code) => normalizedPhone.startsWith(code))
@@ -70,7 +73,6 @@ class _CustomPhoneFieldState extends State<CustomPhoneField> {
       }
     }
 
-    // Detect Egyptian mobile numbers.
     if (RegExp(r'^01[0125]').hasMatch(normalizedPhone) &&
         widget.countryCodes.contains('+20')) {
       return '+20';
@@ -79,22 +81,29 @@ class _CustomPhoneFieldState extends State<CustomPhoneField> {
     return null;
   }
 
-  // Handles phone number changes and updates the country code.
+  void _updateCountryCode(String code) {
+    if (code == _currentCode) return;
+
+    // Keep local state only for screens that do not use Cubit control.
+    if (widget.selectedCountryCode == null) {
+      setState(() {
+        _selectedCode = code;
+      });
+    }
+
+    widget.onCountryCodeChanged?.call(code);
+  }
+
   void _handlePhoneChanged(String value) {
     final detectedCode = _detectCountryCode(value);
 
-    if (detectedCode != null && detectedCode != _selectedCode) {
-      setState(() {
-        _selectedCode = detectedCode;
-      });
-
-      widget.onCountryCodeChanged?.call(detectedCode);
+    if (detectedCode != null) {
+      _updateCountryCode(detectedCode);
     }
 
     widget.onChanged?.call(value);
   }
 
-  // Country code dropdown box.
   Widget _buildCodeBox() {
     return Container(
       width: widget.codeBoxWidth,
@@ -106,7 +115,7 @@ class _CustomPhoneFieldState extends State<CustomPhoneField> {
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
-          value: _selectedCode,
+          value: _currentCode,
           isExpanded: true,
           icon: const Icon(
             Icons.keyboard_arrow_down,
@@ -118,7 +127,6 @@ class _CustomPhoneFieldState extends State<CustomPhoneField> {
               .map(
                 (code) => DropdownMenuItem<String>(
                   value: code,
-                  // Keep the code left-to-right inside an RTL layout.
                   child: Directionality(
                     textDirection: TextDirection.ltr,
                     child: Text(code),
@@ -128,12 +136,7 @@ class _CustomPhoneFieldState extends State<CustomPhoneField> {
               .toList(),
           onChanged: (value) {
             if (value == null) return;
-
-            setState(() {
-              _selectedCode = value;
-            });
-
-            widget.onCountryCodeChanged?.call(value);
+            _updateCountryCode(value);
           },
         ),
       ),
@@ -155,11 +158,9 @@ class _CustomPhoneFieldState extends State<CustomPhoneField> {
           ),
           SizedBox(height: AppSpacing.v8),
         ],
-
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Phone number field.
             Expanded(
               child: CustomTextField(
                 controller: widget.controller,
@@ -168,7 +169,7 @@ class _CustomPhoneFieldState extends State<CustomPhoneField> {
                 validator: (value) {
                   return widget.validator?.call(
                     value,
-                    _selectedCode,
+                    _currentCode,
                   );
                 },
                 onChanged: _handlePhoneChanged,
@@ -177,8 +178,6 @@ class _CustomPhoneFieldState extends State<CustomPhoneField> {
               ),
             ),
             SizedBox(width: AppSpacing.s8),
-
-            // Country code dropdown.
             _buildCodeBox(),
           ],
         ),
