@@ -15,6 +15,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool showNotifications; // إظهار الإشعارات
   final bool showMessages; // إظهار الرسائل
   final bool showProfile; // إظهار الحساب الشخصي
+  final VoidCallback? onGuestPressed; // الضغط على تصفح كزائر
+  final VoidCallback? onLanguagePressed; // الضغط على تغيير اللغة
 
   const CustomAppBar({
     super.key,
@@ -29,6 +31,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showNotifications = false,
     this.showMessages = false,
     this.showProfile = false,
+    this.onGuestPressed,
+    this.onLanguagePressed
   });
 
   @override
@@ -36,6 +40,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool languageInLeading =
+        showLanguage && !showBackButton && !showNotifications && !showMessages;
     return Directionality(
       textDirection: TextDirection.ltr,
       child: AppBar(
@@ -79,7 +85,19 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   size: 24,
                 ),
               )
-            : null,
+            : languageInLeading
+          ? TextButton(
+          onPressed: onLanguagePressed ?? () {},
+          child: const Text(
+            'EN',
+            style: TextStyle(
+              color: Color(0xFF1C2638),
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        )
+        : null,
 
         title: showLogo
             ? SvgPicture.asset(
@@ -107,19 +125,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   color: Color(0xFF6F643D),
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-
-          if (showLanguage)
-            TextButton(
-              onPressed: () {},
-              child: const Text(
-                'EN',
-                style: TextStyle(
-                  color: Color(0xFF1C2638),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
