@@ -50,4 +50,9 @@ class AppColors {
   static const Color confirmedAppointmentLine = Color(
     0xff22c55e,
   ); // Used for confirmed count too.
+
+  // For ended appointments
+  static const Color endedAppointmentStatusBG = Color(0xfff3f4f6);
+  static const Color endedAppointmentStatus = Color(0xff4b5563);
+  static const Color endedAppointmentLine = Color(0xff9ca3af);
 }

@@ -34,6 +34,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signIn => 'Log in';
 
   @override
+  String get userJourney => 'UserJourney';
+
+  @override
+  String get smartRealEstateSolutions => 'SmartRealEstateSolutions';
+
+  @override
   String get guestBrowse => 'Continue as guest';
 
   @override
