@@ -1,5 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:real_estate_app/features/home/presentation/views/home_screen.dart';
+
+import 'core/di/injection_container.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
@@ -34,6 +39,30 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => getIt<LanguageCubit>(),
+      child: BlocBuilder<LanguageCubit, LanguageState>(
+        builder: (context, state) {
+          return ScreenUtilInit(
+            designSize: const Size(375, 812),
+            minTextAdapt: true,
+            splitScreenMode: true,
+            builder: (context, child) {
+              return MaterialApp(
+              debugShowCheckedModeBanner: false,
+
+              locale: Locale("ar"),
+
+              supportedLocales: const [Locale('ar'), Locale('en')],
+
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+
+              home: const HomeScreen(),
+            );
+              },
+          );
+        },
+      ),
     return ScreenUtilInit(
       designSize: const Size(390, 844),
       minTextAdapt: true,
