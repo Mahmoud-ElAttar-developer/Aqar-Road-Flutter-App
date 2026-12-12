@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
+import 'package:real_estate_app/features/home/presentation/views/home_page.dart';
+import 'package:real_estate_app/features/help_and_legal/presentation/views/help_and_support_view.dart';
+import 'package:real_estate_app/features/notifications/presentation/views/notifications_view.dart';
+import 'package:real_estate_app/features/profile/presentation/views/profile_view.dart';
+import 'package:real_estate_app/features/search/presentation/views/search_view.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? title; // عنوان الصفحة
@@ -32,7 +37,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showMessages = false,
     this.showProfile = false,
     this.onGuestPressed,
-    this.onLanguagePressed
+    this.onLanguagePressed,
   });
 
   @override
@@ -45,9 +50,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     return Directionality(
       textDirection: TextDirection.ltr,
       child: AppBar(
-        leadingWidth: showNotifications && showMessages
-            ? 100
-            : 56,
+        leadingWidth: showNotifications && showMessages ? 100 : 56,
         backgroundColor: const Color(0xffF8F6F0),
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
@@ -58,7 +61,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 children: [
                   if (showNotifications)
                     IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.of(
+                          context,
+                        ).push(MaterialPageRoute(builder: (_) => const NotificationsView()));
+                      },
                       icon: SvgPicture.asset(
                         'assets/images/notifications_icon.svg',
                         width: 20,
@@ -86,18 +93,18 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
               )
             : languageInLeading
-          ? TextButton(
-          onPressed: onLanguagePressed ?? () {},
-          child: const Text(
-            'EN',
-            style: TextStyle(
-              color: Color(0xFF1C2638),
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        )
-        : null,
+            ? TextButton(
+                onPressed: onLanguagePressed ?? () {},
+                child: const Text(
+                  'EN',
+                  style: TextStyle(
+                    color: Color(0xFF1C2638),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              )
+            : null,
 
         title: showLogo
             ? SvgPicture.asset(
@@ -118,7 +125,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         actions: [
           if (showGuest)
             TextButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.of(context).pushReplacement(
+                  MaterialPageRoute(builder: (_) => const HomePage()),
+                );
+              },
               child: const Text(
                 'تصفح كزائر',
                 style: TextStyle(
@@ -131,7 +142,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
           if (showFilter)
             IconButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => const SearchView()));
+              },
               icon: SvgPicture.asset(
                 'assets/images/filter_icon.svg',
                 width: 20,
@@ -141,7 +156,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
           if (showSupport)
             TextButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => const HelpAndSupportView()));
+              },
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -170,7 +189,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
           if (showProfile)
             IconButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => const ProfileView()));
+              },
               icon: const Icon(
                 Icons.account_circle_outlined,
                 color: Color(0xFF1C2638),

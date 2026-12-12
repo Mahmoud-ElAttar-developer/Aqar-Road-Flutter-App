@@ -7,7 +7,8 @@ import 'package:real_estate_app/core/localization/language_cubit.dart';
 import 'package:real_estate_app/core/localization/language_state.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
-import 'package:real_estate_app/core/widgets/next_screen_placeholder.dart';
+import 'package:real_estate_app/features/auth/presentation/views/login_page.dart';
+import 'package:real_estate_app/features/home/presentation/views/home_page.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
 import '../widgets/onboarding_page_content.dart';
@@ -39,15 +40,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _pageController = PageController();
   }
 
-  void _changePage(int index) {
-    if (index < 0 || index >= _images.length) return;
+  // void _changePage(int index) {
+  //   if (index < 0 || index >= _images.length) return;
 
-    _pageController.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 400),
-      curve: Curves.easeInOut,
-    );
-  }
+  //   _pageController.animateToPage(
+  //     index,
+  //     duration: const Duration(milliseconds: 400),
+  //     curve: Curves.easeInOut,
+  //   );
+  // }
 
   void _handlePageChanged(int index) {
     setState(() {
@@ -64,10 +65,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _navigateToLogin() {
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const NextScreenPlaceholder()),
+      MaterialPageRoute(builder: (_) => const LoginPage()),
     );
   }
 
+  void _navigateToHome() {
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const HomePage()),
+    );
+  }
+  
   @override
   void dispose() {
     _pageController.dispose();
@@ -147,7 +154,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           _TopActionButton(
                             text: localizations.guestBrowse,
                             onPressed:
-                                widget.onGuestPressed ?? _navigateToLogin,
+                                widget.onGuestPressed ?? _navigateToHome,
                           ),
                         ],
                       ),

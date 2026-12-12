@@ -81,8 +81,9 @@ class _LoginViewState extends State<_LoginView> {
           previous.status != current.status &&
           current.status == LoginStatus.success,
       listener: (context, state) {
-        Navigator.of(context).pushReplacement(
-            MaterialPageRoute<void>(builder: (_) => HomePage()));
+        Navigator.of(
+          context,
+        ).pushReplacement(MaterialPageRoute<void>(builder: (_) => HomePage ()));
         CustomDialogs.showSuccess(
           context: context,
           title: l10n.welcomeBack,
@@ -94,7 +95,6 @@ class _LoginViewState extends State<_LoginView> {
           showLanguage: true,
           showGuest: true,
           onLanguagePressed: _toggleLanguage,
-          // TODO(navigation): onGuestPressed -> open the home screen as guest.
         ),
         body: AuthScrollBody(
           child: Form(
@@ -102,14 +102,8 @@ class _LoginViewState extends State<_LoginView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AuthHeader(
-                  showLogo: true,
-                  centered: true,
-                  title: l10n.welcomeBack,
-                  subtitle: l10n.loginIntro,
-                ),
+                AuthHeader(title: l10n.welcomeBack, subtitle: l10n.loginIntro),
                 SizedBox(height: AppSpacing.v24),
-
                 // Phone number.
                 CustomPhoneField(
                   controller: _phoneController,
@@ -156,7 +150,9 @@ class _LoginViewState extends State<_LoginView> {
                   prefix: l10n.dontHaveAccount,
                   actionLabel: l10n.signUp,
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(builder: (_) => const RegisterPage()),
+                    MaterialPageRoute<void>(
+                      builder: (_) => const RegisterPage(),
+                    ),
                   ),
                 ),
                 SizedBox(height: AppSpacing.v8),

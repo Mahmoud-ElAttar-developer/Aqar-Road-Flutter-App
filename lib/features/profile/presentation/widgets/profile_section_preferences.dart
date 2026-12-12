@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../views/help_and_support_view.dart';
-import '../views/privacy_policy_view.dart';
-import '../views/terms_view.dart';
+import '../../../help_and_legal/presentation/views/help_and_support_view.dart';
+import '../../../help_and_legal/presentation/views/privacy_policy_view.dart';
+import '../../../help_and_legal/presentation/views/terms_view.dart';
 import 'profile_menu_item.dart';
 import 'profile_section.dart';
 

@@ -1,12 +1,11 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
+import 'package:real_estate_app/features/search/presentation/views/search_view.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class SearchBarSection extends StatelessWidget {
   const SearchBarSection({super.key});
-
 
   @override
   Widget build(BuildContext context) {
@@ -17,10 +16,7 @@ class SearchBarSection extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 12.w),
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border.all(
-          color: AppColors.e2White,
-          width: 1.5.w,
-        ),
+        border: Border.all(color: AppColors.e2White, width: 1.5.w),
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: Directionality(
@@ -39,12 +35,18 @@ class SearchBarSection extends StatelessWidget {
             // Search TextField
             Expanded(
               child: TextField(
+                readOnly: true,
+                onTap: () {
+                  Navigator.of(
+                    context,
+                  ).push(MaterialPageRoute(builder: (_) => const SearchView()));
+                },
+
                 decoration: InputDecoration(
-                  hintText:
-                  loc.searchPropertyHint,
+                  hintText: loc.searchPropertyHint,
                   hintStyle: TextStyle(
                     fontSize: 14.sp,
-                    color: AppColors.colorTextSecondary
+                    color: AppColors.colorTextSecondary,
                   ),
                   border: InputBorder.none,
                   enabledBorder: InputBorder.none,
@@ -65,11 +67,7 @@ class SearchBarSection extends StatelessWidget {
                 color: AppColors.normalGold,
                 borderRadius: BorderRadius.circular(17.r),
               ),
-              child: Icon(
-                Icons.tune,
-                color: Colors.white,
-                size: 18.sp,
-              ),
+              child: Icon(Icons.tune, color: Colors.white, size: 18.sp),
             ),
           ],
         ),
