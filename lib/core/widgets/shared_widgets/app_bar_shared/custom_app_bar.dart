@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:real_estate_app/core/theme/app_colors.dart';
+import 'package:real_estate_app/core/theme/app_text_styles.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? title; // عنوان الصفحة
@@ -88,10 +90,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             : title != null
             ? Text(
                 title!,
-                style: const TextStyle(
-                  color: Color(0xFF1C2638),
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
+                style: AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(
+                  fontSize: 18,
+                  color: AppColors.darkerBlue,
                 ),
               )
             : null,

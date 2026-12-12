@@ -1,0 +1,269 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:real_estate_app/core/theme/app_colors.dart';
+import 'package:real_estate_app/core/theme/app_font_family.dart';
+import 'package:real_estate_app/core/theme/app_font_weight.dart';
+import 'package:real_estate_app/core/theme/app_text_styles.dart';
+
+class CalendarWidget extends StatefulWidget {
+  const CalendarWidget({super.key, this.initialDate, this.onDateSelected});
+
+  final DateTime? initialDate;
+  final ValueChanged<DateTime?>? onDateSelected;
+
+  @override
+  CalendarWidgetState createState() => CalendarWidgetState();
+}
+
+class CalendarWidgetState extends State<CalendarWidget> {
+  DateTime? _selectedDate;
+  late DateTime _displayedMonth;
+
+  static const List<String> _months = [
+    'يناير',
+    'فبراير',
+    'مارس',
+    'أبريل',
+    'مايو',
+    'يونيو',
+    'يوليو',
+    'أغسطس',
+    'سبتمبر',
+    'أكتوبر',
+    'نوفمبر',
+    'ديسمبر',
+  ];
+
+  static const List<String> _weekDays = [
+    'أحد',
+    'إثن',
+    'ثلاث',
+    'أرب',
+    'خمس',
+    'جمع',
+    'سبت',
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+
+    _selectedDate = widget.initialDate == null
+        ? null
+        : _dateOnly(widget.initialDate!);
+
+    final initialMonth = widget.initialDate ?? DateTime.now();
+
+    _displayedMonth = DateTime(initialMonth.year, initialMonth.month);
+  }
+
+  DateTime _dateOnly(DateTime date) {
+    return DateTime(date.year, date.month, date.day);
+  }
+
+  bool _isSelected(DateTime date) {
+    return _selectedDate != null &&
+        date.year == _selectedDate!.year &&
+        date.month == _selectedDate!.month &&
+        date.day == _selectedDate!.day;
+  }
+
+  void _changeMonth(int amount) {
+    setState(() {
+      _displayedMonth = DateTime(
+        _displayedMonth.year,
+        _displayedMonth.month + amount,
+      );
+    });
+  }
+
+  void _selectDate(DateTime date) {
+    setState(() {
+      _selectedDate = date;
+    });
+
+    widget.onDateSelected?.call(date);
+  }
+
+  void clearSelection() {
+    setState(() {
+      _selectedDate = null;
+    });
+
+    widget.onDateSelected?.call(null);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 358.w,
+      height: 356.h,
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 10.h),
+      decoration: BoxDecoration(
+        color: Color(0xffffffff),
+        borderRadius: BorderRadius.circular(8.r),
+      ),
+      child: Directionality(
+        textDirection: TextDirection.rtl,
+        child: Column(
+          children: [
+            _buildMonthHeader(),
+
+            SizedBox(height: 8.h),
+
+            _buildWeekDays(),
+
+            SizedBox(height: 4.h),
+
+            Expanded(child: _buildCalendarGrid()),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMonthHeader() {
+    return SizedBox(
+      height: 36.h,
+      child: Row(
+        children: [
+          _buildNavigationButton(
+            icon: Icons.chevron_left_rounded,
+            onPressed: () => _changeMonth(-1),
+          ),
+
+          Expanded(
+            child: Text(
+              '${_months[_displayedMonth.month - 1]} ${_displayedMonth.year}',
+              textAlign: TextAlign.center,
+              style: AppTextStyles.cairoFont16BlueBoldW700(),
+            ),
+          ),
+
+          _buildNavigationButton(
+            icon: Icons.chevron_right_rounded,
+            onPressed: () => _changeMonth(1),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildNavigationButton({
+    required IconData icon,
+    required VoidCallback onPressed,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Color(0xffeaecef),
+        borderRadius: BorderRadius.circular(9999.r),
+      ),
+      width: 32.w,
+      height: 32.h,
+      child: IconButton(
+        onPressed: onPressed,
+        padding: EdgeInsets.zero,
+        visualDensity: VisualDensity.compact,
+        icon: Icon(icon, size: 24.sp, color: AppColors.darkBlueHover),
+      ),
+    );
+  }
+
+  Widget _buildWeekDays() {
+    return SizedBox(
+      height: 28.h,
+      child: Row(
+        children: _weekDays.map((day) {
+          return Expanded(
+            child: Center(
+              child: Text(
+                day,
+                maxLines: 1,
+                overflow: TextOverflow.visible,
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  fontWeight: AppFontWeight.bold,
+                  fontFamily: AppFontFamily.cairoBold,
+                  color: Color(0xff6b7280),
+                  height: 16 / 12,
+                ),
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  Widget _buildCalendarGrid() {
+    final firstDayOfMonth = DateTime(
+      _displayedMonth.year,
+      _displayedMonth.month,
+      1,
+    );
+
+    // Sunday = 0, Monday = 1, ... Saturday = 6.
+    final startingWeekday = firstDayOfMonth.weekday % 7;
+
+    final daysInMonth = DateTime(
+      _displayedMonth.year,
+      _displayedMonth.month + 1,
+      0,
+    ).day;
+
+    return GridView.builder(
+      padding: EdgeInsets.zero,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: 42,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 7,
+        childAspectRatio: 1.12,
+      ),
+      itemBuilder: (context, index) {
+        final dayNumber = index - startingWeekday + 1;
+
+        if (dayNumber < 1 || dayNumber > daysInMonth) {
+          return const SizedBox.shrink();
+        }
+
+        final date = DateTime(
+          _displayedMonth.year,
+          _displayedMonth.month,
+          dayNumber,
+        );
+
+        return _buildDayCell(date);
+      },
+    );
+  }
+
+  Widget _buildDayCell(DateTime date) {
+    final isSelected = _isSelected(date);
+
+    return Center(
+      child: InkWell(
+        onTap: () => _selectDate(date),
+        borderRadius: BorderRadius.circular(30.r),
+        child: Container(
+          width: 30.w,
+          height: 30.h,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: isSelected ? AppColors.normalGold : Colors.transparent,
+            shape: BoxShape.circle,
+          ),
+          child: Text(
+            '${date.day}',
+            style: TextStyle(
+              fontSize: 12.sp,
+              fontFamily: AppFontFamily.cairoBold,
+              fontWeight: FontWeight.w700,
+              height: 18 / 12,
+              color: isSelected ? Color(0xffffffff) : AppColors.darkBlueHover,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
