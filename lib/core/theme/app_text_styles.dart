@@ -1,5 +1,4 @@
-import 'dart:ui' show FontWeight, Color;
-import 'package:flutter/painting.dart'; 
+import 'package:flutter/painting.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:real_estate_app/core/theme/app_colors.dart';
+import 'package:real_estate_app/core/theme/app_text_styles.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? title; // عنوان الصفحة
@@ -43,7 +45,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     return Directionality(
       textDirection: TextDirection.ltr,
       child: AppBar(
+        leadingWidth: showNotifications && showMessages
+            ? 100
+            : 56,
         backgroundColor: const Color(0xffF8F6F0),
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
+        elevation: 0,
         centerTitle: true,
         leading: showNotifications || showMessages
             ? Row(
@@ -92,17 +100,17 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         : null,
 
         title: showLogo
-            ? SvgPicture.asset('assets/images/logo_icon.svg',
-          width: 55,
+            ? SvgPicture.asset(
+                'assets/images/logo_icon.svg',
+                width: 55,
                 height: 55,
               )
             : title != null
             ? Text(
                 title!,
-                style: const TextStyle(
-                  color: Color(0xFF1C2638),
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
+                style: AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(
+                  fontSize: 18,
+                  color: AppColors.darkerBlue,
                 ),
               )
             : null,

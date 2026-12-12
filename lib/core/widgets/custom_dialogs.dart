@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:real_estate_app/core/theme/app_colors.dart';
+import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 
 /// this class contain four dialogs (success dialog, error dialog, alert dialog, confirmation dialog).
 class CustomDialogs {
@@ -124,7 +127,6 @@ class CustomDialogs {
       context: context,
       barrierDismissible: barrierDismissible,
       builder: (dialogContext) {
-        final theme = Theme.of(dialogContext);
         return AlertDialog(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
@@ -138,9 +140,7 @@ class CustomDialogs {
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 24.sp),
               ),
 
               if (message != null && message.trim().isNotEmpty) ...[
@@ -151,12 +151,14 @@ class CustomDialogs {
           ),
           actionsAlignment: MainAxisAlignment.center,
           actions: [
-            FilledButton(
+            CustomPrimaryButton(
+              text: buttonLabel,
               onPressed: () {
                 Navigator.of(dialogContext).pop();
                 onPressed?.call();
               },
-              child: Text(buttonLabel),
+              backgroundColor: AppColors.normalGold,
+              textColor: Colors.white,
             ),
           ],
         );
