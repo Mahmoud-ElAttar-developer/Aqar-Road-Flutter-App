@@ -452,6 +452,60 @@ abstract class AppLocalizations {
   /// **'أوافق على البيانات المذكورة أعلاه'**
   String get agreeToInformation;
 
+  /// No description provided for @nationalIdHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'كما هو موضح بالبطاقة'**
+  String get nationalIdHint;
+
+  /// No description provided for @requiredField.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get requiredField;
+
+  /// No description provided for @invalidPhoneNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى إدخال رقم هاتف صحيح'**
+  String get invalidPhoneNumber;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى إدخال بريد إلكتروني صحيح'**
+  String get invalidEmail;
+
+  /// No description provided for @invalidNationalId.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقم القومي يجب أن يتكون من 14 رقمًا'**
+  String get invalidNationalId;
+
+  /// No description provided for @passwordRequirementsNotMet.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور لا تستوفي الشروط المطلوبة'**
+  String get passwordRequirementsNotMet;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمتا المرور غير متطابقتين'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @mustConfirmInformation.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب الموافقة على البيانات للمتابعة'**
+  String get mustConfirmInformation;
+
+  /// No description provided for @accountCreatedSuccessfully.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إنشاء حسابك بنجاح'**
+  String get accountCreatedSuccessfully;
+
   /// No description provided for @support.
   ///
   /// In ar, this message translates to:

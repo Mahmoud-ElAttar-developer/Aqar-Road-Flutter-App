@@ -203,6 +203,36 @@ class AppLocalizationsEn extends AppLocalizations {
       'I agree that the information above is correct';
 
   @override
+  String get nationalIdHint => 'As shown on your ID card';
+
+  @override
+  String get requiredField => 'This field is required';
+
+  @override
+  String get invalidPhoneNumber => 'Please enter a valid phone number';
+
+  @override
+  String get invalidEmail => 'Please enter a valid email address';
+
+  @override
+  String get invalidNationalId => 'The national ID must be 14 digits';
+
+  @override
+  String get passwordRequirementsNotMet =>
+      'The password does not meet the requirements';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get mustConfirmInformation =>
+      'You must confirm the information to continue';
+
+  @override
+  String get accountCreatedSuccessfully =>
+      'Your account has been created successfully';
+
+  @override
   String get support => 'Support';
 
   @override

@@ -201,6 +201,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get agreeToInformation => 'أوافق على البيانات المذكورة أعلاه';
 
   @override
+  String get nationalIdHint => 'كما هو موضح بالبطاقة';
+
+  @override
+  String get requiredField => 'هذا الحقل مطلوب';
+
+  @override
+  String get invalidPhoneNumber => 'يرجى إدخال رقم هاتف صحيح';
+
+  @override
+  String get invalidEmail => 'يرجى إدخال بريد إلكتروني صحيح';
+
+  @override
+  String get invalidNationalId => 'الرقم القومي يجب أن يتكون من 14 رقمًا';
+
+  @override
+  String get passwordRequirementsNotMet =>
+      'كلمة المرور لا تستوفي الشروط المطلوبة';
+
+  @override
+  String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get mustConfirmInformation => 'يجب الموافقة على البيانات للمتابعة';
+
+  @override
+  String get accountCreatedSuccessfully => 'تم إنشاء حسابك بنجاح';
+
+  @override
   String get support => 'الدعم';
 
   @override
