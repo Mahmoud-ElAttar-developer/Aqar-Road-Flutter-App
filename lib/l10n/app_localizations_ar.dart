@@ -34,6 +34,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signIn => 'تسجيل الدخول';
 
   @override
+  String get userJourney => 'مسار المستخدم';
+
+  @override
+  String get smartRealEstateSolutions => 'حلول ذكية لكل احتياتاجتك العقاريه';
+
+  @override
   String get guestBrowse => 'تصفح كزائر';
 
   @override
@@ -307,7 +313,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get integratedPropertySearch =>
-      'نقدم لك تجربة بحث عقارية متكاملة لمساعدتك في العثور على المكان المثالي.';
+      'نقدم لك تجربة بحث عقارية\n متكاملة\n\n لمساعدتك في العثور على\n المكان المثالي.';
 
   @override
   String get luxuryStartsHere => 'حياة راقية تبدأ من هنا';

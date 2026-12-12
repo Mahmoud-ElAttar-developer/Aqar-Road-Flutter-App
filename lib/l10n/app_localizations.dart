@@ -78,7 +78,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,7 +87,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -142,6 +145,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تسجيل الدخول'**
   String get signIn;
+
+  /// No description provided for @userJourney.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسار المستخدم'**
+  String get userJourney;
+
+  /// No description provided for @smartRealEstateSolutions.
+  ///
+  /// In ar, this message translates to:
+  /// **'حلول ذكية لكل احتياتاجتك العقاريه'**
+  String get smartRealEstateSolutions;
 
   /// No description provided for @guestBrowse.
   ///
@@ -656,7 +671,7 @@ abstract class AppLocalizations {
   /// No description provided for @integratedPropertySearch.
   ///
   /// In ar, this message translates to:
-  /// **'نقدم لك تجربة بحث عقارية متكاملة لمساعدتك في العثور على المكان المثالي.'**
+  /// **'نقدم لك تجربة بحث عقارية\n متكاملة\n\n لمساعدتك في العثور على\n المكان المثالي.'**
   String get integratedPropertySearch;
 
   /// No description provided for @luxuryStartsHere.
