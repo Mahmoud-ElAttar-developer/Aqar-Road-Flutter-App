@@ -118,7 +118,7 @@ class _EditProfileViewState extends State<EditProfileView> {
             SizedBox(height: AppSpacing.v32),
 
             CustomPrimaryButton(
-              text: 'حفظ التعديلات',
+              text: 'حفظ التغييرات',
               onPressed: () => _saveProfile(context),
               backgroundColor: AppColors.normalGold,
               textColor: Colors.white,
