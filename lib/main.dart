@@ -8,8 +8,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/localization/language_cubit.dart';
 import 'package:real_estate_app/core/localization/language_state.dart';
-import 'package:real_estate_app/features/appointments/presentation/views/appointments_view.dart';
-import 'package:real_estate_app/features/my_properties/presentation/views/my_properties_view.dart';
 import 'package:real_estate_app/features/onboarding/presentation/views/onboarding_screen.dart';
 import 'package:real_estate_app/features/onboarding/presentation/views/splash_screen.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
@@ -54,20 +52,19 @@ class MyApp extends StatelessWidget {
                   GlobalWidgetsLocalizations.delegate,
                   GlobalCupertinoLocalizations.delegate,
                 ],
-                // home: Builder(
-                //   builder: (context) {
-                //     return SplashScreen(
-                //       onCompleted: () {
-                //         Navigator.of(context).pushReplacement(
-                //           MaterialPageRoute(
-                //             builder: (_) => const OnboardingScreen(),
-                //           ),
-                //         );
-                //       },
-                //     );
-                //   },
-                // ),
-                home: MyPropertiesView(),
+                home: Builder(
+                  builder: (context) {
+                    return SplashScreen(
+                      onCompleted: () {
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(
+                            builder: (_) => const OnboardingScreen(),
+                          ),
+                        );
+                      },
+                    );
+                  },
+                ),
               );
             },
           ),
