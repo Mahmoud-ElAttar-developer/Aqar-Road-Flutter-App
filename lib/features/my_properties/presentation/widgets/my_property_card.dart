@@ -28,10 +28,7 @@ class MyPropertyCard extends StatelessWidget {
   final VoidCallback? onDelete;
   final VoidCallback? onTap;
 
-  static const Color _primaryColor = Color(0xFF1F2937);
-  static const Color _goldColor = Color(0xFFB7A56A);
   static const Color _backgroundColor = Color(0xFFF8F7EF);
-  static const Color _redColor = Color(0xFFB84B4B);
 
   @override
   Widget build(BuildContext context) {
