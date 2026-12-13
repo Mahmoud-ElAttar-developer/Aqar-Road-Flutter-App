@@ -68,12 +68,16 @@ class _EditProfileViewState extends State<EditProfileView> {
       return;
     }
 
+    final cubit = context.read<EditProfileCubit>();
+
     final updatedProfile = UpdateProfileRequestModel(
       name: _nameController.text.trim(),
       email: _emailController.text.trim(),
-      countryCode: context.read<EditProfileCubit>().state.countryCode,
+      countryCode: cubit.state.countryCode,
       phone: _phoneController.text.trim(),
     );
+
+    cubit.updateProfile(updatedProfile);
 
     Navigator.pop(context, updatedProfile);
   }
