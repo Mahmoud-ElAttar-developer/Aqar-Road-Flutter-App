@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,9 +9,25 @@ import 'package:real_estate_app/features/profile/presentation/view_models/edit_p
 class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({super.key});
 
+  Future<void> _pickImage(BuildContext context) async {
+    try {
+      await context.read<EditProfileCubit>().pickImage();
+    } catch (_) {
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('حدث خطأ أثناء اختيار الصورة'),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<EditProfileCubit, EditProfileState>(
+      buildWhen: (previous, current) =>
+          previous.selectedImage != current.selectedImage,
       builder: (context, state) {
         return Stack(
           clipBehavior: Clip.none,
@@ -43,19 +58,7 @@ class ProfileAvatar extends StatelessWidget {
                     ),
                   ),
                   child: InkWell(
-                    onTap: () async {
-                      try {
-                        await context.read<EditProfileCubit>().pickImage();
-                      } catch (_) {
-                        if (!context.mounted) return;
-
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('حدث خطأ أثناء اختيار الصورة'),
-                          ),
-                        );
-                      }
-                    },
+                    onTap: () => _pickImage(context),
                     customBorder: const CircleBorder(),
                     child: Padding(
                       padding: EdgeInsets.all(5.r),

@@ -80,60 +80,53 @@ class _EditProfileViewState extends State<EditProfileView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => EditProfileCubit(
-        initialCountryCode: widget.profile.countryCode,
+    return Scaffold(
+      appBar: const CustomAppBar(
+        title: 'تعديل البيانات الشخصية',
+        showBackButton: true,
       ),
-      child: Builder(
-        builder: (context) {
-          return Scaffold(
-            appBar: const CustomAppBar(
-              title: 'تعديل البيانات الشخصية',
-              showBackButton: true,
-            ),
-            body: SingleChildScrollView(
-              padding: EdgeInsets.all(AppSpacing.v16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  const ProfileAvatar(),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(AppSpacing.v16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            const ProfileAvatar(),
 
-                  SizedBox(height: AppSpacing.v24),
+            SizedBox(height: AppSpacing.v24),
 
-                  Form(
-                    key: _formKey,
-                    child: BlocBuilder<EditProfileCubit, EditProfileState>(
-                      builder: (context, state) {
-                        return EditProfileForm(
-                          nameController: _nameController,
-                          emailController: _emailController,
-                          phoneController: _phoneController,
-                          selectedCountryCode: state.countryCode,
-                          onCountryCodeChanged: (code) {
-                            context
-                                .read<EditProfileCubit>()
-                                .updateCountryCode(code);
-                          },
-                        );
-                      },
-                    ),
-                  ),
-
-                  SizedBox(height: AppSpacing.v32),
-
-                  CustomPrimaryButton(
-                    text: 'حفظ التعديلات',
-                    onPressed: () => _saveProfile(context),
-                    backgroundColor: AppColors.normalGold,
-                    textColor: Colors.white,
-                    width: double.infinity,
-                    height: 50.h,
-                  ),
-                ],
+            Form(
+              key: _formKey,
+              child: BlocBuilder<EditProfileCubit, EditProfileState>(
+                buildWhen: (previous, current) =>
+                    previous.countryCode != current.countryCode,
+                builder: (context, state) {
+                  return EditProfileForm(
+                    nameController: _nameController,
+                    emailController: _emailController,
+                    phoneController: _phoneController,
+                    selectedCountryCode: state.countryCode,
+                    onCountryCodeChanged: (code) {
+                      context
+                          .read<EditProfileCubit>()
+                          .updateCountryCode(code);
+                    },
+                  );
+                },
               ),
             ),
-          );
-        },
+
+            SizedBox(height: AppSpacing.v32),
+
+            CustomPrimaryButton(
+              text: 'حفظ التعديلات',
+              onPressed: () => _saveProfile(context),
+              backgroundColor: AppColors.normalGold,
+              textColor: Colors.white,
+              width: double.infinity,
+              height: 50.h,
+            ),
+          ],
+        ),
       ),
     );
   }
