@@ -5,32 +5,31 @@ import 'package:real_estate_app/features/home/presentation/widgets/hero_section.
 import 'package:real_estate_app/features/home/presentation/widgets/map_banner.dart';
 import 'package:real_estate_app/features/home/presentation/widgets/user_journy_section.dart';
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+class HomePage  extends StatelessWidget {
+  const HomePage ({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-          bottom: false,
-          child:CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(child:  CustomAppBar(
+        bottom: false,
+        child: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: CustomAppBar(
                 showNotifications: true,
                 showMessages: true,
                 showProfile: true,
                 showLogo: true,
-
-              )),
-              SliverToBoxAdapter(child: const HeroSection()),
-              SliverToBoxAdapter(child: const FeaturedSection()),
-              SliverToBoxAdapter(child: const MapBanner()),
-              SliverToBoxAdapter(child: const UserJourneySection()),
-
-
-
-            ],
-          ) )
+              ),
+            ),
+            const SliverToBoxAdapter(child: HeroSection()),
+            const SliverToBoxAdapter(child: FeaturedSection()),
+            const SliverToBoxAdapter(child: MapBanner()),
+            const SliverToBoxAdapter(child: UserJourneySection()),
+          ],
+        ),
+      ),
     );
   }
 }

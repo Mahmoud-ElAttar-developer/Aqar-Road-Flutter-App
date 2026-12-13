@@ -7,8 +7,8 @@ import 'package:real_estate_app/core/localization/language_cubit.dart';
 import 'package:real_estate_app/core/localization/language_state.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
+import 'package:real_estate_app/core/widgets/main_layout.dart';
 import 'package:real_estate_app/features/auth/presentation/views/login_page.dart';
-import 'package:real_estate_app/features/home/presentation/views/home_page.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
 import '../widgets/onboarding_page_content.dart';
@@ -71,7 +71,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _navigateToHome() {
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const HomePage()),
+      MaterialPageRoute(builder: (_) => const MainLayout()),
     );
   }
   

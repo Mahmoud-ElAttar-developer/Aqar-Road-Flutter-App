@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
-import 'package:real_estate_app/features/home/presentation/views/home_page.dart';
+import 'package:real_estate_app/core/widgets/main_layout.dart';
 import 'package:real_estate_app/features/help_and_legal/presentation/views/help_and_support_view.dart';
 import 'package:real_estate_app/features/notifications/presentation/views/notifications_view.dart';
 import 'package:real_estate_app/features/profile/presentation/views/profile_view.dart';
@@ -135,7 +135,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             TextButton(
               onPressed: () {
                 Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (_) => const HomePage()),
+                  MaterialPageRoute(builder: (_) => const MainLayout()),
                 );
               },
               child: const Text(
@@ -204,7 +204,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               },
               icon: const Icon(
                 Icons.account_circle_outlined,
-                color: Color(0xFF1C2638),
+                color: Color.fromARGB(255, 12, 45, 108),
                 size: 30,
               ),
             ),

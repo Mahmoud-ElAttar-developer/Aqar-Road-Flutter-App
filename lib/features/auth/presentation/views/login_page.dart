@@ -11,6 +11,7 @@ import 'package:real_estate_app/core/widgets/custom_dialogs.dart';
 import 'package:real_estate_app/core/widgets/custom_phone_field.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 import 'package:real_estate_app/core/widgets/custom_text_field.dart';
+import 'package:real_estate_app/core/widgets/main_layout.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/login/login_cubit.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/login/login_state.dart';
@@ -18,7 +19,6 @@ import 'package:real_estate_app/features/auth/presentation/views/register_page.d
 import 'package:real_estate_app/features/auth/presentation/widgets/auth_header.dart';
 import 'package:real_estate_app/features/auth/presentation/widgets/auth_link_row.dart';
 import 'package:real_estate_app/features/auth/presentation/widgets/auth_scroll_body.dart';
-import 'package:real_estate_app/features/home/presentation/views/home_page.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class LoginPage extends StatelessWidget {
@@ -83,7 +83,7 @@ class _LoginViewState extends State<_LoginView> {
       listener: (context, state) {
         Navigator.of(
           context,
-        ).pushReplacement(MaterialPageRoute<void>(builder: (_) => HomePage ()));
+        ).pushReplacement(MaterialPageRoute<void>(builder: (_) => MainLayout ()));
         CustomDialogs.showSuccess(
           context: context,
           title: l10n.welcomeBack,
