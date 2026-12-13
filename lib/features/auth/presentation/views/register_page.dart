@@ -14,7 +14,7 @@ import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custo
 import 'package:real_estate_app/features/auth/presentation/view_models/register/register_cubit.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/register/register_state.dart';
 import 'package:real_estate_app/features/auth/presentation/views/verification_page.dart';
-import 'package:real_estate_app/features/auth/presentation/widgets/auth_header.dart';
+import 'package:real_estate_app/features/forgot_password/presentation/widgets/auth_header.dart';
 import 'package:real_estate_app/features/auth/presentation/widgets/auth_link_row.dart';
 import 'package:real_estate_app/features/auth/presentation/widgets/auth_scroll_body.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';

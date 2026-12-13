@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:real_estate_app/features/auth/presentation/view_models/forgot_password_cubit.dart';
-import 'package:real_estate_app/features/auth/presentation/view_models/forgot_password_state.dart';
+import 'package:real_estate_app/features/forgot_password/presentation/view_models/forgot_password_cubit.dart';
+import 'package:real_estate_app/features/forgot_password/presentation/view_models/forgot_password_state.dart';
 import 'package:real_estate_app/features/auth/presentation/views/verify_code_view.dart';
 import 'package:real_estate_app/features/profile/data/models/profile_model.dart';
 import 'package:real_estate_app/features/profile/presentation/view_models/change_password/change_password_cubit.dart';

@@ -9,12 +9,12 @@ import 'package:real_estate_app/core/widgets/custom_phone_field.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 import 'package:real_estate_app/core/widgets/custom_text_field.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
-import 'package:real_estate_app/features/auth/presentation/view_models/forgot_password_cubit.dart';
-import 'package:real_estate_app/features/auth/presentation/view_models/forgot_password_state.dart';
-import 'package:real_estate_app/features/auth/presentation/views/email_confirmation_view.dart';
+import 'package:real_estate_app/features/forgot_password/presentation/view_models/forgot_password_cubit.dart';
+import 'package:real_estate_app/features/forgot_password/presentation/view_models/forgot_password_state.dart';
+import 'package:real_estate_app/features/forgot_password/presentation/views/email_confirmation_view.dart';
 import 'package:real_estate_app/features/auth/presentation/views/verify_code_view.dart';
-import 'package:real_estate_app/features/auth/presentation/widgets/auth_header.dart';
-import 'package:real_estate_app/features/auth/presentation/widgets/auth_stepper.dart';
+import 'package:real_estate_app/features/forgot_password/presentation/widgets/auth_header.dart';
+import 'package:real_estate_app/features/forgot_password/presentation/widgets/auth_stepper.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class ForgotPasswordView extends StatefulWidget {
