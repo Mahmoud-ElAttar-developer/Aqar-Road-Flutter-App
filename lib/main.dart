@@ -12,7 +12,6 @@ import 'package:real_estate_app/features/onboarding/presentation/views/onboardin
 import 'package:real_estate_app/features/onboarding/presentation/views/splash_screen.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
-import 'features/profile/presentation/views/profile_view.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -60,7 +59,7 @@ class MyApp extends StatelessWidget {
                       onCompleted: () {
                         Navigator.of(context).pushReplacement(
                           MaterialPageRoute(
-                            builder: (_) => const ProfileView(),
+                            builder: (_) => const OnboardingScreen(),
                           ),
                         );
                       },

@@ -1,7 +1,5 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 import 'package:real_estate_app/features/home/presentation/widgets/search_bar_section.dart';
@@ -11,14 +9,14 @@ class HeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.sizeOf(context).width;
+    final screenWidth = MediaQuery.of(context).size.width;
     final loc = AppLocalizations.of(context)!;
 
     final imageWidth = 200.w;
     final textWidth = screenWidth - imageWidth - 20.w;
 
     return SizedBox(
-      height: 235.h,
+      height: 270.h,
       width: double.infinity,
       child: Stack(
         clipBehavior: Clip.none,
@@ -38,7 +36,7 @@ class HeroSection extends StatelessWidget {
           // Hero Text
           Positioned(
             right: 16.w,
-            top: 36.h,
+            top: 24.h,
             width: textWidth.clamp(
               120.w,
               screenWidth * 0.52,
@@ -51,9 +49,7 @@ class HeroSection extends StatelessWidget {
                   textAlign: TextAlign.right,
                   style: AppTextStyles.cairoFont16BlueBoldW700(),
                 ),
-
-                SizedBox(height: 12.h),
-
+                SizedBox(height: 8.h),
                 Text(
                   loc.integratedPropertySearch,
                   textAlign: TextAlign.right,
@@ -67,7 +63,7 @@ class HeroSection extends StatelessWidget {
           Positioned(
             left: 24.w,
             right: 24.w,
-            top: 177.h,
+            top: 210.h,
             child: const SearchBarSection(),
           ),
         ],

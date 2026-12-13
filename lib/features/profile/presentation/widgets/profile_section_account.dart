@@ -23,7 +23,11 @@ class ProfileSectionAccount extends StatelessWidget {
               title: 'العقارات المفضلة',
               icon: const Icon(Icons.favorite_border),
               onTap: () {
-                // Navigator.favorites
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('سيتم تفعيل هذه الميزة في Sprint 3'),
+                  ),
+                );
               },
             ),
             const Divider(),

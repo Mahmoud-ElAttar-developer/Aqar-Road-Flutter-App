@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -7,10 +6,7 @@ import 'package:real_estate_app/l10n/app_localizations.dart';
 class MapBanner extends StatelessWidget {
   final VoidCallback? onExploreMap;
 
-  const MapBanner({
-    super.key,
-    this.onExploreMap,
-  });
+  const MapBanner({super.key, this.onExploreMap});
 
   @override
   Widget build(BuildContext context) {
@@ -91,13 +87,21 @@ class MapBanner extends StatelessWidget {
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: OutlinedButton(
-                    onPressed: onExploreMap,
+                    onPressed:
+                        onExploreMap ??
+                        () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'سيتم تفعيل هذه الميزة في Sprint 3',
+                              ),
+                            ),
+                          );
+                        },
+
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Colors.black87,
-                      side: BorderSide(
-                        color: Colors.black26,
-                        width: 1.w,
-                      ),
+                      side: BorderSide(color: Colors.black26, width: 1.w),
                       padding: EdgeInsets.symmetric(
                         horizontal: 10.w,
                         vertical: 3.h,

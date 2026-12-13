@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
+import 'package:real_estate_app/features/auth/presentation/views/login_page.dart';
 import 'package:real_estate_app/features/profile/presentation/view_models/edit_profile/edit_profile_cubit.dart';
 import 'package:real_estate_app/features/profile/presentation/view_models/edit_profile/edit_profile_state.dart';
 import 'package:real_estate_app/features/profile/presentation/widgets/profile_section_account.dart';
 import 'package:real_estate_app/features/profile/presentation/widgets/profile_section_preferences.dart';
 import 'package:real_estate_app/features/profile/presentation/widgets/user_profile_card.dart';
+
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_font_family.dart';
+
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
 
@@ -31,7 +34,7 @@ class ProfileView extends StatelessWidget {
               children: [
                 BlocBuilder<EditProfileCubit, EditProfileState>(
                   buildWhen: (previous, current) =>
-                  previous.updatedProfile != current.updatedProfile,
+                      previous.updatedProfile != current.updatedProfile,
                   builder: (context, state) {
                     final profile = state.updatedProfile;
 
@@ -46,7 +49,16 @@ class ProfileView extends StatelessWidget {
                 ProfileSectionAccount(),
                 ProfileSectionPreferences(),
                 ElevatedButton.icon(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const LoginPage(),
+                      ),
+                      (route) => false,
+                    );
+                  },
+
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.lightBlueHover,
                     foregroundColor: AppColors.normalBlue,
@@ -65,7 +77,14 @@ class ProfileView extends StatelessWidget {
                 ),
                 SizedBox(height: 10.h),
                 TextButton.icon(
-                  onPressed: () {},
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('سيتم تفعيل هذه الميزة عند ربط الـ API'),
+                      ),
+                    );
+                  },
+
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.redColor,
                     padding: EdgeInsets.all(12.r),

@@ -62,9 +62,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   if (showNotifications)
                     IconButton(
                       onPressed: () {
-                        Navigator.of(
-                          context,
-                        ).push(MaterialPageRoute(builder: (_) => const NotificationsView()));
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const NotificationsView(),
+                          ),
+                        );
                       },
                       icon: SvgPicture.asset(
                         'assets/images/notifications_icon.svg',
@@ -74,7 +76,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                     ),
                   if (showMessages)
                     IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('سيتم تفعيل هذه الميزة في Sprint 3'),
+                          ),
+                        );
+                      },
                       icon: SvgPicture.asset(
                         'assets/images/massage_icon.svg',
                         width: 20,
@@ -157,9 +165,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           if (showSupport)
             TextButton(
               onPressed: () {
-                Navigator.of(
-                  context,
-                ).push(MaterialPageRoute(builder: (_) => const HelpAndSupportView()));
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const HelpAndSupportView()),
+                );
               },
               child: Column(
                 mainAxisSize: MainAxisSize.min,
