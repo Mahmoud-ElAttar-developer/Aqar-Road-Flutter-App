@@ -1,24 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_font_family.dart';
 import '../../data/models/profile_model.dart';
+import '../view_models/edit_profile/edit_profile_cubit.dart';
 import '../views/edit_profile_view.dart';
 import 'profile_avatar.dart';
 
 class UserProfileCard extends StatelessWidget {
   const UserProfileCard({
     super.key,
-    this.name = 'أحمد محمد',
-    this.email = 'ahmed@example.com',
-    this.phone = '+20 100 123 4567',
+    this.id = '',
+    this.name = '',
+    this.email = '',
+    this.phone = '',
+    this.countryCode = '',
     this.avatarImage,
   });
 
+  final String id;
   final String name;
   final String email;
   final String phone;
+  final String countryCode;
   final ImageProvider? avatarImage;
 
   @override
@@ -44,6 +50,7 @@ class UserProfileCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const ProfileAvatar(),
+
               SizedBox(height: 24.h),
 
               Text(
@@ -82,16 +89,22 @@ class UserProfileCard extends StatelessWidget {
 
               ElevatedButton(
                 onPressed: () {
+                  final editProfileCubit =
+                  context.read<EditProfileCubit>();
+
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => EditProfileView(
-                        profile: ProfileModel(
-                          name: 'أحمد محمد',
-                          email: 'ahmed@example.com',
-                          phone: '1012345678',
-                          countryCode: '+20',
-                          id: '1',
+                      builder: (_) => BlocProvider.value(
+                        value: editProfileCubit,
+                        child: EditProfileView(
+                          profile: ProfileModel(
+                            id: id,
+                            name: name,
+                            email: email,
+                            phone: phone,
+                            countryCode: countryCode,
+                          ),
                         ),
                       ),
                     ),

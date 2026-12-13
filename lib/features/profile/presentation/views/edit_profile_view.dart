@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:real_estate_app/core/theme/app_colors.dart';
@@ -10,6 +11,9 @@ import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 
 import 'package:real_estate_app/features/profile/data/models/profile_model.dart';
 import 'package:real_estate_app/features/profile/data/models/update_profile_request_model.dart';
+
+import 'package:real_estate_app/features/profile/presentation/view_models/edit_profile/edit_profile_cubit.dart';
+import 'package:real_estate_app/features/profile/presentation/view_models/edit_profile/edit_profile_state.dart';
 
 import 'package:real_estate_app/features/profile/presentation/widgets/profile_avatar.dart';
 import 'package:real_estate_app/features/profile/presentation/widgets/edit_profile_form.dart';
@@ -28,11 +32,10 @@ class EditProfileView extends StatefulWidget {
 
 class _EditProfileViewState extends State<EditProfileView> {
   final _formKey = GlobalKey<FormState>();
+
   late final TextEditingController _nameController;
   late final TextEditingController _emailController;
   late final TextEditingController _phoneController;
-
-  late String _selectedCountryCode;
 
   @override
   void initState() {
@@ -49,8 +52,6 @@ class _EditProfileViewState extends State<EditProfileView> {
     _phoneController = TextEditingController(
       text: widget.profile.phone,
     );
-
-    _selectedCountryCode = widget.profile.countryCode;
   }
 
   @override
@@ -58,20 +59,25 @@ class _EditProfileViewState extends State<EditProfileView> {
     _nameController.dispose();
     _emailController.dispose();
     _phoneController.dispose();
+
     super.dispose();
   }
 
-  void _saveProfile() {
+  void _saveProfile(BuildContext context) {
     if (!_formKey.currentState!.validate()) {
       return;
     }
 
+    final cubit = context.read<EditProfileCubit>();
+
     final updatedProfile = UpdateProfileRequestModel(
       name: _nameController.text.trim(),
       email: _emailController.text.trim(),
-      countryCode: _selectedCountryCode,
+      countryCode: cubit.state.countryCode,
       phone: _phoneController.text.trim(),
     );
+
+    cubit.updateProfile(updatedProfile);
 
     Navigator.pop(context, updatedProfile);
   }
@@ -89,19 +95,26 @@ class _EditProfileViewState extends State<EditProfileView> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const ProfileAvatar(),
+
             SizedBox(height: AppSpacing.v24),
 
             Form(
               key: _formKey,
-              child: EditProfileForm(
-                nameController: _nameController,
-                emailController: _emailController,
-                phoneController: _phoneController,
-                initialCountryCode: _selectedCountryCode,
-                onCountryCodeChanged: (countryCode) {
-                  setState(() {
-                    _selectedCountryCode = countryCode;
-                  });
+              child: BlocBuilder<EditProfileCubit, EditProfileState>(
+                buildWhen: (previous, current) =>
+                    previous.countryCode != current.countryCode,
+                builder: (context, state) {
+                  return EditProfileForm(
+                    nameController: _nameController,
+                    emailController: _emailController,
+                    phoneController: _phoneController,
+                    selectedCountryCode: state.countryCode,
+                    onCountryCodeChanged: (code) {
+                      context
+                          .read<EditProfileCubit>()
+                          .updateCountryCode(code);
+                    },
+                  );
                 },
               ),
             ),
@@ -109,8 +122,8 @@ class _EditProfileViewState extends State<EditProfileView> {
             SizedBox(height: AppSpacing.v32),
 
             CustomPrimaryButton(
-              text: 'حفظ التعديلات',
-              onPressed: _saveProfile,
+              text: 'حفظ التغييرات',
+              onPressed: () => _saveProfile(context),
               backgroundColor: AppColors.normalGold,
               textColor: Colors.white,
               width: double.infinity,
