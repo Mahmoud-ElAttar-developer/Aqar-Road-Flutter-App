@@ -7,6 +7,9 @@ import 'package:real_estate_app/features/auth/presentation/views/verify_code_vie
 import 'package:real_estate_app/features/profile/data/models/profile_model.dart';
 import 'package:real_estate_app/features/profile/presentation/view_models/change_password/change_password_cubit.dart';
 
+import '../../../../core/di/injection_container.dart';
+import '../../../forgot_password/data/repositories/forgot_password_repository.dart';
+
 Future<void> navigateToVerification(
   BuildContext context,
   ProfileModel profile,
@@ -18,10 +21,11 @@ Future<void> navigateToVerification(
     context,
     MaterialPageRoute<bool>(
       builder: (routeContext) => BlocProvider(
-        create: (_) => ForgotPasswordCubit()
-          ..changeRecoveryMethod(RecoveryMethod.phone)
-          ..updatePhone(phone)
-          ..updateCountryCode(countryCode),
+        create: (_) =>
+            ForgotPasswordCubit(repository: getIt<ForgotPasswordRepository>())
+              ..changeRecoveryMethod(RecoveryMethod.phone)
+              ..updatePhone(phone)
+              ..updateCountryCode(countryCode),
         child: VerifyCodeView(
           verificationMessage:
               'تم إرسال كود التحقق إلى رقم الموبايل المسجل بحسابك',

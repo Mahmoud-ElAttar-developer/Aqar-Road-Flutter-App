@@ -10,19 +10,26 @@ class AppInterceptors extends Interceptor {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    final token = _tokenStorage.getToken();
-    if (token != null && token.isNotEmpty) {
-      options.headers['Authorization'] = 'Bearer $token';
+    final skipAuth = options.extra['skipAuth'] == true;
+
+    if (!skipAuth) {
+      final token = _tokenStorage.getToken();
+
+      if (token != null && token.isNotEmpty) {
+        options.headers['Authorization'] = 'Bearer $token';
+      }
     }
 
     options.headers['Accept'] = 'application/json';
 
     if (kDebugMode) {
       debugPrint('➡️ REQUEST[${options.method}] => PATH: ${options.uri}');
-      debugPrint('Headers: ${options.headers}');
-      if (options.data != null) {
-        debugPrint('Body: ${options.data}');
-      }
+
+      // Do not print Authorization headers or request bodies.
+      final safeHeaders = Map<String, dynamic>.from(options.headers);
+      safeHeaders.remove('Authorization');
+
+      debugPrint('Headers: $safeHeaders');
     }
 
     super.onRequest(options, handler);
@@ -47,6 +54,7 @@ class AppInterceptors extends Interceptor {
         '❌ ERROR[${err.response?.statusCode}] => PATH: ${err.requestOptions.uri}',
       );
       debugPrint('Message: ${err.message}');
+
       if (err.response?.data != null) {
         debugPrint('Error Data: ${err.response?.data}');
       }

@@ -62,13 +62,32 @@ class _EmailConfirmationViewState extends State<EmailConfirmationView> {
     });
 
     try {
-      await context.read<ForgotPasswordCubit>().requestRecovery();
+      final cubit = context.read<ForgotPasswordCubit>();
+      final success = await cubit.requestRecovery();
 
       if (!mounted) return;
 
       setState(() {
-        _remainingSeconds = _initialSeconds;
         _isSending = false;
+      });
+
+      if (!success) {
+        final errorMessage = cubit.state.errorMessage;
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              errorMessage ??
+                  'Failed to resend the reset link. Please try again.',
+            ),
+          ),
+        );
+
+        return;
+      }
+
+      setState(() {
+        _remainingSeconds = _initialSeconds;
       });
 
       _startTimer();
@@ -78,6 +97,12 @@ class _EmailConfirmationViewState extends State<EmailConfirmationView> {
       setState(() {
         _isSending = false;
       });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Something went wrong. Please try again.'),
+        ),
+      );
     }
   }
 
@@ -152,9 +177,7 @@ class _EmailConfirmationViewState extends State<EmailConfirmationView> {
               SizedBox(height: 16.h),
 
               CustomPrimaryButton(
-                text: _isSending
-                    ? localization.resendLink
-                    : localization.resendLink,
+                text: localization.resendLink,
                 onPressed: canResend ? _resendLink : null,
                 backgroundColor: canResend
                     ? AppColors.normalGold

@@ -1,17 +1,22 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/errors/failures.dart';
 import '../../../../core/validators/form_validators.dart';
+import '../../data/repositories/forgot_password_repository.dart';
 import 'forgot_password_state.dart';
 
 class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
-  ForgotPasswordCubit() : super(const ForgotPasswordState());
+  final ForgotPasswordRepository repository;
+
+  ForgotPasswordCubit({required this.repository})
+    : super(const ForgotPasswordState());
 
   void changeRecoveryMethod(RecoveryMethod method) {
-    emit(state.copyWith(recoveryMethod: method));
+    emit(state.copyWith(recoveryMethod: method, clearError: true));
   }
 
   void updateEmail(String email) {
-    emit(state.copyWith(email: email.trim()));
+    emit(state.copyWith(email: email.trim(), clearError: true));
   }
 
   void updatePhone(String phone) {
@@ -54,13 +59,30 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
     return FormValidators.validateConfirmPassword(value, password);
   }
 
-  Future<void> requestRecovery() async {
-    emit(state.copyWith(isLoading: true));
+  Future<bool> requestRecovery() async {
+    emit(state.copyWith(isLoading: true, clearError: true));
 
-    // replace this with the recovery API.
+    // Email recovery uses the backend API.
+    if (state.recoveryMethod == RecoveryMethod.email) {
+      final Failure? failure = await repository.requestPasswordReset(
+        state.email,
+      );
+
+      if (failure != null) {
+        emit(state.copyWith(isLoading: false, errorMessage: failure.message));
+
+        return false;
+      }
+
+      emit(state.copyWith(isLoading: false));
+      return true;
+    }
+
+    // Keep the existing phone recovery flow unchanged for now.
     await Future.delayed(const Duration(milliseconds: 700));
 
     emit(state.copyWith(isLoading: false));
+    return true;
   }
 
   Future<bool> verifyOtp() async {
@@ -81,7 +103,7 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
   Future<void> resetPassword() async {
     emit(state.copyWith(isLoading: true));
 
-    // replace with API integration later.
+    // Replace with API integration later.
     await Future.delayed(const Duration(milliseconds: 700));
 
     emit(state.copyWith(isLoading: false, isPasswordReset: true));

@@ -1,10 +1,9 @@
 class ForgotPasswordRequestModel {
-  final String method;
-  final String value;
+  final String email;
 
-  const ForgotPasswordRequestModel({required this.method, required this.value});
+  const ForgotPasswordRequestModel({required this.email});
 
   Map<String, dynamic> toJson() {
-    return {'method': method, 'value': value};
+    return {'email': email};
   }
 }
