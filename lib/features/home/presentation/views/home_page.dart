@@ -5,8 +5,8 @@ import 'package:real_estate_app/features/home/presentation/widgets/hero_section.
 import 'package:real_estate_app/features/home/presentation/widgets/map_banner.dart';
 import 'package:real_estate_app/features/home/presentation/widgets/user_journy_section.dart';
 
-class HomePage  extends StatelessWidget {
-  const HomePage ({super.key});
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
