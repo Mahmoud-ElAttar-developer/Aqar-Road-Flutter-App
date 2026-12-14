@@ -5,7 +5,6 @@ import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/custom_field_label.dart';
 
-
 class CustomSelectableChips<T> extends StatelessWidget {
   const CustomSelectableChips({
     super.key,
@@ -111,12 +110,14 @@ class CustomSelectableChips<T> extends StatelessWidget {
             child: Center(
               // Shrink to the text width when no fixed width is given.
               widthFactor: width == null ? 1 : null,
-              child: Text(
-                labelOf(option),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.cairoFont14SecondaryMediumW500(
-                  color: isSelected ? selectedTextColor : unselectedTextColor,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  labelOf(option),
+                  maxLines: 1,
+                  style: AppTextStyles.cairoFont14SecondaryMediumW500(
+                    color: isSelected ? selectedTextColor : unselectedTextColor,
+                  ),
                 ),
               ),
             ),
