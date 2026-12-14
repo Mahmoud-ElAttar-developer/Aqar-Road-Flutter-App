@@ -19,6 +19,7 @@ class HomePage extends StatelessWidget {
               child: CustomAppBar(
                 showNotifications: true,
                 showMessages: true,
+                showFavorites: true,
                 showProfile: true,
                 showLogo: true,
               ),
