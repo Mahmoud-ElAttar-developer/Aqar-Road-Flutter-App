@@ -5,6 +5,7 @@ import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/add_property_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/views/add_property_media_view.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/add_property_header.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/add_property_nav_buttons.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/details_form.dart';
@@ -81,8 +82,16 @@ class _AddPropertyDetailsViewState extends State<AddPropertyDetailsView> {
 
     _saveDetails();
 
-    // TODO: open the media page (step 3, teammate) passing this same cubit
-    // with BlocProvider.value, like step 1 does for this page.
+    final cubit = context.read<AddPropertyCubit>();
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => BlocProvider.value(
+          value: cubit,
+          child: const AddPropertyMediaView(),
+        ),
+      ),
+    );
   }
 
   @override
@@ -90,7 +99,7 @@ class _AddPropertyDetailsViewState extends State<AddPropertyDetailsView> {
     return Scaffold(
       backgroundColor: AppColors.lightGold,
       // No back arrow: the user goes back with the "previous" button.
-      appBar: const CustomAppBar(title: 'اضف عقار'),
+      appBar: const CustomAppBar(title: 'اضف عقار' , showBackButton: true,),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
           horizontal: AppSpacing.s16,

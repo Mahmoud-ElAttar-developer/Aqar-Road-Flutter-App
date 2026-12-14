@@ -1,15 +1,18 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 
+import 'package:real_estate_app/features/add_property/data/models/uploaded_image_model.dart';
 import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
 import 'package:real_estate_app/features/search/data/models/filter_option_model.dart';
 
 import 'add_property_mock_data.dart';
 import 'add_property_state.dart';
 
-/// One cubit for the whole add property flow. Every page reads and writes
-/// its own part of the state, so the final API request has all the data.
+/// Shared cubit across the four steps of the add property flow.
 class AddPropertyCubit extends Cubit<AddPropertyState> {
   AddPropertyCubit() : super(const AddPropertyState());
+
+  bool _isPickingImages = false;
 
   // ---------- Options ----------
 
@@ -74,18 +77,131 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
     );
   }
 
-  // ---------- Step 3: media (teammate) ----------
-  // TODO: add / remove images, set video url.
+  // ---------- Step 3: media ----------
 
-  // ---------- Step 4: price and payment (teammate) ----------
+  Future<void> pickImages() async {
+    if (_isPickingImages) return;
 
-  // Adds the option if it is not selected, removes it otherwise.
-  void togglePaymentOption(FilterOptionModel option) {
-    final updated = {...state.paymentOptions};
-    if (!updated.remove(option)) updated.add(option);
-    emit(state.copyWith(paymentOptions: updated));
+    final rules = state.imageRules;
+    if (!state.canAddMoreImages) {
+      emit(
+        state.copyWith(
+          mediaErrorMessage: 'تم الوصول للحد الأقصى (${rules.maxImages} صورة)',
+        ),
+      );
+      return;
+    }
+
+    _isPickingImages = true;
+    try {
+      final picked = await ImagePicker().pickMultiImage();
+      if (isClosed) return;
+
+      if (picked.isEmpty) {
+        if (state.mediaErrorMessage != null) {
+          emit(state.copyWith(clearMediaError: true));
+        }
+        return;
+      }
+
+      final maxBytes = rules.maxImageSizeMb * 1024 * 1024;
+      final accepted = <UploadedImageModel>[];
+      var hasRejected = false;
+
+      for (final file in picked) {
+        if (state.images.length + accepted.length >= rules.maxImages) {
+          hasRejected = true;
+          break;
+        }
+
+        final ext = file.path.split('.').last.toLowerCase();
+        final format = ext == 'jpeg' ? 'jpg' : ext;
+        if (!rules.allowedFormats.any((f) => f.toLowerCase() == format)) {
+          hasRejected = true;
+          continue;
+        }
+
+        final size = await file.length();
+        if (isClosed) return;
+
+        if (size > maxBytes ||
+            state.images.length + accepted.length >= rules.maxImages) {
+          hasRejected = true;
+          continue;
+        }
+
+        accepted.add(
+          UploadedImageModel(
+            id: 'local_${DateTime.now().microsecondsSinceEpoch}_${accepted.length}',
+            url: file.path,
+          ),
+        );
+      }
+
+      emit(
+        state.copyWith(
+          images: accepted.isEmpty
+              ? state.images
+              : [...state.images, ...accepted],
+          mediaErrorMessage: hasRejected
+              ? 'تم استبعاد بعض الصور (تأكد من الصيغة وحجم ${rules.maxImageSizeMb} ميجا والحد الأقصى ${rules.maxImages} صورة)'
+              : null,
+          clearMediaError: !hasRejected,
+        ),
+      );
+    } catch (_) {
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            mediaErrorMessage: 'تعذر اختيار الصور من الجهاز، حاول مرة أخرى',
+          ),
+        );
+      }
+    } finally {
+      _isPickingImages = false;
+    }
   }
 
-  // TODO: setPrice, toggleNegotiable, toggleIncludesMaintenance, and submit
-  // (build AddPropertyRequestModel from the state and send it to the API).
+  void removeImage(String imageId) {
+    final updated = state.images.where((image) => image.id != imageId).toList();
+    emit(state.copyWith(images: updated, clearMediaError: true));
+  }
+
+  void saveVideoUrl(String videoUrl) {
+    emit(state.copyWith(videoUrl: videoUrl.trim()));
+  }
+
+  // ---------- Step 4: price and payment ----------
+
+  static double? parsePriceText(String? text) {
+    final digits = (text ?? '').replaceAll(RegExp(r'[^0-9]'), '');
+    return digits.isEmpty ? null : double.tryParse(digits);
+  }
+
+  void savePrice(String text) {
+    final parsed = parsePriceText(text);
+    emit(state.copyWith(price: parsed, clearPrice: parsed == null));
+  }
+
+  void toggleNegotiable() {
+    emit(state.copyWith(isNegotiable: !state.isNegotiable));
+  }
+
+  void toggleIncludesMaintenanceAndGarage() {
+    emit(
+      state.copyWith(
+        includesMaintenanceAndGarage: !state.includesMaintenanceAndGarage,
+      ),
+    );
+  }
+
+  void togglePaymentOption(FilterOptionModel option) {
+    final updated = {...state.paymentOptions};
+    if (updated.any((e) => e.id == option.id)) {
+      updated.removeWhere((e) => e.id == option.id);
+    } else {
+      updated.add(option);
+    }
+    emit(state.copyWith(paymentOptions: updated));
+  }
 }

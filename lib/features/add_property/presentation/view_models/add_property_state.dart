@@ -1,21 +1,20 @@
+import 'package:intl/intl.dart';
+import 'package:tafkeet/tafkeet.dart';
+
 import 'package:real_estate_app/features/add_property/data/models/add_property_options_response_model.dart';
+import 'package:real_estate_app/features/add_property/data/models/image_upload_rules_model.dart';
 import 'package:real_estate_app/features/add_property/data/models/uploaded_image_model.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/add_property_mock_data.dart';
 import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
 import 'package:real_estate_app/features/search/data/models/filter_option_model.dart';
 
-enum AddPropertyStatus { initial, submitting, success, failure }
-
-
 class AddPropertyState {
   const AddPropertyState({
-    // Dropdown / chips options (null until loaded).
     this.options,
     this.districts = const [],
-    // Step 1: basic info.
     this.title = '',
     this.propertyType,
     this.purpose,
-    // Step 2: details.
     this.city,
     this.district,
     this.areaSqm,
@@ -24,29 +23,22 @@ class AddPropertyState {
     this.floor,
     this.finishing,
     this.description = '',
-    // Step 3: media (teammate).
     this.images = const [],
     this.videoUrl = '',
-    // Step 4: price and payment (teammate).
+    this.mediaErrorMessage,
     this.price,
     this.isNegotiable = false,
     this.includesMaintenanceAndGarage = false,
     this.paymentOptions = const {},
-    // Submit.
-    this.status = AddPropertyStatus.initial,
-    this.errorMessage,
   });
 
-  // Options.
   final AddPropertyOptionsResponseModel? options;
-  final List<FilterOptionModel> districts; // depend on the selected city
+  final List<FilterOptionModel> districts;
 
-  // Step 1.
   final String title;
   final FilterOptionModel? propertyType;
   final PropertyPurpose? purpose;
 
-  // Step 2.
   final FilterOptionModel? city;
   final FilterOptionModel? district;
   final double? areaSqm;
@@ -56,19 +48,33 @@ class AddPropertyState {
   final FilterOptionModel? finishing;
   final String description;
 
-  // Step 3.
   final List<UploadedImageModel> images;
   final String videoUrl;
+  final String? mediaErrorMessage;
 
-  // Step 4.
   final double? price;
   final bool isNegotiable;
   final bool includesMaintenanceAndGarage;
   final Set<FilterOptionModel> paymentOptions;
 
-  // Submit.
-  final AddPropertyStatus status;
-  final String? errorMessage;
+  ImageUploadRulesModel get imageRules =>
+      options?.imageRules ?? AddPropertyMockData.options.imageRules;
+
+  bool get canAddMoreImages => images.length < imageRules.maxImages;
+  bool get hasMinImages => images.length >= imageRules.minImages;
+
+  String get formattedPrice => (price != null && price! > 0)
+      ? NumberFormat('#,##0', 'en').format(price!.round())
+      : '';
+
+  String? get priceInWords => (price != null && price! > 0)
+      ? Tafkeet.convert(
+          price!.roundToDouble(),
+          lang: Language.ar,
+          currency: Currency.EGP,
+          suffix: 'فقط لا غير',
+        )
+      : null;
 
   AddPropertyState copyWith({
     AddPropertyOptionsResponseModel? options,
@@ -78,7 +84,6 @@ class AddPropertyState {
     PropertyPurpose? purpose,
     FilterOptionModel? city,
     FilterOptionModel? district,
-    // Needed because copyWith cannot set a value back to null.
     bool clearDistrict = false,
     double? areaSqm,
     int? bedrooms,
@@ -88,12 +93,13 @@ class AddPropertyState {
     String? description,
     List<UploadedImageModel>? images,
     String? videoUrl,
+    String? mediaErrorMessage,
+    bool clearMediaError = false,
     double? price,
+    bool clearPrice = false,
     bool? isNegotiable,
     bool? includesMaintenanceAndGarage,
     Set<FilterOptionModel>? paymentOptions,
-    AddPropertyStatus? status,
-    String? errorMessage,
   }) {
     return AddPropertyState(
       options: options ?? this.options,
@@ -111,13 +117,14 @@ class AddPropertyState {
       description: description ?? this.description,
       images: images ?? this.images,
       videoUrl: videoUrl ?? this.videoUrl,
-      price: price ?? this.price,
+      mediaErrorMessage: clearMediaError
+          ? null
+          : mediaErrorMessage ?? this.mediaErrorMessage,
+      price: clearPrice ? null : price ?? this.price,
       isNegotiable: isNegotiable ?? this.isNegotiable,
       includesMaintenanceAndGarage:
           includesMaintenanceAndGarage ?? this.includesMaintenanceAndGarage,
       paymentOptions: paymentOptions ?? this.paymentOptions,
-      status: status ?? this.status,
-      errorMessage: errorMessage ?? this.errorMessage,
     );
   }
 }
