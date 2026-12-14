@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 import '../../../../core/theme/app_colors.dart';
+import '../../../favorites/presentation/view_models/favorites_cubit.dart';
+import '../../../favorites/presentation/views/favorites_view.dart';
+import '../../../notifications/presentation/views/notifications_view.dart';
 import '../../data/models/profile_model.dart';
 import '../views/change_password_view.dart';
-import '../../../notifications/presentation/views/notifications_view.dart';
 import 'profile_menu_item.dart';
 import 'profile_section.dart';
-
 
 class ProfileSectionAccount extends StatelessWidget {
   const ProfileSectionAccount({super.key});
@@ -23,9 +26,15 @@ class ProfileSectionAccount extends StatelessWidget {
               title: 'العقارات المفضلة',
               icon: const Icon(Icons.favorite_border),
               onTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('سيتم تفعيل هذه الميزة في Sprint 3'),
+                final favoritesCubit = context.read<FavoritesCubit>();
+
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => BlocProvider.value(
+                      value: favoritesCubit,
+                      child: const FavoritesView(),
+                    ),
                   ),
                 );
               },

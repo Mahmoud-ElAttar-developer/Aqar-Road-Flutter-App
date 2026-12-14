@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'widgets_card/custom_card_slider.dart';
 import 'widgets_card/custom_card_details.dart';
 
@@ -11,6 +12,8 @@ class CustomCardShared extends StatelessWidget {
   final double area;
   final String price;
   final String savedTime;
+  final bool isFavorite;
+  final VoidCallback? onFavoriteTap;
 
   const CustomCardShared({
     super.key,
@@ -22,6 +25,8 @@ class CustomCardShared extends StatelessWidget {
     required this.area,
     required this.price,
     required this.savedTime,
+    this.isFavorite = true,
+    this.onFavoriteTap,
   });
 
   @override
@@ -36,7 +41,11 @@ class CustomCardShared extends StatelessWidget {
         ),
         child: Column(
           children: [
-            CustomCardSlider(images: images),
+            CustomCardSlider(
+              images: images,
+              isFavorite: isFavorite,
+              onFavoriteTap: onFavoriteTap,
+            ),
             const SizedBox(height: 10),
             CustomCardDetails(
               title: title,

@@ -12,7 +12,6 @@ import 'package:real_estate_app/features/onboarding/presentation/views/onboardin
 import 'package:real_estate_app/features/onboarding/presentation/views/splash_screen.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
-
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
