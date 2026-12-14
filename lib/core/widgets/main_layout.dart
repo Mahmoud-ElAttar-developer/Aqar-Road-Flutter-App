@@ -4,6 +4,8 @@ import 'package:real_estate_app/features/appointments/presentation/views/appoint
 import 'package:real_estate_app/features/home/presentation/views/home_page.dart';
 import 'package:real_estate_app/features/profile/presentation/views/profile_view.dart';
 
+import '../../features/add_property/presentation/views/add_property_basic_info_view.dart';
+
 class MainLayout extends StatefulWidget {
   const MainLayout({super.key});
 
@@ -33,7 +35,7 @@ class _MainLayoutState extends State<MainLayout> {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => const _ComingSoonScreen(title: 'أضف عقار'),
+                builder: (context) => const AddPropertyBasicInfoView(),
               ),
             );
           } else {
