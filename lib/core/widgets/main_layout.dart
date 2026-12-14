@@ -8,6 +8,8 @@ import 'package:real_estate_app/features/home/presentation/views/home_page.dart'
 import 'package:real_estate_app/features/my_properties/presentation/views/my_properties_view.dart';
 import 'package:real_estate_app/features/profile/presentation/views/profile_view.dart';
 
+import '../../features/add_property/presentation/views/add_property_basic_info_view.dart';
+
 class MainLayout extends StatefulWidget {
   const MainLayout({super.key});
 
@@ -28,6 +30,24 @@ class _MainLayoutState extends State<MainLayout> {
 
   @override
   Widget build(BuildContext context) {
+    return Scaffold(
+      body: _pages[_currentIndex],
+      bottomNavigationBar: CustomBottomNavBar(
+        currentIndex: _currentIndex,
+        onTap: (index) {
+          if (index == 2) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const AddPropertyBasicInfoView(),
+              ),
+            );
+          } else {
+            setState(() {
+              _currentIndex = index;
+            });
+          }
+        },
     return BlocProvider(
       create: (_) => getIt<FavoritesCubit>()..loadFavorites(),
       child: Scaffold(
