@@ -16,78 +16,8 @@ class FeaturedSection extends StatelessWidget {
   static const Color navyColor = Color(0xFF17243B);
   static const Color goldColor = Color(0xFFBDA75F);
 
-  static const List<PropertyCardModel> testProperties = [
-    PropertyCardModel(
-      id: 'test_property_1',
-      title: 'فيلا فاخرة',
-      city: 'القاهرة',
-      district: 'التجمع الخامس',
-      price: 18500000,
-      currency: 'جنيه',
-      areaSqm: 320,
-      bedrooms: 5,
-      bathrooms: 4,
-      imageUrl:
-          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800',
-      isFavorite: false,
-    ),
-    PropertyCardModel(
-      id: 'test_property_2',
-      title: 'شقة مودرن',
-      city: 'القاهرة',
-      district: 'مدينة نصر',
-      price: 3500000,
-      currency: 'جنيه',
-      areaSqm: 145,
-      bedrooms: 3,
-      bathrooms: 2,
-      imageUrl:
-          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800',
-      isFavorite: false,
-    ),
-    PropertyCardModel(
-      id: 'test_property_3',
-      title: 'شقة بإطلالة مميزة',
-      city: 'الجيزة',
-      district: 'الشيخ زايد',
-      price: 5200000,
-      currency: 'جنيه',
-      areaSqm: 180,
-      bedrooms: 3,
-      bathrooms: 2,
-      imageUrl:
-          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800',
-      isFavorite: false,
-    ),
-    PropertyCardModel(
-      id: 'test_property_4',
-      title: 'منزل عائلي',
-      city: 'القاهرة',
-      district: 'المعادي',
-      price: 9200000,
-      currency: 'جنيه',
-      areaSqm: 260,
-      bedrooms: 4,
-      bathrooms: 3,
-      imageUrl:
-          'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800',
-      isFavorite: false,
-    ),
-    PropertyCardModel(
-      id: 'test_property_5',
-      title: 'شقة راقية',
-      city: 'الإسكندرية',
-      district: 'سموحة',
-      price: 4100000,
-      currency: 'جنيه',
-      areaSqm: 155,
-      bedrooms: 3,
-      bathrooms: 2,
-      imageUrl:
-          'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800',
-      isFavorite: false,
-    ),
-  ];
+ static const List<PropertyCardModel> testProperties = [];
+
 
   @override
   Widget build(BuildContext context) {
@@ -112,6 +42,7 @@ class FeaturedSection extends StatelessWidget {
           ),
         ),
         SizedBox(height: 10.h),
+        if (testProperties.isNotEmpty)
         SizedBox(
           height: 225.h,
           child: ListView.separated(

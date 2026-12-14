@@ -38,7 +38,7 @@ class MyPropertiesView extends StatelessWidget {
               ListView.builder(
                 shrinkWrap: true,
                 physics: NeverScrollableScrollPhysics(),
-                itemCount: 3,
+                itemCount: 0,
                 itemBuilder: (context, index) => Column(
                   children: [
                     MyPropertyCard(

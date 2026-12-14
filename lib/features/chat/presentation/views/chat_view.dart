@@ -15,26 +15,8 @@ class _ChatViewState extends State<ChatView> {
   int selectedFilter = 0;
   String searchQuery = '';
 
-  final List<FakeMessageModel> messages = const [
-    FakeMessageModel(
-      name: 'محمد علي',
-      property: 'شقة مدينة نصر - 3 غرف',
-      appointment: 'موعد المعاينة بكرا الساعة 10 ص',
-      isRead: false,
-    ),
-    FakeMessageModel(
-      name: 'سالي إبراهيم',
-      property: 'شقة مدينة نصر - 3 غرف',
-      appointment: 'موعد المعاينة بكرا الساعة 10 ص',
-      isRead: true,
-    ),
-    FakeMessageModel(
-      name: 'فريدة أحمد',
-      property: 'شقة مدينة نصر - 3 غرف',
-      appointment: 'موعد المعاينة بكرا الساعة 10 ص',
-      isRead: false,
-    ),
-  ];
+  final List<FakeMessageModel> messages = [];
+
 
   List<FakeMessageModel> get filteredMessages {
     return messages.where((message) {

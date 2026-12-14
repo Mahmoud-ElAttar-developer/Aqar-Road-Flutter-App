@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/core/widgets/main_layout.dart';
+import 'package:real_estate_app/features/chat/presentation/views/chat_view.dart';
 import 'package:real_estate_app/features/help_and_legal/presentation/views/help_and_support_view.dart';
 import 'package:real_estate_app/features/notifications/presentation/views/notifications_view.dart';
 import 'package:real_estate_app/features/profile/presentation/views/profile_view.dart';
@@ -93,14 +94,14 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   if (showMessages)
                     IconButton(
                       onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'Messages feature will be activated in Sprint 3',
-                            ),
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const ChatView(),
                           ),
                         );
                       },
+
                       icon: SvgPicture.asset(
                         'assets/images/massage_icon.svg',
                         width: 20,
