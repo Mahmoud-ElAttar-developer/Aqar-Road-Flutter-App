@@ -37,6 +37,26 @@ class DetailsForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+
+        // City.
+        BlocBuilder<AddPropertyCubit, AddPropertyState>(
+          buildWhen: (previous, current) =>
+          previous.options != current.options ||
+              previous.city != current.city,
+          builder: (context, state) {
+            return CustomDropdownField<FilterOptionModel>(
+              label: 'المدينة',
+              hint: 'اختر المدينة',
+              items: state.options?.cities ?? const <FilterOptionModel>[],
+              labelOf: (city) => city.name,
+              value: state.city,
+              fillColor: AppColors.lightGoldHover,
+              onChanged: cubit.selectCity,
+              validator: (city) => FormValidators.validateRequired(city?.name),
+            );
+          },
+        ),
+        SizedBox(height: AppSpacing.v16),
         // District (its options depend on the selected city).
         BlocBuilder<AddPropertyCubit, AddPropertyState>(
           buildWhen: (previous, current) =>
@@ -57,26 +77,8 @@ class DetailsForm extends StatelessWidget {
           },
         ),
 
-        SizedBox(height: AppSpacing.v16),
 
-        // City.
-        BlocBuilder<AddPropertyCubit, AddPropertyState>(
-          buildWhen: (previous, current) =>
-              previous.options != current.options ||
-              previous.city != current.city,
-          builder: (context, state) {
-            return CustomDropdownField<FilterOptionModel>(
-              label: 'المدينة',
-              hint: 'اختر المدينة',
-              items: state.options?.cities ?? const <FilterOptionModel>[],
-              labelOf: (city) => city.name,
-              value: state.city,
-              fillColor: AppColors.lightGoldHover,
-              onChanged: cubit.selectCity,
-              validator: (city) => FormValidators.validateRequired(city?.name),
-            );
-          },
-        ),
+
 
         SizedBox(height: AppSpacing.v16),
 
