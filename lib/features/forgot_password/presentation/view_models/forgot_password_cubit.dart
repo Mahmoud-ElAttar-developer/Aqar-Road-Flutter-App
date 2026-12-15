@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/errors/failures.dart';
@@ -8,10 +10,23 @@ import 'forgot_password_state.dart';
 class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
   final ForgotPasswordRepository repository;
 
+  Timer? _errorTimer;
+
   ForgotPasswordCubit({required this.repository})
     : super(const ForgotPasswordState());
 
+  void _clearErrorAfterDelay(String errorMessage) {
+    _errorTimer?.cancel();
+
+    _errorTimer = Timer(const Duration(seconds: 4), () {
+      if (!isClosed && state.errorMessage == errorMessage) {
+        emit(state.copyWith(clearError: true));
+      }
+    });
+  }
+
   void changeRecoveryMethod(RecoveryMethod method) {
+    _errorTimer?.cancel();
     emit(state.copyWith(recoveryMethod: method, clearError: true));
   }
 
@@ -28,7 +43,7 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
   }
 
   void updateOtp(String otp) {
-    emit(state.copyWith(otp: otp, isOtpVerified: false));
+    emit(state.copyWith(otp: otp, isOtpVerified: false, clearError: true));
   }
 
   String? validateEmail(String? value) {
@@ -44,8 +59,8 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
       return 'Please enter the verification code.';
     }
 
-    if (value.length != 5) {
-      return 'Verification code must contain 5 digits.';
+    if (!RegExp(r'^[0-9]{5}$').hasMatch(value)) {
+      return 'Verification code must contain exactly 5 digits.';
     }
 
     return null;
@@ -60,9 +75,9 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
   }
 
   Future<bool> requestRecovery() async {
+    _errorTimer?.cancel();
     emit(state.copyWith(isLoading: true, clearError: true));
 
-    // Email recovery uses the backend API.
     if (state.recoveryMethod == RecoveryMethod.email) {
       final Failure? failure = await repository.requestPasswordReset(
         state.email,
@@ -70,7 +85,6 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
 
       if (failure != null) {
         emit(state.copyWith(isLoading: false, errorMessage: failure.message));
-
         return false;
       }
 
@@ -78,13 +92,14 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
       return true;
     }
 
-    // Keep the existing phone recovery flow unchanged for now.
+    // Keep the existing phone recovery flow unchanged.
     await Future.delayed(const Duration(milliseconds: 700));
 
     emit(state.copyWith(isLoading: false));
     return true;
   }
 
+  // Kept for the existing phone verification flow.
   Future<bool> verifyOtp() async {
     if (validateOtp(state.otp) != null) {
       return false;
@@ -92,7 +107,6 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
 
     emit(state.copyWith(isLoading: true));
 
-    // Any 5-digit code is accepted until API integration.
     await Future.delayed(const Duration(milliseconds: 500));
 
     emit(state.copyWith(isLoading: false, isOtpVerified: true));
@@ -100,16 +114,46 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
     return true;
   }
 
-  Future<void> resetPassword() async {
-    emit(state.copyWith(isLoading: true));
+  // The backend validates the OTP together with the new password.
+  Future<bool> resetPassword(String newPassword) async {
+    _errorTimer?.cancel();
+    emit(state.copyWith(isLoading: true, clearError: true));
 
-    // Replace with API integration later.
-    await Future.delayed(const Duration(milliseconds: 700));
+    final Failure? failure = await repository.resetPassword(
+      email: state.email,
+      token: state.otp,
+      newPassword: newPassword,
+    );
 
-    emit(state.copyWith(isLoading: false, isPasswordReset: true));
+    if (failure != null) {
+      emit(
+        state.copyWith(
+          isLoading: false,
+          errorMessage: failure.message,
+          isPasswordReset: false,
+        ),
+      );
+
+      _clearErrorAfterDelay(failure.message);
+
+      return false;
+    }
+
+    emit(
+      state.copyWith(isLoading: false, isPasswordReset: true, clearError: true),
+    );
+
+    return true;
   }
 
   void resetFlow() {
+    _errorTimer?.cancel();
     emit(const ForgotPasswordState());
+  }
+
+  @override
+  Future<void> close() {
+    _errorTimer?.cancel();
+    return super.close();
   }
 }

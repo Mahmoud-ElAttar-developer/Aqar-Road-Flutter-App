@@ -12,6 +12,8 @@ import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custo
 import 'package:real_estate_app/features/forgot_password/presentation/view_models/forgot_password_cubit.dart';
 import 'package:real_estate_app/features/forgot_password/presentation/widgets/auth_header.dart';
 import 'package:real_estate_app/features/forgot_password/presentation/widgets/auth_stepper.dart';
+import 'package:real_estate_app/features/forgot_password/presentation/widgets/otp_input_field.dart';
+import 'package:real_estate_app/features/forgot_password/presentation/views/reset_password_view.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class EmailConfirmationView extends StatefulWidget {
@@ -24,9 +26,13 @@ class EmailConfirmationView extends StatefulWidget {
 class _EmailConfirmationViewState extends State<EmailConfirmationView> {
   static const int _initialSeconds = 60;
 
+  final _formKey = GlobalKey<FormState>();
+  final _otpController = TextEditingController();
+
   int _remainingSeconds = _initialSeconds;
   Timer? _timer;
   bool _isSending = false;
+  bool _isNavigating = false;
 
   @override
   void initState() {
@@ -54,6 +60,28 @@ class _EmailConfirmationViewState extends State<EmailConfirmationView> {
     });
   }
 
+  Future<void> _continueToResetPassword() async {
+    if (_isNavigating) return;
+
+    if (!_formKey.currentState!.validate()) return;
+
+    _isNavigating = true;
+
+    final cubit = context.read<ForgotPasswordCubit>();
+
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) =>
+            BlocProvider.value(value: cubit, child: const ResetPasswordView()),
+      ),
+    );
+
+    if (mounted) {
+      _isNavigating = false;
+    }
+  }
+
   Future<void> _resendLink() async {
     if (_remainingSeconds > 0 || _isSending) return;
 
@@ -78,13 +106,16 @@ class _EmailConfirmationViewState extends State<EmailConfirmationView> {
           SnackBar(
             content: Text(
               errorMessage ??
-                  'Failed to resend the reset link. Please try again.',
+                  'Failed to resend the reset code. Please try again.',
             ),
           ),
         );
 
         return;
       }
+
+      _otpController.clear();
+      cubit.updateOtp('');
 
       setState(() {
         _remainingSeconds = _initialSeconds;
@@ -116,12 +147,15 @@ class _EmailConfirmationViewState extends State<EmailConfirmationView> {
   @override
   void dispose() {
     _timer?.cancel();
+    _otpController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final localization = AppLocalizations.of(context)!;
+    final cubit = context.read<ForgotPasswordCubit>();
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     final canResend = _remainingSeconds == 0 && !_isSending;
 
@@ -130,92 +164,128 @@ class _EmailConfirmationViewState extends State<EmailConfirmationView> {
       appBar: const CustomAppBar(
         showBackButton: true,
         showLogo: true,
+        showLanguage: true,
         showSupport: true,
       ),
       body: SafeArea(
         top: false,
-        child: Padding(
+        child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
             horizontal: AppSpacing.s16,
             vertical: 12.h,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Image.asset('assets/images/email_confirmation.png'),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Image.asset(
+                  'assets/images/email_confirmation.png',
+                  height: 150.h,
+                  fit: BoxFit.contain,
+                ),
 
-              SizedBox(height: 8.h),
+                SizedBox(height: 8.h),
 
-              AuthHeader(
-                title: localization.checkYourEmail,
-                subtitle: localization.emailResetLinkSent,
-              ),
+                AuthHeader(
+                  title: localization.checkYourEmail,
+                  subtitle: localization.emailResetLinkSent,
+                ),
 
-              SizedBox(height: 18.h),
+                SizedBox(height: 18.h),
 
-              const AuthStepper(currentStep: 2),
+                const AuthStepper(currentStep: 2),
 
-              SizedBox(height: 22.h),
+                SizedBox(height: 22.h),
 
-              Text(
-                localization.checkSpamFolder,
-                textAlign: TextAlign.center,
-                style: AppTextStyles.cairoFont14SecondaryMediumW500(),
-              ),
-
-              SizedBox(height: 12.h),
-
-              if (_remainingSeconds > 0)
                 Text(
-                  localization.resendLinkAvailableIn(_formatTime()),
+                  localization.checkSpamFolder,
                   textAlign: TextAlign.center,
-                  style: AppTextStyles.cairoFont12DarkGoldHoverSemiBoldW600(),
-                )
-              else
-                SizedBox(),
-
-              SizedBox(height: 16.h),
-
-              CustomPrimaryButton(
-                text: localization.resendLink,
-                onPressed: canResend ? _resendLink : null,
-                backgroundColor: canResend
-                    ? AppColors.normalGold
-                    : AppColors.normalGold.withValues(alpha: 0.4),
-                textColor: Colors.white,
-                width: double.infinity,
-              ),
-
-              SizedBox(height: 10.h),
-
-              OutlinedButton(
-                onPressed: () => Navigator.pop(context),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.colorTextPrimary,
-                  side: BorderSide(
-                    color: AppColors.normalGold.withValues(alpha: 0.5),
-                  ),
-                  minimumSize: Size(double.infinity, 44.h),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(7.r),
-                  ),
-                ),
-                child: Text(
-                  localization.changeEmail,
-                  style: AppTextStyles.cairoFont14PrimaryRegularW400(),
-                ),
-              ),
-
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).popUntil((route) => route.isFirst);
-                },
-                child: Text(
-                  localization.backToLogin,
                   style: AppTextStyles.cairoFont14SecondaryMediumW500(),
                 ),
-              ),
-            ],
+
+                SizedBox(height: 20.h),
+
+                Text(
+                  isArabic
+                      ? 'أدخل رمز التحقق المكوّن من 5 أرقام'
+                      : 'Enter the 5-digit verification code',
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.cairoFont14PrimaryRegularW400(),
+                ),
+
+                SizedBox(height: 14.h),
+
+                OtpInputField(
+                  controller: _otpController,
+                  onChanged: cubit.updateOtp,
+                  onCompleted: (_) => _continueToResetPassword(),
+                  validator: cubit.validateOtp,
+                ),
+
+                SizedBox(height: 20.h),
+
+                CustomPrimaryButton(
+                  text: isArabic ? 'متابعة' : 'Continue',
+                  onPressed: _continueToResetPassword,
+                  backgroundColor: AppColors.normalGold,
+                  textColor: Colors.white,
+                  width: double.infinity,
+                ),
+
+                SizedBox(height: 18.h),
+
+                if (_remainingSeconds > 0)
+                  Text(
+                    localization.resendLinkAvailableIn(_formatTime()),
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.cairoFont12DarkGoldHoverSemiBoldW600(),
+                  ),
+
+                SizedBox(height: 12.h),
+
+                Row(
+                  children: [
+                    Expanded(
+                      child: CustomPrimaryButton(
+                        text: localization.changeEmail,
+                        onPressed: () => Navigator.pop(context),
+                        backgroundColor: AppColors.normalGold,
+                        textColor: Colors.white,
+                        width: double.infinity,
+                      ),
+                    ),
+
+                    SizedBox(width: 10.w),
+
+                    Expanded(
+                      child: CustomPrimaryButton(
+                        text: localization.resendLink,
+                        onPressed: canResend ? _resendLink : null,
+                        backgroundColor: canResend
+                            ? AppColors.normalGold
+                            : AppColors.normalGold.withValues(alpha: 0.4),
+                        textColor: Colors.white,
+                        width: double.infinity,
+                      ),
+                    ),
+                  ],
+                ),
+
+                SizedBox(height: 4.h),
+
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).popUntil((route) => route.isFirst);
+                  },
+                  child: Text(
+                    localization.backToLogin,
+                    style: AppTextStyles.cairoFont12DarkGoldHoverSemiBoldW600()
+                        .copyWith(color: Colors.black, fontSize: 11.sp),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

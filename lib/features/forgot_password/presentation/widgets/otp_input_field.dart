@@ -9,11 +9,13 @@ class OtpInputField extends StatelessWidget {
     super.key,
     required this.controller,
     required this.onChanged,
+    this.onCompleted,
     this.validator,
   });
 
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
+  final ValueChanged<String>? onCompleted;
   final FormFieldValidator<String>? validator;
 
   @override
@@ -51,6 +53,7 @@ class OtpInputField extends StatelessWidget {
         ),
         keyboardType: TextInputType.number,
         onChanged: onChanged,
+        onCompleted: onCompleted,
         validator: validator,
         errorTextStyle: TextStyle(color: AppColors.redColor, fontSize: 12.sp),
       ),

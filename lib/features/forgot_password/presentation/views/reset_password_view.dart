@@ -38,9 +38,10 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
     if (!_formKey.currentState!.validate()) return;
 
     final cubit = context.read<ForgotPasswordCubit>();
-    await cubit.resetPassword();
 
-    if (!mounted) return;
+    final success = await cubit.resetPassword(_passwordController.text);
+
+    if (!mounted || !success) return;
 
     final localization = AppLocalizations.of(context)!;
 
@@ -162,11 +163,23 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                       specialCharacter: localization.passwordSpecialCharacter,
                     ),
 
+                    if (state.errorMessage != null) ...[
+                      SizedBox(height: 14.h),
+                      Text(
+                        state.errorMessage!,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: AppColors.redColor,
+                          fontSize: 12.sp,
+                        ),
+                      ),
+                    ],
+
                     SizedBox(height: 22.h),
 
                     CustomPrimaryButton(
                       text: localization.resetPassword,
-                      onPressed: _resetPassword,
+                      onPressed: state.isLoading ? null : _resetPassword,
                       backgroundColor: AppColors.normalGold,
                       textColor: Colors.white,
                       width: double.infinity,

@@ -5,7 +5,6 @@ import 'failures.dart';
 class ErrorHandler {
   ErrorHandler._();
 
-  // Handles application and network errors.
   static Failure handle(Object error) {
     if (error is DioException) {
       return _handleDioException(error);
@@ -20,8 +19,18 @@ class ErrorHandler {
     return const Failure(message: 'An unexpected error occurred.');
   }
 
-  // Handles Dio exceptions based on their type.
   static Failure _handleDioException(DioException exception) {
+    final statusCode = exception.response?.statusCode;
+    final path = exception.requestOptions.path.toLowerCase();
+
+    // Handle invalid OTP during password reset.
+    if (statusCode == 400 && path.endsWith('/api/auth/reset-password')) {
+      return Failure(
+        message: 'يرجى التحقق من رمز التحقق (OTP).',
+        dioException: exception,
+      );
+    }
+
     final responseMessage = _extractMessage(exception.response?.data);
 
     String message;
@@ -58,7 +67,6 @@ class ErrorHandler {
     return Failure(message: message, dioException: exception);
   }
 
-  // Extracts an error message from the API response.
   static String? _extractMessage(Object? responseData) {
     if (responseData is Map) {
       final message = responseData['message'];
