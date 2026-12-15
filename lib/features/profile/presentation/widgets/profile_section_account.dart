@@ -68,7 +68,7 @@ class ProfileSectionAccount extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const ChangePasswordView(
+                    builder: (context) => ChangePasswordView(
                       profile: ProfileModel(
                         id: '1',
                         name: 'Test User',
