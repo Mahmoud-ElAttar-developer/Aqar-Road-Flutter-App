@@ -1,4 +1,9 @@
 import 'package:get_it/get_it.dart';
+import 'package:real_estate_app/core/constants/api_constants.dart';
+import 'package:real_estate_app/core/network/app_interceptors.dart';
+import 'package:real_estate_app/core/network/dio_client.dart';
+import 'package:real_estate_app/features/auth/data/datasources/auth_remote_data_source.dart';
+import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/login/login_cubit.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/register/register_cubit.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/verification/verification_cubit.dart';
@@ -27,11 +32,34 @@ Future<void> setupDependencies() async {
   // Register LanguageCubit.
   getIt.registerFactory<LanguageCubit>(() => LanguageCubit());
 
+  // Register the network layer.
+  getIt.registerLazySingleton<AppInterceptors>(
+        () => AppInterceptors(getIt<TokenStorage>()),
+  );
+
+  getIt.registerLazySingleton<DioClient>(
+        () => DioClient(getIt<AppInterceptors>(), baseUrl: ApiConstants.baseUrl),
+  );
+
+  // Register Auth Dependencies.
+  getIt.registerLazySingleton<AuthRemoteDataSource>(
+        () => AuthRemoteDataSource(getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<AuthRepository>(
+        () => AuthRepository(remoteDataSource: getIt<AuthRemoteDataSource>()),
+  );
+
   // Register Auth Cubits.
   getIt.registerFactory<LoginCubit>(() => LoginCubit());
-  getIt.registerFactory<RegisterCubit>(() => RegisterCubit());
+  getIt.registerFactory<RegisterCubit>(
+        () => RegisterCubit(repository: getIt<AuthRepository>()),
+  );
   getIt.registerFactoryParam<VerificationCubit, String, void>(
-    (phoneNumber, _) => VerificationCubit(phoneNumber: phoneNumber),
+        (email, _) => VerificationCubit(
+      repository: getIt<AuthRepository>(),
+      email: email,
+    ),
   );
 
   // Register Favorites Dependencies.
