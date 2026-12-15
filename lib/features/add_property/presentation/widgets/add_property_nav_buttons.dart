@@ -4,7 +4,6 @@ import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 
-
 class AddPropertyNavButtons extends StatelessWidget {
   const AddPropertyNavButtons({
     super.key,
@@ -59,7 +58,6 @@ class AddPropertyNavButtons extends StatelessWidget {
       height: 48,
     );
 
-    
     return Row(
       children: [
         Expanded(child: nextButton),

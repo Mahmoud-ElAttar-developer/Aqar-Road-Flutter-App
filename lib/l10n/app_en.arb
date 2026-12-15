@@ -330,5 +330,8 @@
   "wednesday": "Wednesday",
   "thursday": "Thursday",
   "friday": "Friday",
-  "logout": "logout"
+  "logout": "logout",
+  "passwordResetSuccessMessage": "Your password has been reset successfully.",
+  "currentPassword": "Current password",
+  "enterCurrentPassword": "Enter your current password"
 }

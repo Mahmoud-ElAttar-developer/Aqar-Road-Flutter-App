@@ -5,7 +5,6 @@ import 'failures.dart';
 class ErrorHandler {
   ErrorHandler._();
 
-  // Handles application and network errors.
   static Failure handle(Object error) {
     if (error is DioException) {
       return _handleDioException(error);
@@ -20,8 +19,18 @@ class ErrorHandler {
     return const Failure(message: 'An unexpected error occurred.');
   }
 
-  // Handles Dio exceptions based on their type.
   static Failure _handleDioException(DioException exception) {
+    final statusCode = exception.response?.statusCode;
+    final path = exception.requestOptions.path.toLowerCase();
+
+    // Handle invalid OTP during password reset.
+    if (statusCode == 400 && path.endsWith('/api/auth/reset-password')) {
+      return Failure(
+        message: 'يرجى التحقق من رمز التحقق (OTP).',
+        dioException: exception,
+      );
+    }
+
     final responseMessage = _extractMessage(exception.response?.data);
 
     String message;
@@ -58,13 +67,14 @@ class ErrorHandler {
     final responseData = exception.response?.data;
 
     return Failure(
-        message: message,
-        dioException: exception,
-        statusCode: exception.response?.statusCode,
-        code: _extractCode(responseData),
-    serverMessage: responseMessage,
-    fieldErrors: _extractFieldErrors(responseData),);
-    }
+      message: message,
+      dioException: exception,
+      statusCode: exception.response?.statusCode,
+      code: _extractCode(responseData),
+      serverMessage: responseMessage,
+      fieldErrors: _extractFieldErrors(responseData),
+    );
+  }
 
   // Extracts the stable error code (for example "Auth.RoleNotAllowed").
   static String? _extractCode(Object? responseData) {
@@ -102,21 +112,23 @@ class ErrorHandler {
     return result;
   }
 
-  // Extracts an error message from the API response.
   static String? _extractMessage(Object? responseData) {
     if (responseData is Map) {
       for (final key in const ['message', 'detail', 'error']) {
         final value = responseData[key];
+
         if (value is String && value.trim().isNotEmpty) {
           return value.trim();
         }
       }
 
       final errors = responseData['errors'];
+
       if (errors is Map) {
         for (final entry in errors.values) {
           if (entry is List && entry.isNotEmpty) {
             final first = entry.first;
+
             if (first is String && first.trim().isNotEmpty) {
               return first.trim();
             }
@@ -126,20 +138,10 @@ class ErrorHandler {
         }
       } else if (errors is List && errors.isNotEmpty) {
         final first = errors.first;
+
         if (first is String && first.trim().isNotEmpty) {
           return first.trim();
         }
-      }
-
-      final title = responseData['title'];
-      if (title is String && title.trim().isNotEmpty) {
-        return title.trim();
-      }
-      // ASP.NET ProblemDetails: `detail` is the readable message.
-      final detail = responseData['detail'];
-
-      if (detail is String && detail.trim().isNotEmpty) {
-        return detail.trim();
       }
 
       final title = responseData['title'];
@@ -150,9 +152,9 @@ class ErrorHandler {
     }
 
     if (responseData is String &&
-    responseData.trim().isNotEmpty &&
-    responseData.trim().length <= 200) {
-    return responseData.trim();
+        responseData.trim().isNotEmpty &&
+        responseData.trim().length <= 200) {
+      return responseData.trim();
     }
 
     return null;

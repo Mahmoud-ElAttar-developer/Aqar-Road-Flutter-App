@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
@@ -17,14 +18,26 @@ import 'package:real_estate_app/features/forgot_password/presentation/widgets/au
 import 'package:real_estate_app/features/forgot_password/presentation/widgets/auth_stepper.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
-class ForgotPasswordView extends StatefulWidget {
+class ForgotPasswordView extends StatelessWidget {
   const ForgotPasswordView({super.key});
 
   @override
-  State<ForgotPasswordView> createState() => _ForgotPasswordViewState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => getIt<ForgotPasswordCubit>(),
+      child: const _ForgotPasswordContent(),
+    );
+  }
 }
 
-class _ForgotPasswordViewState extends State<ForgotPasswordView> {
+class _ForgotPasswordContent extends StatefulWidget {
+  const _ForgotPasswordContent();
+
+  @override
+  State<_ForgotPasswordContent> createState() => _ForgotPasswordContentState();
+}
+
+class _ForgotPasswordContentState extends State<_ForgotPasswordContent> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
@@ -42,9 +55,9 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
     final cubit = context.read<ForgotPasswordCubit>();
     final method = cubit.state.recoveryMethod;
 
-    await cubit.requestRecovery();
+    final success = await cubit.requestRecovery();
 
-    if (!mounted) return;
+    if (!mounted || !success) return;
 
     Navigator.push(
       context,
@@ -91,20 +104,14 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                       height: 155.h,
                       fit: BoxFit.contain,
                     ),
-
                     SizedBox(height: 8.h),
-
                     AuthHeader(
                       title: localization.forgotPassword,
                       subtitle: localization.enterEmailOrPhoneForReset,
                     ),
-
                     SizedBox(height: 18.h),
-
                     const AuthStepper(currentStep: 1),
-
                     SizedBox(height: 22.h),
-
                     if (isEmail)
                       CustomTextField(
                         controller: _emailController,
@@ -126,9 +133,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                           return cubit.validatePhone(value);
                         },
                       ),
-
                     SizedBox(height: 12.h),
-
                     Text(
                       localization.checkLinkedEmail,
                       textAlign: TextAlign.center,
@@ -137,9 +142,16 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                         color: AppColors.colorTextSecondary,
                       ),
                     ),
-
                     SizedBox(height: 20.h),
-
+                    if (state.errorMessage != null)
+                      Padding(
+                        padding: EdgeInsets.only(bottom: 12.h),
+                        child: Text(
+                          state.errorMessage!,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: Colors.red, fontSize: 12.sp),
+                        ),
+                      ),
                     CustomPrimaryButton(
                       text: localization.sendVerificationCode,
                       onPressed: _submit,
@@ -149,24 +161,26 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                       isLoading: state.isLoading,
                       isEnabled: !state.isLoading,
                     ),
-
                     SizedBox(height: 16.h),
-
                     Center(
                       child: Text(
                         localization.or,
                         style: AppTextStyles.cairoFont14PrimaryRegularW400(),
                       ),
                     ),
-
                     SizedBox(height: 16.h),
-
                     OutlinedButton(
-                      onPressed: () {
-                        cubit.changeRecoveryMethod(
-                          isEmail ? RecoveryMethod.phone : RecoveryMethod.email,
-                        );
-                      },
+                      onPressed: state.isLoading
+                          ? null
+                          : () {
+                              cubit.changeRecoveryMethod(
+                                isEmail
+                                    ? RecoveryMethod.phone
+                                    : RecoveryMethod.email,
+                              );
+                              _emailController.clear();
+                              _phoneController.clear();
+                            },
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.colorTextPrimary,
                         side: BorderSide(

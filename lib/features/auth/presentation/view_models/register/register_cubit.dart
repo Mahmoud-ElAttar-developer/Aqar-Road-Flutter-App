@@ -10,8 +10,9 @@ import 'package:real_estate_app/features/auth/data/repositories/auth_repository.
 import 'register_state.dart';
 
 class RegisterCubit extends Cubit<RegisterState> {
-  RegisterCubit({required this._repository})
-    : super(const RegisterState());
+  RegisterCubit({required AuthRepository repository})
+    : _repository = repository,
+      super(const RegisterState());
 
   final AuthRepository _repository;
 

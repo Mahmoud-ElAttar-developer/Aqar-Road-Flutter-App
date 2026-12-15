@@ -1038,4 +1038,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get friday => 'الجمعة';
+
+  @override
+  String get passwordResetSuccessMessage => 'تم استعادة كلمة المرور بنجاح';
+
+  @override
+  String get currentPassword => 'كلمة المرور الحالية';
+
+  @override
+  String get enterCurrentPassword => 'أدخل كلمة المرور الحالية';
 }

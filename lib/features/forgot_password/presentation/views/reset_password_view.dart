@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
-import 'package:real_estate_app/core/widgets/custom_dialogs.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 import 'package:real_estate_app/core/widgets/custom_text_field.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
@@ -14,6 +13,8 @@ import 'package:real_estate_app/features/forgot_password/presentation/view_model
 import 'package:real_estate_app/features/forgot_password/presentation/widgets/auth_header.dart';
 import 'package:real_estate_app/features/forgot_password/presentation/widgets/auth_stepper.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
+import 'package:real_estate_app/core/widgets/app_messenger.dart';
+import 'package:real_estate_app/features/auth/presentation/views/login_page.dart';
 
 class ResetPasswordView extends StatefulWidget {
   const ResetPasswordView({super.key});
@@ -38,21 +39,25 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
     if (!_formKey.currentState!.validate()) return;
 
     final cubit = context.read<ForgotPasswordCubit>();
-    await cubit.resetPassword();
 
-    if (!mounted) return;
+    final success = await cubit.resetPassword(_passwordController.text);
 
-    final localization = AppLocalizations.of(context)!;
+    if (!mounted || !success) return;
 
-    await CustomDialogs.showSuccess(
-      context: context,
-      title: localization.passwordChangedSuccessfully,
-      buttonLabel: localization.done,
-      accentColor: AppColors.normalGold,
-      onPressed: () {
-        Navigator.of(context).popUntil((route) => route.isFirst);
-        cubit.resetFlow();
-      },
+    final navigator = Navigator.of(context);
+
+    final successMessage = AppLocalizations.of(context)!
+        .passwordResetSuccessMessage;
+
+    // Show the global success message before navigating.
+    AppMessenger.showSuccess(successMessage);
+
+    cubit.resetFlow();
+
+    // Remove the previous screens and open LoginPage.
+    navigator.pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const LoginPage()),
+      (route) => false,
     );
   }
 
@@ -162,11 +167,23 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                       specialCharacter: localization.passwordSpecialCharacter,
                     ),
 
+                    if (state.errorMessage != null) ...[
+                      SizedBox(height: 14.h),
+                      Text(
+                        state.errorMessage!,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: AppColors.redColor,
+                          fontSize: 12.sp,
+                        ),
+                      ),
+                    ],
+
                     SizedBox(height: 22.h),
 
                     CustomPrimaryButton(
                       text: localization.resetPassword,
-                      onPressed: _resetPassword,
+                      onPressed: state.isLoading ? null : _resetPassword,
                       backgroundColor: AppColors.normalGold,
                       textColor: Colors.white,
                       width: double.infinity,

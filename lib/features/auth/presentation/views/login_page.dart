@@ -20,6 +20,8 @@ import 'package:real_estate_app/features/auth/presentation/widgets/auth_link_row
 import 'package:real_estate_app/features/auth/presentation/widgets/auth_scroll_body.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
+import '../../../forgot_password/presentation/views/forgot_password_view.dart';
+
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
 
@@ -175,7 +177,14 @@ class _LoginViewState extends State<_LoginView> {
                 Center(
                   child: InkWell(
                     // TODO(navigation): open the forgot password flow.
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const ForgotPasswordView(),
+                        ),
+                      );
+                    },
                     borderRadius: BorderRadius.circular(4),
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: AppSpacing.v4),

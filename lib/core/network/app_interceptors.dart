@@ -52,6 +52,7 @@ class AppInterceptors extends Interceptor {
 
     if (!skipAuth) {
       final token = _tokenStorage.getToken();
+
       if (token != null && token.isNotEmpty) {
         options.headers['Authorization'] = 'Bearer $token';
       }
@@ -60,11 +61,12 @@ class AppInterceptors extends Interceptor {
     options.headers['Accept'] = 'application/json';
 
     if (kDebugMode) {
-      debugPrint('➡️ REQUEST[${options.method}] => PATH: ${options.uri}');
-      debugPrint('Headers: ${options.headers}');
-      if (options.data != null) {
-        debugPrint('Body: ${options.data}');
-      }
+      debugPrint('REQUEST[${options.method}] => PATH: ${options.uri}');
+
+      final safeHeaders = Map<String, dynamic>.from(options.headers);
+      safeHeaders.remove('Authorization');
+
+      debugPrint('Headers: $safeHeaders');
     }
 
     super.onRequest(options, handler);
@@ -89,6 +91,7 @@ class AppInterceptors extends Interceptor {
         '❌ ERROR[${err.response?.statusCode}] => PATH: ${err.requestOptions.uri}',
       );
       debugPrint('Message: ${err.message}');
+
       if (err.response?.data != null) {
         debugPrint('Error Data: ${err.response?.data}');
       }

@@ -30,24 +30,6 @@ class _MainLayoutState extends State<MainLayout> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: _pages[_currentIndex],
-      bottomNavigationBar: CustomBottomNavBar(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          if (index == 2) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const AddPropertyBasicInfoView(),
-              ),
-            );
-          } else {
-            setState(() {
-              _currentIndex = index;
-            });
-          }
-        },
     return BlocProvider(
       create: (_) => getIt<FavoritesCubit>()..loadFavorites(),
       child: Scaffold(
@@ -59,8 +41,7 @@ class _MainLayoutState extends State<MainLayout> {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) =>
-                      const _ComingSoonScreen(title: 'أضف عقار'),
+                  builder: (context) => const AddPropertyBasicInfoView(),
                 ),
               );
             } else {
@@ -69,25 +50,6 @@ class _MainLayoutState extends State<MainLayout> {
               });
             }
           },
-        ),
-      ),
-    );
-  }
-}
-
-class _ComingSoonScreen extends StatelessWidget {
-  final String title;
-
-  const _ComingSoonScreen({required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title), centerTitle: true),
-      body: const Center(
-        child: Text(
-          'سيتم إضافة هذه الشاشة قريباً',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
       ),
     );
