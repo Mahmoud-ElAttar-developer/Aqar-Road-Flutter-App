@@ -102,6 +102,7 @@ class _LoginViewState extends State<_LoginView> {
         }
       },
       child: Scaffold(
+        backgroundColor: AppColors.lightGold,
         appBar: CustomAppBar(
           showLanguage: true,
           showGuest: true,

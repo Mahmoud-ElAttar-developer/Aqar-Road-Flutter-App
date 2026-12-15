@@ -235,6 +235,54 @@ class AppLocalizationsAr extends AppLocalizations {
   String get accountCreatedSuccessfully => 'تم إنشاء حسابك بنجاح';
 
   @override
+  String get firstName => 'الاسم الأول';
+
+  @override
+  String get enterFirstName => 'أدخل الاسم الأول';
+
+  @override
+  String get lastName => 'اسم العائلة';
+
+  @override
+  String get enterLastName => 'أدخل اسم العائلة';
+
+  @override
+  String get accountType => 'نوع الحساب';
+
+  @override
+  String get selectAccountType => 'اختر نوع الحساب';
+
+  @override
+  String get roleBuyer => 'مشتري';
+
+  @override
+  String get roleOwner => 'صاحب عقار';
+
+  @override
+  String get invalidOrExpiredCode => 'رمز التحقق غير صحيح أو منتهي الصلاحية';
+
+  @override
+  String get verificationCodeResent =>
+      'تم إرسال رمز تحقق جديد إلى بريدك الإلكتروني';
+
+  @override
+  String get registrationFailed => 'تعذر إنشاء الحساب';
+
+  @override
+  String get noInternetConnection =>
+      'لا يوجد اتصال بالإنترنت، يرجى التحقق من الاتصال والمحاولة مرة أخرى';
+
+  @override
+  String get tooManyRequests =>
+      'محاولات كثيرة، يرجى الانتظار قليلًا ثم المحاولة مرة أخرى';
+
+  @override
+  String get roleNotAllowed => 'نوع الحساب المحدد غير متاح للتسجيل';
+
+  @override
+  String get ok => 'حسنًا';
+
+  @override
   String get support => 'الدعم';
 
   @override
