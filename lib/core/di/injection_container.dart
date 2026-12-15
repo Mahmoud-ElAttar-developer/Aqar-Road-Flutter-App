@@ -29,9 +29,41 @@ Future<void> setupDependencies() async {
     () => TokenStorage(getIt<SharedPreferences>()),
   );
 
+  // Register Network Dependencies.
+  getIt.registerLazySingleton<AppInterceptors>(
+    () => AppInterceptors(
+      getIt<TokenStorage>(),
+      baseUrl: ApiConstants.baseUrl,
+    ),
+  );
+
+  getIt.registerLazySingleton<DioClient>(
+    () => DioClient(
+      getIt<AppInterceptors>(),
+      baseUrl: ApiConstants.baseUrl,
+    ),
+  );
+
   // Register LanguageCubit.
   getIt.registerFactory<LanguageCubit>(() => LanguageCubit());
 
+  // Register Auth Dependencies.
+  getIt.registerLazySingleton<AuthRemoteDataSource>(
+    () => AuthRemoteDataSource(getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<AuthRepository>(
+    () => AuthRepository(
+      remoteDataSource: getIt<AuthRemoteDataSource>(),
+      tokenStorage: getIt<TokenStorage>(),
+    ),
+  );
+
+  // Register Auth Cubits.
+  getIt.registerFactory<LoginCubit>(
+    () => LoginCubit(authRepository: getIt<AuthRepository>()),
+  );
+  getIt.registerFactory<RegisterCubit>(() => RegisterCubit());
   // Register the network layer.
   getIt.registerLazySingleton<AppInterceptors>(
         () => AppInterceptors(getIt<TokenStorage>()),

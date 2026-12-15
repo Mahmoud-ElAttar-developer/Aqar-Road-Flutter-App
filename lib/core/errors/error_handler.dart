@@ -105,16 +105,35 @@ class ErrorHandler {
   // Extracts an error message from the API response.
   static String? _extractMessage(Object? responseData) {
     if (responseData is Map) {
-      final message = responseData['message'];
-
-      if (message is String && message.trim().isNotEmpty) {
-        return message.trim();
+      for (final key in const ['message', 'detail', 'error']) {
+        final value = responseData[key];
+        if (value is String && value.trim().isNotEmpty) {
+          return value.trim();
+        }
       }
 
-      final error = responseData['error'];
+      final errors = responseData['errors'];
+      if (errors is Map) {
+        for (final entry in errors.values) {
+          if (entry is List && entry.isNotEmpty) {
+            final first = entry.first;
+            if (first is String && first.trim().isNotEmpty) {
+              return first.trim();
+            }
+          } else if (entry is String && entry.trim().isNotEmpty) {
+            return entry.trim();
+          }
+        }
+      } else if (errors is List && errors.isNotEmpty) {
+        final first = errors.first;
+        if (first is String && first.trim().isNotEmpty) {
+          return first.trim();
+        }
+      }
 
-      if (error is String && error.trim().isNotEmpty) {
-        return error.trim();
+      final title = responseData['title'];
+      if (title is String && title.trim().isNotEmpty) {
+        return title.trim();
       }
       // ASP.NET ProblemDetails: `detail` is the readable message.
       final detail = responseData['detail'];
