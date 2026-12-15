@@ -1,4 +1,3 @@
-import 'package:real_estate_app/features/forgot_password/presentation/view_models/forgot_password_cubit.dart';
 import 'package:get_it/get_it.dart';
 import 'package:real_estate_app/core/network/app_interceptors.dart';
 import 'package:real_estate_app/core/network/dio_client.dart';
@@ -10,6 +9,10 @@ import 'package:real_estate_app/features/favorites/data/repositories/favorites_r
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_cubit.dart';
 import 'package:real_estate_app/features/forgot_password/data/datasources/forgot_password_remote_data_source.dart';
 import 'package:real_estate_app/features/forgot_password/data/repositories/forgot_password_repository.dart';
+import 'package:real_estate_app/features/forgot_password/presentation/view_models/forgot_password_cubit.dart';
+import 'package:real_estate_app/features/profile/data/datasources/change_password_remote_data_source.dart';
+import 'package:real_estate_app/features/profile/data/repositories/change_password_repository.dart';
+import 'package:real_estate_app/features/profile/presentation/view_models/change_password/change_password_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../localization/language_cubit.dart';
@@ -51,6 +54,21 @@ Future<void> setupDependencies() async {
 
   getIt.registerFactory<ForgotPasswordCubit>(
     () => ForgotPasswordCubit(repository: getIt<ForgotPasswordRepository>()),
+  );
+
+  // Change Password dependencies.
+  getIt.registerLazySingleton<ChangePasswordRemoteDataSource>(
+    () => ChangePasswordRemoteDataSource(dioClient: getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<ChangePasswordRepository>(
+    () => ChangePasswordRepository(
+      remoteDataSource: getIt<ChangePasswordRemoteDataSource>(),
+    ),
+  );
+
+  getIt.registerFactory<ChangePasswordCubit>(
+    () => ChangePasswordCubit(repository: getIt<ChangePasswordRepository>()),
   );
 
   // Language Cubit.

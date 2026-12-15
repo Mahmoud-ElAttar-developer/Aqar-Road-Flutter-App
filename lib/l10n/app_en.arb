@@ -316,5 +316,7 @@
   "thursday": "Thursday",
   "friday": "Friday",
   "logout": "logout",
-  "passwordResetSuccessMessage": "Your password has been reset successfully."
+  "passwordResetSuccessMessage": "Your password has been reset successfully.",
+  "currentPassword": "Current password",
+  "enterCurrentPassword": "Enter your current password"
 }

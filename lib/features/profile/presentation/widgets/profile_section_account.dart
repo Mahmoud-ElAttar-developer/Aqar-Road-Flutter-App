@@ -7,7 +7,6 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../favorites/presentation/view_models/favorites_cubit.dart';
 import '../../../favorites/presentation/views/favorites_view.dart';
 import '../../../notifications/presentation/views/notifications_view.dart';
-import '../../data/models/profile_model.dart';
 import '../views/change_password_view.dart';
 import 'profile_menu_item.dart';
 import 'profile_section.dart';
@@ -68,15 +67,7 @@ class ProfileSectionAccount extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const ChangePasswordView(
-                      profile: ProfileModel(
-                        id: '1',
-                        name: 'Test User',
-                        email: 'test@example.com',
-                        countryCode: '+20',
-                        phone: '01000000000',
-                      ),
-                    ),
+                    builder: (context) => const ChangePasswordView(),
                   ),
                 );
               },

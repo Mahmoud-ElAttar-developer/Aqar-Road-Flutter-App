@@ -312,5 +312,7 @@
   "wednesday": "الأربعاء",
   "thursday": "الخميس",
   "friday": "الجمعة",
-  "passwordResetSuccessMessage": "تم استعادة كلمة المرور بنجاح"
+  "passwordResetSuccessMessage": "تم استعادة كلمة المرور بنجاح",
+  "currentPassword": "كلمة المرور الحالية",
+  "enterCurrentPassword": "أدخل كلمة المرور الحالية"
 }

@@ -1972,6 +1972,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم استعادة كلمة المرور بنجاح'**
   String get passwordResetSuccessMessage;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الحالية'**
+  String get currentPassword;
+
+  /// No description provided for @enterCurrentPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل كلمة المرور الحالية'**
+  String get enterCurrentPassword;
 }
 
 class _AppLocalizationsDelegate
