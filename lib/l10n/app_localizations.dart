@@ -1966,6 +1966,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الجمعة'**
   String get friday;
+
+  /// No description provided for @passwordResetSuccessMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استعادة كلمة المرور بنجاح'**
+  String get passwordResetSuccessMessage;
 }
 
 class _AppLocalizationsDelegate

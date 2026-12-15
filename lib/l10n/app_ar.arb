@@ -311,5 +311,6 @@
   "tuesday": "الثلاثاء",
   "wednesday": "الأربعاء",
   "thursday": "الخميس",
-  "friday": "الجمعة"
+  "friday": "الجمعة",
+  "passwordResetSuccessMessage": "تم استعادة كلمة المرور بنجاح"
 }

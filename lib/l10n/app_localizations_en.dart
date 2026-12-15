@@ -1001,4 +1001,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get friday => 'Friday';
+
+  @override
+  String get passwordResetSuccessMessage =>
+      'Your password has been reset successfully.';
 }

@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
-import 'package:real_estate_app/core/widgets/custom_dialogs.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 import 'package:real_estate_app/core/widgets/custom_text_field.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
@@ -14,6 +13,8 @@ import 'package:real_estate_app/features/forgot_password/presentation/view_model
 import 'package:real_estate_app/features/forgot_password/presentation/widgets/auth_header.dart';
 import 'package:real_estate_app/features/forgot_password/presentation/widgets/auth_stepper.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
+import 'package:real_estate_app/core/widgets/app_messenger.dart';
+import 'package:real_estate_app/features/auth/presentation/views/login_page.dart';
 
 class ResetPasswordView extends StatefulWidget {
   const ResetPasswordView({super.key});
@@ -43,17 +44,20 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
 
     if (!mounted || !success) return;
 
-    final localization = AppLocalizations.of(context)!;
+    final navigator = Navigator.of(context);
 
-    await CustomDialogs.showSuccess(
-      context: context,
-      title: localization.passwordChangedSuccessfully,
-      buttonLabel: localization.done,
-      accentColor: AppColors.normalGold,
-      onPressed: () {
-        Navigator.of(context).popUntil((route) => route.isFirst);
-        cubit.resetFlow();
-      },
+    final successMessage = AppLocalizations.of(context)!
+        .passwordResetSuccessMessage;
+
+    // Show the global success message before navigating.
+    AppMessenger.showSuccess(successMessage);
+
+    cubit.resetFlow();
+
+    // Remove the previous screens and open LoginPage.
+    navigator.pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const LoginPage()),
+      (route) => false,
     );
   }
 
