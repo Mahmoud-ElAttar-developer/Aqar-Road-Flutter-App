@@ -8,6 +8,8 @@ import 'package:real_estate_app/features/home/presentation/views/home_page.dart'
 import 'package:real_estate_app/features/my_properties/presentation/views/my_properties_view.dart';
 import 'package:real_estate_app/features/profile/presentation/views/profile_view.dart';
 
+import '../../features/add_property/presentation/views/add_property_basic_info_view.dart';
+
 class MainLayout extends StatefulWidget {
   const MainLayout({super.key});
 
@@ -39,8 +41,7 @@ class _MainLayoutState extends State<MainLayout> {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) =>
-                      const _ComingSoonScreen(title: 'أضف عقار'),
+                  builder: (context) => const AddPropertyBasicInfoView(),
                 ),
               );
             } else {
@@ -49,25 +50,6 @@ class _MainLayoutState extends State<MainLayout> {
               });
             }
           },
-        ),
-      ),
-    );
-  }
-}
-
-class _ComingSoonScreen extends StatelessWidget {
-  final String title;
-
-  const _ComingSoonScreen({required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title), centerTitle: true),
-      body: const Center(
-        child: Text(
-          'سيتم إضافة هذه الشاشة قريباً',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
       ),
     );

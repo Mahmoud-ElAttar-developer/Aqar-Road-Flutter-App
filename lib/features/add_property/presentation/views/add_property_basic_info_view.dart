@@ -1,0 +1,113 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'package:real_estate_app/core/theme/app_colors.dart';
+import 'package:real_estate_app/core/theme/app_spacing.dart';
+import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/add_property_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/views/add_property_details_view.dart';
+import 'package:real_estate_app/features/add_property/presentation/widgets/add_property_header.dart';
+import 'package:real_estate_app/features/add_property/presentation/widgets/add_property_nav_buttons.dart';
+import 'package:real_estate_app/features/add_property/presentation/widgets/basic_info_form.dart';
+
+class AddPropertyBasicInfoView extends StatelessWidget {
+  const AddPropertyBasicInfoView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      // TODO(api): loadOptions will become async when the API is connected.
+      create: (_) => AddPropertyCubit()..loadOptions(),
+      child: const _BasicInfoScreen(),
+    );
+  }
+}
+
+class _BasicInfoScreen extends StatefulWidget {
+  const _BasicInfoScreen();
+
+  @override
+  State<_BasicInfoScreen> createState() => _BasicInfoScreenState();
+}
+
+class _BasicInfoScreenState extends State<_BasicInfoScreen> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _titleController;
+
+  // Becomes true after the first "next" tap with missing selections.
+  bool _showSelectionErrors = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Fill the field from the state (useful when coming back from step 2).
+    _titleController = TextEditingController(
+      text: context.read<AddPropertyCubit>().state.title,
+    );
+  }
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    super.dispose();
+  }
+
+  void _onNext() {
+    final cubit = context.read<AddPropertyCubit>();
+
+    final bool isFormValid = _formKey.currentState!.validate();
+    final bool hasSelections =
+        cubit.state.propertyType != null && cubit.state.purpose != null;
+
+    if (!hasSelections) {
+      setState(() => _showSelectionErrors = true);
+    }
+    if (!isFormValid || !hasSelections) return;
+
+    cubit.saveBasicInfo(title: _titleController.text);
+Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => BlocProvider.value(
+          value: cubit,
+          child: const AddPropertyDetailsView(),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.lightGold,
+      appBar: const CustomAppBar(title: 'اضف عقار', showBackButton: true),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSpacing.s16,
+          vertical: AppSpacing.v16,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const AddPropertyHeader(currentStep: 0),
+
+            SizedBox(height: AppSpacing.v24),
+
+            Form(
+              key: _formKey,
+              child: BasicInfoForm(
+                titleController: _titleController,
+                showSelectionErrors: _showSelectionErrors,
+              ),
+            ),
+
+            SizedBox(height: AppSpacing.v32),
+
+            // First page: only the "next" button.
+            AddPropertyNavButtons(onNext: _onNext),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -6,7 +6,7 @@ import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 
 // Defines the input type (controls keyboard, formatters and behavior).
-enum CustomTextFieldType { text, email, password, phone }
+enum CustomTextFieldType { text, email, password, phone, number }
 
 class CustomTextField extends StatefulWidget {
   const CustomTextField({
@@ -26,6 +26,8 @@ class CustomTextField extends StatefulWidget {
     this.autovalidateMode,
     this.enabled = true,
     this.maxLines = 1,
+    this.minLines,
+    this.textAlign = TextAlign.start,
     this.borderRadius = 8,
     this.fillColor = AppColors.lightGrey,
     this.disabledFillColor = AppColors.darkGrey,
@@ -41,11 +43,18 @@ class CustomTextField extends StatefulWidget {
   final bool enabled;
   final int maxLines;
 
+  // Minimum visible lines (use with maxLines for multi-line fields).
+  final int? minLines;
+
+  // Text alignment inside the field (e.g. center for number fields).
+  final TextAlign textAlign;
+
   // Texts.
   final String? label;
   final String? hint;
 
-
+  // Optional prefix / suffix. (For password fields the suffix is the
+  // show/hide button, so [suffixIcon] is ignored.)
   final Widget? prefixIcon;
   final Widget? suffixIcon;
 
@@ -85,6 +94,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
         return TextInputType.phone;
       case CustomTextFieldType.password:
         return TextInputType.visiblePassword;
+      case CustomTextFieldType.number:
+        return TextInputType.number;
       case CustomTextFieldType.text:
         return TextInputType.text;
     }
@@ -99,6 +110,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
       case CustomTextFieldType.email:
         // Emails never contain spaces.
         return [FilteringTextInputFormatter.deny(RegExp(r'\s'))];
+      case CustomTextFieldType.number:
+        // Digits only.
+        return [FilteringTextInputFormatter.digitsOnly];
       default:
         return null;
     }
@@ -157,14 +171,19 @@ class _CustomTextFieldState extends State<CustomTextField> {
           validator: widget.validator,
           onChanged: widget.onChanged,
           onFieldSubmitted: widget.onFieldSubmitted,
+          // Password: hidden text and no suggestions / autocorrect.
           obscureText: _isPassword && _obscureText,
           obscuringCharacter: '*',
           autocorrect: !(_isPassword || _isEmail),
           enableSuggestions: !_isPassword,
+          // obscureText requires a single line.
           maxLines: _isPassword ? 1 : widget.maxLines,
+          minLines: _isPassword ? null : widget.minLines,
+          textAlign: widget.textAlign,
           style: AppTextStyles.cairoFont14PrimaryRegularW400(height: 1.4),
           decoration: InputDecoration(
-            hintText: widget.hint,  
+            hintText: widget.hint,
+            // Smaller grey hint, as in the Figma design.
             hintStyle: AppTextStyles.cairoFont14SecondaryMediumW500(
               fontSize: 12,
               height: 1.4,
@@ -184,7 +203,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               horizontal: AppSpacing.s16,
               vertical: 14,
             ),
-          
+            // Default / focused / error / disabled borders.
             border: _border(widget.borderColor),
             enabledBorder: _border(widget.borderColor),
             disabledBorder: _border(widget.borderColor),

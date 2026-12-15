@@ -7,6 +7,8 @@ class TokenStorage {
 
   static const String _tokenKey = 'auth_token';
   static const String _refreshTokenKey = 'refresh_token';
+  static const String _tokenExpiresAtKey = 'auth_token_expires_at';
+  static const String _refreshTokenExpiresAtKey = 'refresh_token_expires_at';
 
   Future<void> saveToken(String token) async {
     await _prefs.setString(_tokenKey, token);
@@ -24,13 +26,73 @@ class TokenStorage {
     return _prefs.getString(_refreshTokenKey);
   }
 
+  /// Persists both access and refresh tokens along with optional expiry durations.
+  Future<void> saveTokens({
+    required String token,
+    required String refreshToken,
+    int? expiresInMinutes,
+    int? refreshTokenExpiresInDays,
+  }) async {
+    await _prefs.setString(_tokenKey, token);
+    await _prefs.setString(_refreshTokenKey, refreshToken);
+
+    final now = DateTime.now();
+    if (expiresInMinutes != null) {
+      final expiresAt = now.add(Duration(minutes: expiresInMinutes));
+      await _prefs.setInt(
+        _tokenExpiresAtKey,
+        expiresAt.millisecondsSinceEpoch,
+      );
+    }
+    if (refreshTokenExpiresInDays != null) {
+      final refreshExpiresAt = now.add(
+        Duration(days: refreshTokenExpiresInDays),
+      );
+      await _prefs.setInt(
+        _refreshTokenExpiresAtKey,
+        refreshExpiresAt.millisecondsSinceEpoch,
+      );
+    }
+  }
+
+  DateTime? getTokenExpiresAt() {
+    final millis = _prefs.getInt(_tokenExpiresAtKey);
+    if (millis == null) return null;
+    return DateTime.fromMillisecondsSinceEpoch(millis);
+  }
+
+  DateTime? getRefreshTokenExpiresAt() {
+    final millis = _prefs.getInt(_refreshTokenExpiresAtKey);
+    if (millis == null) return null;
+    return DateTime.fromMillisecondsSinceEpoch(millis);
+  }
+
+  bool isTokenExpired() {
+    final expiresAt = getTokenExpiresAt();
+    if (expiresAt == null) return false;
+    return DateTime.now().isAfter(expiresAt);
+  }
+
+  bool isRefreshTokenExpired() {
+    final expiresAt = getRefreshTokenExpiresAt();
+    if (expiresAt == null) return false;
+    return DateTime.now().isAfter(expiresAt);
+  }
+
   bool hasToken() {
     final token = getToken();
     return token != null && token.isNotEmpty;
   }
 
+  bool hasRefreshToken() {
+    final refreshToken = getRefreshToken();
+    return refreshToken != null && refreshToken.isNotEmpty;
+  }
+
   Future<void> clearTokens() async {
     await _prefs.remove(_tokenKey);
     await _prefs.remove(_refreshTokenKey);
+    await _prefs.remove(_tokenExpiresAtKey);
+    await _prefs.remove(_refreshTokenExpiresAtKey);
   }
 }

@@ -1,26 +1,32 @@
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:real_estate_app/core/constants/api_constants.dart';
 import 'package:real_estate_app/core/network/app_interceptors.dart';
 import 'package:real_estate_app/core/network/dio_client.dart';
+import 'package:real_estate_app/core/services/token_storage.dart';
+
+import 'package:real_estate_app/features/auth/data/datasources/auth_remote_data_source.dart';
+import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/login/login_cubit.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/register/register_cubit.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/verification/verification_cubit.dart';
+
 import 'package:real_estate_app/features/favorites/data/datasources/favorites_local_data_source.dart';
 import 'package:real_estate_app/features/favorites/data/repositories/favorites_repository.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_cubit.dart';
+
 import 'package:real_estate_app/features/forgot_password/data/datasources/forgot_password_remote_data_source.dart';
 import 'package:real_estate_app/features/forgot_password/data/repositories/forgot_password_repository.dart';
 import 'package:real_estate_app/features/forgot_password/presentation/view_models/forgot_password_cubit.dart';
+
 import 'package:real_estate_app/features/profile/data/datasources/change_password_remote_data_source.dart';
 import 'package:real_estate_app/features/profile/data/repositories/change_password_repository.dart';
 import 'package:real_estate_app/features/profile/presentation/view_models/change_password/change_password_cubit.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../localization/language_cubit.dart';
-import '../services/token_storage.dart';
 
 final getIt = GetIt.instance;
-
-const String apiBaseUrl = 'https://afaqrealestate-api.runasp.net';
 
 /// Initializes all application dependencies.
 Future<void> setupDependencies() async {
@@ -28,20 +34,50 @@ Future<void> setupDependencies() async {
 
   getIt.registerSingleton<SharedPreferences>(sharedPreferences);
 
+  // Token Storage
   getIt.registerLazySingleton<TokenStorage>(
     () => TokenStorage(getIt<SharedPreferences>()),
   );
 
-  // Network dependencies.
+  // Network Dependencies
   getIt.registerLazySingleton<AppInterceptors>(
-    () => AppInterceptors(getIt<TokenStorage>()),
+    () => AppInterceptors(getIt<TokenStorage>(), baseUrl: ApiConstants.baseUrl),
   );
 
   getIt.registerLazySingleton<DioClient>(
-    () => DioClient(getIt<AppInterceptors>(), baseUrl: apiBaseUrl),
+    () => DioClient(getIt<AppInterceptors>(), baseUrl: ApiConstants.baseUrl),
   );
 
-  // Forgot Password dependencies.
+  // Language
+  getIt.registerFactory<LanguageCubit>(() => LanguageCubit());
+
+  // Auth Dependencies
+  getIt.registerLazySingleton<AuthRemoteDataSource>(
+    () => AuthRemoteDataSource(getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<AuthRepository>(
+    () => AuthRepository(
+      remoteDataSource: getIt<AuthRemoteDataSource>(),
+      tokenStorage: getIt<TokenStorage>(),
+    ),
+  );
+
+  // Auth Cubits
+  getIt.registerFactory<LoginCubit>(
+    () => LoginCubit(authRepository: getIt<AuthRepository>()),
+  );
+
+  getIt.registerFactory<RegisterCubit>(
+    () => RegisterCubit(repository: getIt<AuthRepository>()),
+  );
+
+  getIt.registerFactoryParam<VerificationCubit, String, void>(
+    (email, _) =>
+        VerificationCubit(repository: getIt<AuthRepository>(), email: email),
+  );
+
+  // Forgot Password
   getIt.registerLazySingleton<ForgotPasswordRemoteDataSource>(
     () => ForgotPasswordRemoteDataSource(dioClient: getIt<DioClient>()),
   );
@@ -56,7 +92,7 @@ Future<void> setupDependencies() async {
     () => ForgotPasswordCubit(repository: getIt<ForgotPasswordRepository>()),
   );
 
-  // Change Password dependencies.
+  // Change Password
   getIt.registerLazySingleton<ChangePasswordRemoteDataSource>(
     () => ChangePasswordRemoteDataSource(dioClient: getIt<DioClient>()),
   );
@@ -71,18 +107,7 @@ Future<void> setupDependencies() async {
     () => ChangePasswordCubit(repository: getIt<ChangePasswordRepository>()),
   );
 
-  // Language Cubit.
-  getIt.registerFactory<LanguageCubit>(() => LanguageCubit());
-
-  // Auth Cubits.
-  getIt.registerFactory<LoginCubit>(() => LoginCubit());
-  getIt.registerFactory<RegisterCubit>(() => RegisterCubit());
-
-  getIt.registerFactoryParam<VerificationCubit, String, void>(
-    (phoneNumber, _) => VerificationCubit(phoneNumber: phoneNumber),
-  );
-
-  // Favorites Dependencies.
+  // Favorites
   getIt.registerLazySingleton<FavoritesLocalDataSource>(
     () =>
         FavoritesLocalDataSource(sharedPreferences: getIt<SharedPreferences>()),
