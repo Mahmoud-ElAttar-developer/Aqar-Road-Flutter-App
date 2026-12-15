@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+
+import 'package:real_estate_app/core/localization/language_cubit.dart';
+import 'package:real_estate_app/core/localization/language_state.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/core/widgets/main_layout.dart';
@@ -9,24 +13,23 @@ import 'package:real_estate_app/features/notifications/presentation/views/notifi
 import 'package:real_estate_app/features/profile/presentation/views/profile_view.dart';
 import 'package:real_estate_app/features/search/presentation/views/search_view.dart';
 import 'package:real_estate_app/features/favorites/presentation/views/favorites_view.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_cubit.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final String? title; // عنوان الصفحة
-  final bool showLogo; // إظهار اللوجو
-  final bool showBackButton; // إظهار زر الرجوع
-  final bool showGuest; // إظهار تصفح كزائر
-  final bool showLanguage; // إظهار اللغة
-  final bool showFilter; // إظهار الفلتر
-  final bool showSupport; // إظهار الدعم
-  final bool showShare; // إظهار المشاركة
-  final bool showNotifications; // إظهار الإشعارات
-  final bool showMessages; // إظهار الرسائل
-  final bool showProfile; // إظهار الحساب الشخصي
+  final String? title;
+  final bool showLogo;
+  final bool showBackButton;
+  final bool showGuest;
+  final bool showLanguage;
+  final bool showFilter;
+  final bool showSupport;
+  final bool showShare;
+  final bool showNotifications;
+  final bool showMessages;
+  final bool showProfile;
   final bool showFavorites;
-  final VoidCallback? onGuestPressed; // الضغط على تصفح كزائر
-  final VoidCallback? onLanguagePressed; // الضغط على تغيير اللغة
+  final VoidCallback? onGuestPressed;
+  final VoidCallback? onLanguagePressed;
 
   const CustomAppBar({
     super.key,
@@ -49,10 +52,54 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => Size.fromHeight(showSupport ? 70 : kToolbarHeight);
 
+  Widget _buildLanguageButton(BuildContext context) {
+    return BlocBuilder<LanguageCubit, LanguageState>(
+      builder: (context, state) {
+        final isArabic = state.locale.languageCode == 'ar';
+
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          child: TextButton(
+            onPressed: () {
+              context.read<LanguageCubit>().changeLanguage(
+                isArabic ? 'en' : 'ar',
+              );
+            },
+            style: TextButton.styleFrom(
+              foregroundColor: const Color(0xFF666666),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              minimumSize: const Size(40, 40),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.language, color: Color(0xFF666666), size: 20),
+                Text(
+                  isArabic ? 'EN' : 'AR',
+                  style: const TextStyle(
+                    color: Color(0xFF666666),
+                    fontSize: 14,
+                    fontWeight: FontWeight.normal,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final bool languageInLeading =
-        showLanguage && !showBackButton && !showNotifications && !showMessages;
+        showLanguage &&
+        !showBackButton &&
+        !showNotifications &&
+        !showMessages &&
+        !showFavorites;
+
     return Directionality(
       textDirection: TextDirection.ltr,
       child: AppBar(
@@ -101,7 +148,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                           ),
                         );
                       },
-
                       icon: SvgPicture.asset(
                         'assets/images/massage_icon.svg',
                         width: 20,
@@ -140,17 +186,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
               )
             : languageInLeading
-            ? TextButton(
-                onPressed: onLanguagePressed ?? () {},
-                child: const Text(
-                  'EN',
-                  style: TextStyle(
-                    color: Color(0xFF1C2638),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              )
+            ? _buildLanguageButton(context)
             : null,
 
         title: showLogo
@@ -223,6 +259,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ],
               ),
             ),
+
+          if (showLanguage && !languageInLeading) _buildLanguageButton(context),
 
           if (showShare)
             IconButton(

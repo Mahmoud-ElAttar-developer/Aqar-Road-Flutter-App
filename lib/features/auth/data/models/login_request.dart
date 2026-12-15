@@ -1,15 +1,10 @@
 class LoginRequest {
-  final String countryCode;
-  final String phone;
+  final String email;
   final String password;
 
-  LoginRequest({
-    required this.countryCode,
-    required this.phone,
-    required this.password,
-  });
+  const LoginRequest({required this.email, required this.password});
 
   Map<String, dynamic> toJson() {
-    return {'country_code': countryCode, 'phone': phone, 'password': password};
+    return {'email': email, 'password': password};
   }
 }

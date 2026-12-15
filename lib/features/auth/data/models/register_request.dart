@@ -1,28 +1,37 @@
-class RegisterRequest {
-  final String username;
-  final String nationalId;
-  final String email;
-  final String countryCode;
-  final String phone;
-  final String password;
+import 'user_role.dart';
 
-  RegisterRequest({
-    required this.username,
-    required this.nationalId,
+class RegisterRequest {
+  final String userName;
+  final String email;
+  final String password;
+  final String confirmPassword;
+  final String firstName;
+  final String lastName;
+  final String phoneNumber;
+  final String nationalId;
+  final UserRole role;
+
+  const RegisterRequest({
+    required this.userName,
     required this.email,
-    required this.countryCode,
-    required this.phone,
     required this.password,
+    required this.confirmPassword,
+    required this.firstName,
+    required this.lastName,
+    required this.phoneNumber,
+    required this.nationalId,
+    required this.role,
   });
 
-  Map<String, dynamic> toJson() {
-    return {
-      'username': username,
-      'national_id': nationalId,
-      'email': email,
-      'country_code': countryCode,
-      'phone': phone,
-      'password': password,
-    };
-  }
+  Map<String, dynamic> toJson() => {
+    'userName': userName,
+    'email': email,
+    'password': password,
+    'confirmPassword': confirmPassword,
+    'firstName': firstName,
+    'lastName': lastName,
+    'phoneNumber': phoneNumber,
+    'nationalId': nationalId,
+    'role': role.toJson(),
+  };
 }

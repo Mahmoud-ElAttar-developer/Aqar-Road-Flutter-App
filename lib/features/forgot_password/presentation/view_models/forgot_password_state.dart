@@ -9,6 +9,7 @@ class ForgotPasswordState {
   final bool isLoading;
   final bool isOtpVerified;
   final bool isPasswordReset;
+  final String? errorMessage;
 
   const ForgotPasswordState({
     this.recoveryMethod = RecoveryMethod.email,
@@ -19,6 +20,7 @@ class ForgotPasswordState {
     this.isLoading = false,
     this.isOtpVerified = false,
     this.isPasswordReset = false,
+    this.errorMessage,
   });
 
   ForgotPasswordState copyWith({
@@ -30,6 +32,8 @@ class ForgotPasswordState {
     bool? isLoading,
     bool? isOtpVerified,
     bool? isPasswordReset,
+    String? errorMessage,
+    bool clearError = false,
   }) {
     return ForgotPasswordState(
       recoveryMethod: recoveryMethod ?? this.recoveryMethod,
@@ -40,6 +44,7 @@ class ForgotPasswordState {
       isLoading: isLoading ?? this.isLoading,
       isOtpVerified: isOtpVerified ?? this.isOtpVerified,
       isPasswordReset: isPasswordReset ?? this.isPasswordReset,
+      errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
     );
   }
 }

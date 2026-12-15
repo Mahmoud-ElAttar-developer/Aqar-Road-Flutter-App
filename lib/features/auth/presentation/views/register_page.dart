@@ -2,15 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:real_estate_app/core/di/injection_container.dart';
+import 'package:real_estate_app/core/errors/failure_messages.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/validators/localized_validators.dart';
 import 'package:real_estate_app/core/widgets/custom_checkbox.dart';
+import 'package:real_estate_app/core/widgets/custom_dialogs.dart';
+import 'package:real_estate_app/core/widgets/custom_dropdown_field.dart';
 import 'package:real_estate_app/core/widgets/custom_phone_field.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 import 'package:real_estate_app/core/widgets/custom_text_field.dart';
 import 'package:real_estate_app/core/widgets/password_strength_indicator.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
+import 'package:real_estate_app/features/auth/data/models/user_role.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/register/register_cubit.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/register/register_state.dart';
 import 'package:real_estate_app/features/auth/presentation/views/verification_page.dart';
@@ -40,6 +44,8 @@ class _RegisterView extends StatefulWidget {
 
 class _RegisterViewState extends State<_RegisterView> {
   final _formKey = GlobalKey<FormState>();
+  final _firstNameController = TextEditingController();
+  final _lastNameController = TextEditingController();
   final _usernameController = TextEditingController();
   final _nationalIdController = TextEditingController();
   final _emailController = TextEditingController();
@@ -49,6 +55,8 @@ class _RegisterViewState extends State<_RegisterView> {
 
   @override
   void dispose() {
+    _firstNameController.dispose();
+    _lastNameController.dispose();
     _usernameController.dispose();
     _nationalIdController.dispose();
     _emailController.dispose();
@@ -65,8 +73,25 @@ class _RegisterViewState extends State<_RegisterView> {
 
     context.read<RegisterCubit>().submit(
       isFormValid: isFormValid,
+      userName: _usernameController.text,
+      firstName: _firstNameController.text,
+      lastName: _lastNameController.text,
+      nationalId: _nationalIdController.text,
+      email: _emailController.text,
       phone: _phoneController.text,
+      password: _passwordController.text,
+      confirmPassword: _confirmPasswordController.text,
     );
+  }
+
+  Future<void> _openVerification(BuildContext context, String email) async {
+    final bool? confirmed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(builder: (_) => VerificationPage(email: email)),
+    );
+
+    if (confirmed == true && context.mounted) {
+      Navigator.of(context).pop();
+    }
   }
 
   @override
@@ -75,18 +100,33 @@ class _RegisterViewState extends State<_RegisterView> {
     final validators = LocalizedValidators(l10n);
     final cubit = context.read<RegisterCubit>();
 
-    return BlocListener<RegisterCubit, RegisterState>(
-      listenWhen: (previous, current) =>
-          previous.status != current.status &&
-          current.status == RegisterStatus.success,
-      listener: (context, state) {
-        Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => VerificationPage(phoneNumber: state.submittedPhone),
-          ),
-        );
-      },
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<RegisterCubit, RegisterState>(
+          listenWhen: (previous, current) =>
+              previous.status != current.status &&
+              current.status == RegisterStatus.success,
+          listener: (context, state) =>
+              _openVerification(context, state.registeredEmail),
+        ),
+
+        // Registration rejected by the server
+        BlocListener<RegisterCubit, RegisterState>(
+          listenWhen: (previous, current) =>
+              previous.status != current.status &&
+              current.status == RegisterStatus.failure,
+          listener: (context, state) {
+            CustomDialogs.showError(
+              context: context,
+              title: l10n.registrationFailed,
+              message: state.failure?.userMessage(l10n) ?? l10n.unknownError,
+              buttonLabel: l10n.ok,
+            );
+          },
+        ),
+      ],
       child: Scaffold(
+        backgroundColor: AppColors.lightGold,
         appBar: const CustomAppBar(
           showBackButton: true,
           showLogo: true,
@@ -104,6 +144,35 @@ class _RegisterViewState extends State<_RegisterView> {
                   subtitle: l10n.loginIntro,
                 ),
                 SizedBox(height: AppSpacing.v24),
+
+                // First name and last name side by side.
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: CustomTextField(
+                        controller: _firstNameController,
+                        label: l10n.firstName,
+                        hint: l10n.enterFirstName,
+                        textInputAction: TextInputAction.next,
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        validator: validators.required,
+                      ),
+                    ),
+                    SizedBox(width: AppSpacing.s12),
+                    Expanded(
+                      child: CustomTextField(
+                        controller: _lastNameController,
+                        label: l10n.lastName,
+                        hint: l10n.enterLastName,
+                        textInputAction: TextInputAction.next,
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        validator: validators.required,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: AppSpacing.v16),
 
                 // Username.
                 CustomTextField(
@@ -147,6 +216,27 @@ class _RegisterViewState extends State<_RegisterView> {
                   hint: '1XX XXX XXXX',
                   validator: validators.phone,
                   onCountryCodeChanged: cubit.changeCountryCode,
+                ),
+                SizedBox(height: AppSpacing.v16),
+
+                // Account type (buyer or property owner).
+                CustomDropdownField<UserRole>(
+                  label: l10n.accountType,
+                  hint: l10n.selectAccountType,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  onChanged: cubit.changeRole,
+                  validator: (role) =>
+                      role == null ? l10n.requiredField : null,
+                  items: [
+                    DropdownMenuItem(
+                      value: UserRole.buyer,
+                      child: Text(l10n.roleBuyer),
+                    ),
+                    DropdownMenuItem(
+                      value: UserRole.seller,
+                      child: Text(l10n.roleOwner),
+                    ),
+                  ],
                 ),
                 SizedBox(height: AppSpacing.v16),
 

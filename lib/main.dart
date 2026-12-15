@@ -11,6 +11,7 @@ import 'package:real_estate_app/core/localization/language_state.dart';
 import 'package:real_estate_app/features/onboarding/presentation/views/onboarding_screen.dart';
 import 'package:real_estate_app/features/onboarding/presentation/views/splash_screen.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
+import 'package:real_estate_app/core/widgets/app_messenger.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,6 +44,7 @@ class MyApp extends StatelessWidget {
           child: BlocBuilder<LanguageCubit, LanguageState>(
             builder: (context, state) {
               return MaterialApp(
+                scaffoldMessengerKey: AppMessenger.key,
                 debugShowCheckedModeBanner: false,
                 locale: state.locale,
                 supportedLocales: const [Locale('ar'), Locale('en')],

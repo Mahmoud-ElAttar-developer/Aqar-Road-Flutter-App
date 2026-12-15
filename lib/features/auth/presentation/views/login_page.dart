@@ -8,7 +8,6 @@ import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/core/validators/localized_validators.dart';
 import 'package:real_estate_app/core/widgets/custom_dialogs.dart';
-import 'package:real_estate_app/core/widgets/custom_phone_field.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 import 'package:real_estate_app/core/widgets/custom_text_field.dart';
 import 'package:real_estate_app/core/widgets/main_layout.dart';
@@ -20,6 +19,8 @@ import 'package:real_estate_app/features/forgot_password/presentation/widgets/au
 import 'package:real_estate_app/features/auth/presentation/widgets/auth_link_row.dart';
 import 'package:real_estate_app/features/auth/presentation/widgets/auth_scroll_body.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
+
+import '../../../forgot_password/presentation/views/forgot_password_view.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -42,12 +43,12 @@ class _LoginView extends StatefulWidget {
 
 class _LoginViewState extends State<_LoginView> {
   final _formKey = GlobalKey<FormState>();
-  final _phoneController = TextEditingController();
+  final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
   @override
   void dispose() {
-    _phoneController.dispose();
+    _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -58,7 +59,7 @@ class _LoginViewState extends State<_LoginView> {
     FocusScope.of(context).unfocus();
 
     context.read<LoginCubit>().login(
-      phone: _phoneController.text.trim(),
+      email: _emailController.text.trim(),
       password: _passwordController.text,
     );
   }
@@ -74,23 +75,36 @@ class _LoginViewState extends State<_LoginView> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final validators = LocalizedValidators(l10n);
-    final cubit = context.read<LoginCubit>();
 
     return BlocListener<LoginCubit, LoginState>(
       listenWhen: (previous, current) =>
           previous.status != current.status &&
-          current.status == LoginStatus.success,
+          (current.status == LoginStatus.success ||
+              current.status == LoginStatus.failure),
       listener: (context, state) {
-        Navigator.of(
-          context,
-        ).pushReplacement(MaterialPageRoute<void>(builder: (_) => MainLayout ()));
-        CustomDialogs.showSuccess(
-          context: context,
-          title: l10n.welcomeBack,
-          buttonLabel: l10n.done,
-        );
+        if (state.status == LoginStatus.success) {
+          CustomDialogs.showSuccess(
+            context: context,
+            title: l10n.welcomeBack,
+            buttonLabel: l10n.done,
+            barrierDismissible: false,
+            onPressed: () {
+              Navigator.of(context).pushReplacement(
+                MaterialPageRoute<void>(builder: (_) => const MainLayout()),
+              );
+            },
+          );
+        } else if (state.status == LoginStatus.failure) {
+          CustomDialogs.showError(
+            context: context,
+            title: l10n.login,
+            message: state.errorMessage ?? l10n.unknownError,
+            buttonLabel: l10n.done,
+          );
+        }
       },
       child: Scaffold(
+        backgroundColor: AppColors.lightGold,
         appBar: CustomAppBar(
           showLanguage: true,
           showGuest: true,
@@ -104,13 +118,15 @@ class _LoginViewState extends State<_LoginView> {
               children: [
                 AuthHeader(title: l10n.welcomeBack, subtitle: l10n.loginIntro),
                 SizedBox(height: AppSpacing.v24),
-                // Phone number.
-                CustomPhoneField(
-                  controller: _phoneController,
-                  label: l10n.phoneNumber,
-                  hint: '1XX XXX XXXX',
-                  validator: validators.phone,
-                  onCountryCodeChanged: cubit.changeCountryCode,
+                // Email.
+                CustomTextField(
+                  controller: _emailController,
+                  label: l10n.email,
+                  hint: 'user@example.com',
+                  type: CustomTextFieldType.email,
+                  textInputAction: TextInputAction.next,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  validator: validators.email,
                 ),
                 SizedBox(height: AppSpacing.v16),
 
@@ -161,7 +177,14 @@ class _LoginViewState extends State<_LoginView> {
                 Center(
                   child: InkWell(
                     // TODO(navigation): open the forgot password flow.
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const ForgotPasswordView(),
+                        ),
+                      );
+                    },
                     borderRadius: BorderRadius.circular(4),
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: AppSpacing.v4),

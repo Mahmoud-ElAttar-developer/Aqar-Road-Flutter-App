@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -517,6 +514,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم إنشاء حسابك بنجاح'**
   String get accountCreatedSuccessfully;
+
+  /// No description provided for @firstName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم الأول'**
+  String get firstName;
+
+  /// No description provided for @enterFirstName.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل الاسم الأول'**
+  String get enterFirstName;
+
+  /// No description provided for @lastName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم العائلة'**
+  String get lastName;
+
+  /// No description provided for @enterLastName.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل اسم العائلة'**
+  String get enterLastName;
+
+  /// No description provided for @accountType.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الحساب'**
+  String get accountType;
+
+  /// No description provided for @selectAccountType.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر نوع الحساب'**
+  String get selectAccountType;
+
+  /// No description provided for @roleBuyer.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشتري'**
+  String get roleBuyer;
+
+  /// No description provided for @roleOwner.
+  ///
+  /// In ar, this message translates to:
+  /// **'صاحب عقار'**
+  String get roleOwner;
+
+  /// No description provided for @invalidOrExpiredCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز التحقق غير صحيح أو منتهي الصلاحية'**
+  String get invalidOrExpiredCode;
+
+  /// No description provided for @verificationCodeResent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال رمز تحقق جديد إلى بريدك الإلكتروني'**
+  String get verificationCodeResent;
+
+  /// No description provided for @registrationFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر إنشاء الحساب'**
+  String get registrationFailed;
+
+  /// No description provided for @noInternetConnection.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت، يرجى التحقق من الاتصال والمحاولة مرة أخرى'**
+  String get noInternetConnection;
+
+  /// No description provided for @tooManyRequests.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كثيرة، يرجى الانتظار قليلًا ثم المحاولة مرة أخرى'**
+  String get tooManyRequests;
+
+  /// No description provided for @roleNotAllowed.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الحساب المحدد غير متاح للتسجيل'**
+  String get roleNotAllowed;
+
+  /// No description provided for @ok.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسنًا'**
+  String get ok;
 
   /// No description provided for @support.
   ///
@@ -1969,6 +2056,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الجمعة'**
   String get friday;
+
+  /// No description provided for @passwordResetSuccessMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استعادة كلمة المرور بنجاح'**
+  String get passwordResetSuccessMessage;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور الحالية'**
+  String get currentPassword;
+
+  /// No description provided for @enterCurrentPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل كلمة المرور الحالية'**
+  String get enterCurrentPassword;
 }
 
 class _AppLocalizationsDelegate

@@ -239,6 +239,56 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your account has been created successfully';
 
   @override
+  String get firstName => 'First name';
+
+  @override
+  String get enterFirstName => 'Enter your first name';
+
+  @override
+  String get lastName => 'Last name';
+
+  @override
+  String get enterLastName => 'Enter your last name';
+
+  @override
+  String get accountType => 'Account type';
+
+  @override
+  String get selectAccountType => 'Select account type';
+
+  @override
+  String get roleBuyer => 'Buyer';
+
+  @override
+  String get roleOwner => 'Property owner';
+
+  @override
+  String get invalidOrExpiredCode =>
+      'The verification code is invalid or has expired';
+
+  @override
+  String get verificationCodeResent =>
+      'A new verification code was sent to your email';
+
+  @override
+  String get registrationFailed => 'Couldn\'t create your account';
+
+  @override
+  String get noInternetConnection =>
+      'No internet connection. Please check your connection and try again';
+
+  @override
+  String get tooManyRequests =>
+      'Too many attempts. Please wait a moment and try again';
+
+  @override
+  String get roleNotAllowed =>
+      'The selected account type is not available for registration';
+
+  @override
+  String get ok => 'OK';
+
+  @override
   String get support => 'Support';
 
   @override
@@ -1001,4 +1051,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get friday => 'Friday';
+
+  @override
+  String get passwordResetSuccessMessage =>
+      'Your password has been reset successfully.';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get enterCurrentPassword => 'Enter your current password';
 }
