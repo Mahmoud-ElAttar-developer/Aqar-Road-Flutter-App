@@ -1,26 +1,31 @@
 import 'dart:io';
-
-import '../../../data/models/update_profile_request_model.dart';
+import '../../../data/models/profile_model.dart';
 
 class EditProfileState {
   final String countryCode;
   final File? selectedImage;
   final bool isLoading;
-  final UpdateProfileRequestModel? updatedProfile;
+  final ProfileModel? profile;
+  final String? errorMessage;
+  final bool isLoggedOut;
 
   const EditProfileState({
     this.countryCode = '+20',
     this.selectedImage,
     this.isLoading = false,
-    this.updatedProfile,
+    this.profile,
+    this.errorMessage,
+    this.isLoggedOut = false,
   });
 
   EditProfileState copyWith({
     String? countryCode,
     File? selectedImage,
-    bool? isLoading,
     bool clearSelectedImage = false,
-    UpdateProfileRequestModel? updatedProfile,
+    bool? isLoading,
+    ProfileModel? profile,
+    String? errorMessage,
+    bool? isLoggedOut,
   }) {
     return EditProfileState(
       countryCode: countryCode ?? this.countryCode,
@@ -28,7 +33,9 @@ class EditProfileState {
           ? null
           : selectedImage ?? this.selectedImage,
       isLoading: isLoading ?? this.isLoading,
-      updatedProfile: updatedProfile ?? this.updatedProfile,
+      profile: profile ?? this.profile,
+      errorMessage: errorMessage,
+      isLoggedOut: isLoggedOut ?? this.isLoggedOut,
     );
   }
 }

@@ -67,7 +67,15 @@ class ProfileSectionAccount extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const ChangePasswordView(),
+                    builder: (context) => ChangePasswordView(
+                      profile: ProfileModel(
+                        id: '1',
+                        name: 'Test User',
+                        email: 'test@example.com',
+                        countryCode: '+20',
+                        phone: '01000000000',
+                      ),
+                    ),
                   ),
                 );
               },
