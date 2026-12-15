@@ -1,4 +1,9 @@
 import 'package:get_it/get_it.dart';
+import 'package:real_estate_app/core/constants/api_constants.dart';
+import 'package:real_estate_app/core/network/app_interceptors.dart';
+import 'package:real_estate_app/core/network/dio_client.dart';
+import 'package:real_estate_app/features/auth/data/datasources/auth_remote_data_source.dart';
+import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/login/login_cubit.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/register/register_cubit.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/verification/verification_cubit.dart';
@@ -24,11 +29,40 @@ Future<void> setupDependencies() async {
     () => TokenStorage(getIt<SharedPreferences>()),
   );
 
+  // Register Network Dependencies.
+  getIt.registerLazySingleton<AppInterceptors>(
+    () => AppInterceptors(
+      getIt<TokenStorage>(),
+      baseUrl: ApiConstants.baseUrl,
+    ),
+  );
+
+  getIt.registerLazySingleton<DioClient>(
+    () => DioClient(
+      getIt<AppInterceptors>(),
+      baseUrl: ApiConstants.baseUrl,
+    ),
+  );
+
   // Register LanguageCubit.
   getIt.registerFactory<LanguageCubit>(() => LanguageCubit());
 
+  // Register Auth Dependencies.
+  getIt.registerLazySingleton<AuthRemoteDataSource>(
+    () => AuthRemoteDataSource(getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<AuthRepository>(
+    () => AuthRepository(
+      remoteDataSource: getIt<AuthRemoteDataSource>(),
+      tokenStorage: getIt<TokenStorage>(),
+    ),
+  );
+
   // Register Auth Cubits.
-  getIt.registerFactory<LoginCubit>(() => LoginCubit());
+  getIt.registerFactory<LoginCubit>(
+    () => LoginCubit(authRepository: getIt<AuthRepository>()),
+  );
   getIt.registerFactory<RegisterCubit>(() => RegisterCubit());
   getIt.registerFactoryParam<VerificationCubit, String, void>(
     (phoneNumber, _) => VerificationCubit(phoneNumber: phoneNumber),

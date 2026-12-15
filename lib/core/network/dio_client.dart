@@ -21,6 +21,7 @@ class DioClient {
     );
 
     _dio.interceptors.add(appInterceptors);
+    appInterceptors.attachDio(_dio);
   }
 
   Dio get dio => _dio;
