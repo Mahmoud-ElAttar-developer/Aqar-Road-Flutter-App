@@ -1,0 +1,29 @@
+---
+description: Pull request rules so reviews stay small and merges do not conflict
+alwaysApply: true
+---
+
+# Pull requests
+
+Every change reaches `main` through a pull request. Do not push directly to `main`, and do not force-push `main`.
+
+## Before opening
+
+- Merge the latest `origin/main` into the branch and resolve conflicts locally.
+- The branch contains one task. Split it if the diff touches unrelated features.
+- Keep the diff small enough to review in one sitting. A screen plus its cubit, repository, and strings is enough. A whole feature area is too big.
+- Touch a shared file only for the lines this task needs.
+
+## The pull request
+
+- Title says what changed: `Add favorites API` or `Fix login stuck on loading`.
+- Description says what changed, why, and how to test it.
+- One reviewer from the team. The author does not merge their own pull request.
+- If `main` moves while the pull request is open, merge `origin/main` again before asking for another review.
+- After merge, delete the branch on the remote.
+
+## Conflicts
+
+- Fix conflicts on the feature branch, then push that branch.
+- Do not merge a pull request that still shows conflicts.
+- If two pull requests edit the same file, finish and merge the smaller one first, then update the other from `main`.
