@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -13,9 +12,12 @@ import 'package:real_estate_app/features/profile/presentation/view_models/edit_p
 import 'package:real_estate_app/features/profile/presentation/widgets/profile_section_account.dart';
 import 'package:real_estate_app/features/profile/presentation/widgets/profile_section_preferences.dart';
 import 'package:real_estate_app/features/profile/presentation/widgets/user_profile_card.dart';
+import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class ProfileView extends StatelessWidget {
-  const ProfileView({super.key});
+  final bool showBackButton;
+
+  const ProfileView({super.key, this.showBackButton = false});
 
   @override
   Widget build(BuildContext context) {
@@ -26,17 +28,12 @@ class ProfileView extends StatelessWidget {
           if (state.isLoggedOut) {
             Navigator.pushAndRemoveUntil(
               context,
-              MaterialPageRoute(
-                builder: (_) => const LoginPage(),
-              ),
+              MaterialPageRoute(builder: (_) => const LoginPage()),
               (route) => false,
             );
           } else if (state.errorMessage != null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.errorMessage!),
-              ),
-            );
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(state.errorMessage!)));
           }
         },
         builder: (context, state) {
@@ -44,7 +41,10 @@ class ProfileView extends StatelessWidget {
 
           return Scaffold(
             backgroundColor: AppColors.lightGold,
-            appBar: CustomAppBar(title: 'حسابي'),
+            appBar: CustomAppBar(
+              title: AppLocalizations.of(context)!.myAccount,
+              showBackButton: showBackButton,
+            ),
             body: SafeArea(
               top: false,
               child: Padding(
@@ -53,22 +53,16 @@ class ProfileView extends StatelessWidget {
                   physics: const BouncingScrollPhysics(
                     parent: AlwaysScrollableScrollPhysics(),
                   ),
-                  padding: EdgeInsets.only(
-                    top: 24.h,
-                    bottom: 32.h,
-                  ),
+                  padding: EdgeInsets.only(top: 24.h, bottom: 32.h),
                   children: [
                     if (state.isLoading && profile == null)
-                      const Center(
-                        child: CircularProgressIndicator(),
-                      )
+                      const Center(child: CircularProgressIndicator())
                     else
                       UserProfileCard(
                         name: profile?.name ?? '',
                         email: profile?.email ?? '',
                         phone: profile?.phone ?? '',
-                        countryCode:
-                            profile?.countryCode ?? state.countryCode,
+                        countryCode: profile?.countryCode ?? state.countryCode,
                       ),
                     const ProfileSectionAccount(),
                     const ProfileSectionPreferences(),
@@ -89,10 +83,7 @@ class ProfileView extends StatelessWidget {
                           fontSize: 12.sp,
                         ),
                       ),
-                      icon: Icon(
-                        Icons.logout,
-                        size: 20.sp,
-                      ),
+                      icon: Icon(Icons.logout, size: 20.sp),
                       label: const Text('تسجيل الخروج'),
                     ),
                     SizedBox(height: 10.h),
@@ -112,10 +103,7 @@ class ProfileView extends StatelessWidget {
                           fontSize: 12.sp,
                         ),
                       ),
-                      icon: Icon(
-                        Icons.delete_outline,
-                        size: 20.sp,
-                      ),
+                      icon: Icon(Icons.delete_outline, size: 20.sp),
                       label: const Text('حذف الحساب'),
                     ),
                   ],

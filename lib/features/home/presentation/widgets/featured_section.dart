@@ -176,11 +176,19 @@ class PropertyCard extends StatelessWidget {
   final double? width;
   final double? imageHeight;
 
+  // Optional fields used by the Favorites screen.
+  final DateTime? savedAt;
+  final String? bedroomsLabel;
+  final String? bathroomsLabel;
+
   const PropertyCard({
     super.key,
     required this.property,
     this.width,
     this.imageHeight,
+    this.savedAt,
+    this.bedroomsLabel,
+    this.bathroomsLabel,
   });
 
   Future<void> _toggleFavorite(
@@ -270,9 +278,9 @@ class PropertyCard extends StatelessWidget {
 
     return BlocBuilder<FavoritesCubit, FavoritesState>(
       builder: (context, state) {
-        final isFavorite =
-            state.favorites.any((favorite) => favorite.id == property.id) ||
-            property.isFavorited;
+        final isFavorite = state.favorites.any(
+          (favorite) => favorite.id == property.id,
+        );
 
         return _buildCard(
           context: context,
@@ -443,12 +451,12 @@ class PropertyCard extends StatelessWidget {
                       children: [
                         PropertyFeature(
                           icon: Icons.bathtub_outlined,
-                          text: '${property.bathrooms}',
+                          text: bathroomsLabel ?? '${property.bathrooms}',
                         ),
                         SizedBox(width: 8.w),
                         PropertyFeature(
                           icon: Icons.bed_outlined,
-                          text: '${property.bedrooms}',
+                          text: bedroomsLabel ?? '${property.bedrooms}',
                         ),
                         SizedBox(width: 8.w),
                         PropertyFeature(
@@ -459,6 +467,18 @@ class PropertyCard extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (savedAt != null) ...[
+                    SizedBox(height: 8.h),
+                    Text(
+                      '${isArabic ? 'تاريخ الإضافة للمفضلة' : 'Saved on'}: '
+                      '${intl.DateFormat('dd/MM/yyyy').format(savedAt!)}',
+                      style: TextStyle(
+                        color: Colors.grey.shade600,
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
