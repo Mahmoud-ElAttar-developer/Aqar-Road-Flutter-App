@@ -19,18 +19,56 @@ class _FavoritesViewState extends State<FavoritesView> {
 
   int selectedCategory = 0;
 
-  final List<Map<String, dynamic>> categories = [
-    {'id': 'all', 'title': 'الكل', 'count': 12},
-    {'id': 'land', 'title': 'أراضي', 'count': 2},
-    {'id': 'villa', 'title': 'فلل', 'count': 4},
-    {'id': 'apartment', 'title': 'شقق', 'count': 6},
+  static const List<Map<String, String>> categories = [
+    {'id': 'all', 'title': 'الكل'},
+    {'id': 'land', 'title': 'أراضي'},
+    {'id': 'villa', 'title': 'فلل'},
+    {'id': 'apartment', 'title': 'شقق'},
   ];
 
-  // Returns static counts for now.
-  // Later, counts can be calculated from favorites
-  // after adding the property type to FavoriteModel.
-  int _getCategoryCount(Map<String, dynamic> category) {
-    return category['count'] as int;
+  bool _matchesCategory(String propertyType, String categoryId) {
+    if (categoryId == 'all') return true;
+
+    final type = propertyType.trim().toLowerCase();
+
+    switch (categoryId) {
+      case 'land':
+        return ['land', 'lands', 'ارض', 'أرض', 'أراضي', 'اراضي'].contains(type);
+
+      case 'villa':
+        return ['villa', 'villas', 'فيلا', 'فلل'].contains(type);
+
+      case 'apartment':
+        return [
+          'apartment',
+          'apartments',
+          'flat',
+          'flats',
+          'شقة',
+          'شقق',
+        ].contains(type);
+
+      default:
+        return false;
+    }
+  }
+
+  int _getCategoryCount(List<dynamic> favorites, String categoryId) {
+    if (categoryId == 'all') return favorites.length;
+
+    return favorites.where((favorite) {
+      return _matchesCategory(favorite.propertyType, categoryId);
+    }).length;
+  }
+
+  List<dynamic> _getFilteredFavorites(List<dynamic> favorites) {
+    final categoryId = categories[selectedCategory]['id']!;
+
+    if (categoryId == 'all') return favorites;
+
+    return favorites.where((favorite) {
+      return _matchesCategory(favorite.propertyType, categoryId);
+    }).toList();
   }
 
   @override
@@ -39,7 +77,6 @@ class _FavoritesViewState extends State<FavoritesView> {
 
     return Scaffold(
       backgroundColor: backgroundColor,
-
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
         child: Directionality(
@@ -48,7 +85,6 @@ class _FavoritesViewState extends State<FavoritesView> {
             backgroundColor: backgroundColor,
             elevation: 0,
             centerTitle: true,
-
             leading: IconButton(
               onPressed: () => Navigator.pop(context),
               icon: const Icon(
@@ -57,7 +93,6 @@ class _FavoritesViewState extends State<FavoritesView> {
                 size: 22,
               ),
             ),
-
             title: Directionality(
               textDirection: TextDirection.rtl,
               child: Text(
@@ -69,7 +104,6 @@ class _FavoritesViewState extends State<FavoritesView> {
                 ),
               ),
             ),
-
             actions: [
               IconButton(
                 onPressed: () {
@@ -112,19 +146,34 @@ class _FavoritesViewState extends State<FavoritesView> {
             );
           }
 
+          final favorites = state.favorites;
+          final filteredFavorites = _getFilteredFavorites(favorites);
+
           return Column(
             children: [
-              _buildCategories(),
-
-              if (state.favorites.isEmpty)
+              _buildCategories(favorites),
+              if (favorites.isEmpty)
                 Expanded(child: _buildEmptyState(localizations))
+              else if (filteredFavorites.isEmpty)
+                const Expanded(
+                  child: Center(
+                    child: Text(
+                      'لا توجد عقارات في هذا التصنيف',
+                      style: TextStyle(
+                        fontSize: 17,
+                        color: Colors.grey,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                )
               else
                 Expanded(
                   child: ListView.builder(
                     padding: const EdgeInsets.symmetric(vertical: 8),
-                    itemCount: state.favorites.length,
+                    itemCount: filteredFavorites.length,
                     itemBuilder: (context, index) {
-                      final favorite = state.favorites[index];
+                      final favorite = filteredFavorites[index];
 
                       return Card(
                         margin: const EdgeInsets.symmetric(
@@ -164,13 +213,14 @@ class _FavoritesViewState extends State<FavoritesView> {
     );
   }
 
-  Widget _buildCategories() {
+  Widget _buildCategories(List<dynamic> favorites) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         textDirection: TextDirection.rtl,
         children: List.generate(categories.length, (index) {
           final category = categories[index];
+          final categoryId = category['id']!;
           final isSelected = selectedCategory == index;
 
           return Expanded(
@@ -185,7 +235,7 @@ class _FavoritesViewState extends State<FavoritesView> {
                 child: Container(
                   height: 52,
                   decoration: BoxDecoration(
-                    color: isSelected ? goldColor : Color(0xFFF7F6F0),
+                    color: isSelected ? goldColor : backgroundColor,
                     borderRadius: BorderRadius.circular(17),
                     border: Border.all(color: goldColor, width: 1.5),
                   ),
@@ -193,7 +243,7 @@ class _FavoritesViewState extends State<FavoritesView> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        category['title'] as String,
+                        category['title']!,
                         style: TextStyle(
                           color: isSelected ? Colors.white : navyColor,
                           fontSize: 14,
@@ -202,7 +252,7 @@ class _FavoritesViewState extends State<FavoritesView> {
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        '${_getCategoryCount(category)}',
+                        '${_getCategoryCount(favorites, categoryId)}',
                         style: TextStyle(
                           color: isSelected ? Colors.white : navyColor,
                           fontSize: 13,
