@@ -20,6 +20,10 @@ import 'package:real_estate_app/features/forgot_password/data/datasources/forgot
 import 'package:real_estate_app/features/forgot_password/data/repositories/forgot_password_repository.dart';
 import 'package:real_estate_app/features/forgot_password/presentation/view_models/forgot_password_cubit.dart';
 
+import 'package:real_estate_app/features/home/data/datasources/home_remote_data_source.dart';
+import 'package:real_estate_app/features/home/data/repositories/home_repository.dart';
+import 'package:real_estate_app/features/home/presentation/view_models/home_cubit.dart';
+
 import 'package:real_estate_app/features/profile/data/datasources/change_password_remote_data_source.dart';
 import 'package:real_estate_app/features/profile/data/repositories/change_password_repository.dart';
 import 'package:real_estate_app/features/profile/presentation/view_models/change_password/change_password_cubit.dart';
@@ -139,5 +143,18 @@ Future<void> setupDependencies() async {
 
   getIt.registerFactory<EditProfileCubit>(
     () => EditProfileCubit(repository: getIt<ProfileRepository>()),
+  );
+
+  // Home
+  getIt.registerLazySingleton<HomeRemoteDataSource>(
+    () => HomeRemoteDataSource(getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<HomeRepository>(
+    () => HomeRepository(remoteDataSource: getIt<HomeRemoteDataSource>()),
+  );
+
+  getIt.registerFactory<HomeCubit>(
+    () => HomeCubit(homeRepository: getIt<HomeRepository>()),
   );
 }
