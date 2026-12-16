@@ -1,0 +1,39 @@
+---
+description: Feature-first Cubit architecture for the Akar Flutter app
+alwaysApply: true
+---
+
+# Akar Flutter architecture
+
+Match the app that already exists. Use feature-first folders and Cubit. Do not add GetX, Riverpod, Provider, or Bloc event classes.
+
+## Where code goes
+
+- A new screen belongs in `lib/features/<feature_name>/`.
+- `data/models`, `data/datasources`, and `data/repositories` own API and storage.
+- `presentation/views` are screens. `presentation/widgets` are UI used only by that feature.
+- `presentation/view_models` holds `<name>_cubit.dart` and `<name>_state.dart`. Group a multi-step flow in its own folder, as `auth/presentation/view_models/login/` does.
+- Shared theme, Dio, errors, validators, and widgets used by more than one feature stay in `lib/core/`.
+
+## State
+
+- Extend `Cubit`. State is an immutable class with a status enum: `initial`, `loading`, `success`, `failure`, plus `copyWith`.
+- The cubit calls a repository, then `emit`. After every `await`, return if `isClosed`. Ignore a second call while `state.isLoading`.
+- Map thrown errors with `ErrorHandler.handle` and store `failure.message` on the state.
+- Widgets and cubits do not call Dio or `SharedPreferences`. Repositories talk to data sources. Data sources use `DioClient` or local storage.
+- In `lib/core/di/injection_container.dart`, register data sources and repositories with `registerLazySingleton`, and cubits with `registerFactory`.
+- Open a screen with `BlocProvider(create: (_) => getIt<FeatureCubit>())`. Pass an existing cubit with `BlocProvider.value`. Read state with `BlocBuilder` or `BlocConsumer`.
+
+## UI
+
+- User-facing text goes in `lib/l10n` (`app_en.arb` and `app_ar.arb`) and is read with `AppLocalizations.of(context)`.
+- Colors, text styles, and spacing come from `lib/core/theme`. Reuse `lib/core/widgets` before adding another shared widget.
+- File names are `snake_case`. Types are `PascalCase`. One public widget per file. Prefer `const` constructors.
+
+```dart
+// Good: cubit owns the flow, repository owns the data
+emit(state.copyWith(status: LoginStatus.loading, clearErrorMessage: true));
+final response = await authRepository.login(email: email.trim(), password: password);
+if (isClosed) return;
+emit(state.copyWith(status: LoginStatus.success, authResponse: response));
+```

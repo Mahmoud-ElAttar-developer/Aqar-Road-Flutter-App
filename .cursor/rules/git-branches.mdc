@@ -1,0 +1,35 @@
+---
+description: Branch naming and workflow so the team does not conflict
+alwaysApply: true
+---
+
+# Branches
+
+`main` is the only long-lived branch. Never commit on `main`. Open a branch from the latest `origin/main`.
+
+## Name
+
+`<type>/<short-kebab-name>`
+
+- `feature/` new behavior
+- `fix/` a bug
+- `ui/` screens and widgets only
+- `api/` backend integration
+- `foundation/` shared `lib/core` work
+
+Use lowercase and hyphens. No spaces, commas, `&`, or capitals.
+
+```text
+feature/favorites-api
+fix/login-loading-stuck
+ui/search-filters
+```
+
+## One task per branch
+
+- One person, one task, one branch.
+- Do not mix two features (profile and search) on the same branch.
+- Before editing a shared file, check open branches and pull requests. Shared files are `lib/core/di/injection_container.dart`, `pubspec.yaml`, `lib/l10n/*.arb`, `lib/main.dart`, and `lib/core/theme/`.
+- If another open branch already owns that file, wait or split the work. Do not both edit it.
+- Update from `main` at least once a day while the branch is open: `git fetch origin` then `git merge origin/main`.
+- Resolve conflicts on your branch. Never resolve them by editing `main`.
