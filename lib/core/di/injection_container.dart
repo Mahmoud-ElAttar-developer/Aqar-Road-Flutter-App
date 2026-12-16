@@ -1,6 +1,8 @@
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/favorites/data/datasources/favorites_remote_data_source.dart';
+
 import 'package:real_estate_app/core/constants/api_constants.dart';
 import 'package:real_estate_app/core/network/app_interceptors.dart';
 import 'package:real_estate_app/core/network/dio_client.dart';
@@ -12,7 +14,6 @@ import 'package:real_estate_app/features/auth/presentation/view_models/login/log
 import 'package:real_estate_app/features/auth/presentation/view_models/register/register_cubit.dart';
 import 'package:real_estate_app/features/auth/presentation/view_models/verification/verification_cubit.dart';
 
-import 'package:real_estate_app/features/favorites/data/datasources/favorites_local_data_source.dart';
 import 'package:real_estate_app/features/favorites/data/repositories/favorites_repository.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_cubit.dart';
 
@@ -115,14 +116,14 @@ Future<void> setupDependencies() async {
   );
 
   // Favorites
-  getIt.registerLazySingleton<FavoritesLocalDataSource>(
-    () =>
-        FavoritesLocalDataSource(sharedPreferences: getIt<SharedPreferences>()),
+  getIt.registerLazySingleton<FavoritesRemoteDataSource>(
+    () => FavoritesRemoteDataSource(dioClient: getIt<DioClient>()),
   );
 
   getIt.registerLazySingleton<FavoritesRepository>(
-    () =>
-        FavoritesRepository(localDataSource: getIt<FavoritesLocalDataSource>()),
+    () => FavoritesRepository(
+      remoteDataSource: getIt<FavoritesRemoteDataSource>(),
+    ),
   );
 
   getIt.registerFactory<FavoritesCubit>(

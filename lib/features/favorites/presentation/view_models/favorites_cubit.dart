@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../data/models/favorite_model.dart';
 import '../../data/repositories/favorites_repository.dart';
 import 'favorites_state.dart';
 
@@ -8,6 +7,21 @@ class FavoritesCubit extends Cubit<FavoritesState> {
   final FavoritesRepository repository;
 
   FavoritesCubit({required this.repository}) : super(const FavoritesState());
+
+  Future<void> initialize({required bool isLoggedIn}) async {
+    if (isLoggedIn) {
+      await loadFavorites();
+      return;
+    }
+
+    emit(
+      state.copyWith(
+        status: FavoritesStatus.success,
+        favorites: const [],
+        clearErrorMessage: true,
+      ),
+    );
+  }
 
   Future<void> loadFavorites() async {
     emit(
@@ -34,9 +48,9 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     }
   }
 
-  Future<void> addFavorite(FavoriteModel favorite) async {
+  Future<void> addFavorite(String propertyId) async {
     try {
-      await repository.addFavorite(favorite);
+      await repository.addFavorite(propertyId);
 
       if (isClosed) return;
 
