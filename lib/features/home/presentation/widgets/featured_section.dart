@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:real_estate_app/core/di/injection_container.dart';
+import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
 
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/features/home/data/models/property_card_model.dart';
-import 'package:real_estate_app/features/favorites/data/models/favorite_model.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_cubit.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_state.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
@@ -16,8 +17,7 @@ class FeaturedSection extends StatelessWidget {
   static const Color navyColor = Color(0xFF17243B);
   static const Color goldColor = Color(0xFFBDA75F);
 
- static const List<PropertyCardModel> testProperties = [];
-
+  static const List<PropertyCardModel> testProperties = [];
 
   @override
   Widget build(BuildContext context) {
@@ -43,19 +43,19 @@ class FeaturedSection extends StatelessWidget {
         ),
         SizedBox(height: 10.h),
         if (testProperties.isNotEmpty)
-        SizedBox(
-          height: 225.h,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            reverse: true,
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            itemCount: testProperties.length,
-            separatorBuilder: (_, __) => SizedBox(width: 10.w),
-            itemBuilder: (context, index) {
-              return PropertyCard(property: testProperties[index]);
-            },
+          SizedBox(
+            height: 225.h,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              reverse: true,
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              itemCount: testProperties.length,
+              separatorBuilder: (_, __) => SizedBox(width: 10.w),
+              itemBuilder: (context, index) {
+                return PropertyCard(property: testProperties[index]);
+              },
+            ),
           ),
-        ),
       ],
     );
   }
@@ -66,29 +66,22 @@ class PropertyCard extends StatelessWidget {
 
   const PropertyCard({super.key, required this.property});
 
-  FavoriteModel _toFavoriteModel() {
-    return FavoriteModel(
-      id: property.id,
-      title: property.title,
-      location: '${property.district}, ${property.city}',
-      price: property.price,
-      currency: property.currency,
-      areaSqm: property.areaSqm,
-      bedrooms: property.bedrooms,
-      bathrooms: property.bathrooms,
-      images: [property.imageUrl],
-      isVerified: true,
-      savedAt: DateTime.now(),
-    );
-  }
-
   Future<void> _toggleFavorite(BuildContext context, bool isFavorite) async {
+    final isLoggedIn = getIt<AuthRepository>().isLoggedIn();
+
+    if (!isLoggedIn) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please login to manage your favorites')),
+      );
+      return;
+    }
+
     final cubit = context.read<FavoritesCubit>();
 
     if (isFavorite) {
       await cubit.removeFavorite(property.id);
     } else {
-      await cubit.addFavorite(_toFavoriteModel());
+      await cubit.addFavorite(property.id);
     }
   }
 
@@ -132,8 +125,6 @@ class PropertyCard extends StatelessWidget {
                           return _buildImagePlaceholder();
                         },
                       ),
-
-                      // Verified Icon
                       Positioned(
                         top: 7.h,
                         left: 7.w,
@@ -143,8 +134,6 @@ class PropertyCard extends StatelessWidget {
                           size: 21.sp,
                         ),
                       ),
-
-                      // Favorite Icon
                       Positioned(
                         top: 7.h,
                         right: 7.w,
@@ -175,7 +164,6 @@ class PropertyCard extends StatelessWidget {
                     ],
                   ),
                 ),
-
                 Directionality(
                   textDirection: TextDirection.rtl,
                   child: Padding(

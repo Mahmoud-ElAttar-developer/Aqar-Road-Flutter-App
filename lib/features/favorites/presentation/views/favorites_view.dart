@@ -34,12 +34,6 @@ class _FavoritesViewState extends State<FavoritesView> {
   }
 
   @override
-  void initState() {
-    super.initState();
-    context.read<FavoritesCubit>().loadFavorites();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
 
