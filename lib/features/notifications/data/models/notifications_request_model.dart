@@ -1,8 +1,8 @@
 class NotificationsRequestModel {
   final int page;
-  final int limit;
+  final int pageSize;
 
-  const NotificationsRequestModel({this.page = 1, this.limit = 20});
+  const NotificationsRequestModel({this.page = 1, this.pageSize = 20});
 
-  Map<String, dynamic> toJson() => {'page': page, 'limit': limit};
+  Map<String, dynamic> toJson() => {'page': page, 'pageSize': pageSize};
 }
