@@ -32,6 +32,10 @@ import 'package:real_estate_app/features/profile/data/datasources/profile_remote
 import 'package:real_estate_app/features/profile/data/repositories/profile_repository.dart';
 import 'package:real_estate_app/features/profile/presentation/view_models/edit_profile/edit_profile_cubit.dart';
 
+import 'package:real_estate_app/features/property/data/datasources/property_remote_data_source.dart';
+import 'package:real_estate_app/features/property/data/repositories/property_repository.dart';
+import 'package:real_estate_app/features/property/presentation/view_models/property_details_cubit.dart';
+
 import '../localization/language_cubit.dart';
 
 final getIt = GetIt.instance;
@@ -44,16 +48,16 @@ Future<void> setupDependencies() async {
 
   // Token Storage
   getIt.registerLazySingleton<TokenStorage>(
-    () => TokenStorage(getIt<SharedPreferences>()),
+        () => TokenStorage(getIt<SharedPreferences>()),
   );
 
   // Network Dependencies
   getIt.registerLazySingleton<AppInterceptors>(
-    () => AppInterceptors(getIt<TokenStorage>(), baseUrl: ApiConstants.baseUrl),
+        () => AppInterceptors(getIt<TokenStorage>(), baseUrl: ApiConstants.baseUrl),
   );
 
   getIt.registerLazySingleton<DioClient>(
-    () => DioClient(getIt<AppInterceptors>(), baseUrl: ApiConstants.baseUrl),
+        () => DioClient(getIt<AppInterceptors>(), baseUrl: ApiConstants.baseUrl),
   );
 
   // Language
@@ -61,11 +65,11 @@ Future<void> setupDependencies() async {
 
   // Auth Dependencies
   getIt.registerLazySingleton<AuthRemoteDataSource>(
-    () => AuthRemoteDataSource(getIt<DioClient>()),
+        () => AuthRemoteDataSource(getIt<DioClient>()),
   );
 
   getIt.registerLazySingleton<AuthRepository>(
-    () => AuthRepository(
+        () => AuthRepository(
       remoteDataSource: getIt<AuthRemoteDataSource>(),
       tokenStorage: getIt<TokenStorage>(),
     ),
@@ -73,89 +77,104 @@ Future<void> setupDependencies() async {
 
   // Auth Cubits
   getIt.registerFactory<LoginCubit>(
-    () => LoginCubit(authRepository: getIt<AuthRepository>()),
+        () => LoginCubit(authRepository: getIt<AuthRepository>()),
   );
 
   getIt.registerFactory<RegisterCubit>(
-    () => RegisterCubit(repository: getIt<AuthRepository>()),
+        () => RegisterCubit(repository: getIt<AuthRepository>()),
   );
 
   getIt.registerFactoryParam<VerificationCubit, String, void>(
-    (email, _) =>
+        (email, _) =>
         VerificationCubit(repository: getIt<AuthRepository>(), email: email),
   );
 
   // Forgot Password
   getIt.registerLazySingleton<ForgotPasswordRemoteDataSource>(
-    () => ForgotPasswordRemoteDataSource(dioClient: getIt<DioClient>()),
+        () => ForgotPasswordRemoteDataSource(dioClient: getIt<DioClient>()),
   );
 
   getIt.registerLazySingleton<ForgotPasswordRepository>(
-    () => ForgotPasswordRepository(
+        () => ForgotPasswordRepository(
       remoteDataSource: getIt<ForgotPasswordRemoteDataSource>(),
     ),
   );
 
   getIt.registerFactory<ForgotPasswordCubit>(
-    () => ForgotPasswordCubit(repository: getIt<ForgotPasswordRepository>()),
+        () => ForgotPasswordCubit(repository: getIt<ForgotPasswordRepository>()),
   );
 
   // Change Password
   getIt.registerLazySingleton<ChangePasswordRemoteDataSource>(
-    () => ChangePasswordRemoteDataSource(dioClient: getIt<DioClient>()),
+        () => ChangePasswordRemoteDataSource(dioClient: getIt<DioClient>()),
   );
 
   getIt.registerLazySingleton<ChangePasswordRepository>(
-    () => ChangePasswordRepository(
+        () => ChangePasswordRepository(
       remoteDataSource: getIt<ChangePasswordRemoteDataSource>(),
     ),
   );
 
   getIt.registerFactory<ChangePasswordCubit>(
-    () => ChangePasswordCubit(repository: getIt<ChangePasswordRepository>()),
+        () => ChangePasswordCubit(repository: getIt<ChangePasswordRepository>()),
   );
 
   // Favorites
   getIt.registerLazySingleton<FavoritesRemoteDataSource>(
-    () => FavoritesRemoteDataSource(dioClient: getIt<DioClient>()),
+        () => FavoritesRemoteDataSource(dioClient: getIt<DioClient>()),
   );
 
   getIt.registerLazySingleton<FavoritesRepository>(
-    () => FavoritesRepository(
+        () => FavoritesRepository(
       remoteDataSource: getIt<FavoritesRemoteDataSource>(),
     ),
   );
 
   getIt.registerFactory<FavoritesCubit>(
-    () => FavoritesCubit(repository: getIt<FavoritesRepository>()),
+        () => FavoritesCubit(repository: getIt<FavoritesRepository>()),
   );
 
   // Profile
   getIt.registerLazySingleton<ProfileRemoteDataSource>(
-    () => ProfileRemoteDataSource(
+        () => ProfileRemoteDataSource(
       dioClient: getIt<DioClient>(),
       tokenStorage: getIt<TokenStorage>(),
     ),
   );
 
   getIt.registerLazySingleton<ProfileRepository>(
-    () => ProfileRepository(remoteDataSource: getIt<ProfileRemoteDataSource>()),
+        () => ProfileRepository(remoteDataSource: getIt<ProfileRemoteDataSource>()),
   );
 
   getIt.registerFactory<EditProfileCubit>(
-    () => EditProfileCubit(repository: getIt<ProfileRepository>()),
+        () => EditProfileCubit(repository: getIt<ProfileRepository>()),
   );
 
   // Home
   getIt.registerLazySingleton<HomeRemoteDataSource>(
-    () => HomeRemoteDataSource(getIt<DioClient>()),
+        () => HomeRemoteDataSource(getIt<DioClient>()),
   );
 
   getIt.registerLazySingleton<HomeRepository>(
-    () => HomeRepository(remoteDataSource: getIt<HomeRemoteDataSource>()),
+        () => HomeRepository(remoteDataSource: getIt<HomeRemoteDataSource>()),
   );
 
   getIt.registerFactory<HomeCubit>(
-    () => HomeCubit(homeRepository: getIt<HomeRepository>()),
+        () => HomeCubit(homeRepository: getIt<HomeRepository>()),
+  );
+
+  // Property Details
+  getIt.registerLazySingleton<PropertyRemoteDataSource>(
+        () => PropertyRemoteDataSource(getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<PropertyRepository>(
+        () => PropertyRepository(
+      remoteDataSource: getIt<PropertyRemoteDataSource>(),
+    ),
+  );
+
+  getIt.registerFactory<PropertyDetailsCubit>(
+        () => PropertyDetailsCubit(propertyRepository: getIt<PropertyRepository>()),
   );
 }
