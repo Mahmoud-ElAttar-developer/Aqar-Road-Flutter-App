@@ -10,6 +10,7 @@ import 'package:real_estate_app/core/widgets/main_layout.dart';
 import 'package:real_estate_app/features/chat/presentation/views/chat_view.dart';
 import 'package:real_estate_app/features/help_and_legal/presentation/views/help_and_support_view.dart';
 import 'package:real_estate_app/features/notifications/presentation/views/notifications_view.dart';
+import 'package:real_estate_app/features/notifications/presentation/widgets/notifications_action.dart';
 import 'package:real_estate_app/features/profile/presentation/views/profile_view.dart';
 import 'package:real_estate_app/features/search/presentation/views/search_view.dart';
 import 'package:real_estate_app/features/favorites/presentation/views/favorites_view.dart';
@@ -124,7 +125,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (showNotifications)
-                    IconButton(
+                    NotificationsAction(
                       onPressed: () {
                         Navigator.of(context).push(
                           MaterialPageRoute(
@@ -132,11 +133,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                           ),
                         );
                       },
-                      icon: SvgPicture.asset(
-                        'assets/images/notifications_icon.svg',
-                        width: 20,
-                        height: 20,
-                      ),
                     ),
                   if (showMessages)
                     IconButton(
