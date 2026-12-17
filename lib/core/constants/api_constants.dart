@@ -10,4 +10,8 @@ class ApiConstants {
   static const String confirmEmailEndpoint = '/api/Auth/confirm-email';
   static const String resendConfirmationEndpoint =
       '/api/Auth/resend-confirmation';
+
+  static const String notificationEndpoint = '/api/Notifications';
+  static const String notificationUnreadCountEndpoint =
+      '/api/Notifications/unread-count';
 }

@@ -1,4 +1,7 @@
 import 'package:get_it/get_it.dart';
+import 'package:real_estate_app/features/notifications/data/datasources/notifications_remote_data_source.dart';
+import 'package:real_estate_app/features/notifications/data/repositories/notifications_repository.dart';
+import 'package:real_estate_app/features/notifications/presentation/view_models/cubit/notifications_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:real_estate_app/core/constants/api_constants.dart';
@@ -139,5 +142,18 @@ Future<void> setupDependencies() async {
 
   getIt.registerFactory<EditProfileCubit>(
     () => EditProfileCubit(repository: getIt<ProfileRepository>()),
+  );
+
+  // Notifications
+  getIt.registerLazySingleton<NotificationsRemoteDataSource>(
+    () => NotificationsRemoteDataSource(getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<NotificationsRepository>(
+    () => NotificationsRepository(getIt<NotificationsRemoteDataSource>()),
+  );
+
+  getIt.registerFactory<NotificationsCubit>(
+    () => NotificationsCubit(getIt<NotificationsRepository>()),
   );
 }
