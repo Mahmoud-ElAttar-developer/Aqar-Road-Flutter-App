@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
+import 'package:real_estate_app/core/widgets/custom_loading_indicator.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_model.dart';
 import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_cubit.dart';
 import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_state.dart';
@@ -32,7 +33,7 @@ class AppointmentDetailsView extends StatelessWidget {
           child: BlocBuilder<AppointmentCubit, AppointmentState>(
             builder: (context, state) {
               if (state.status == AppointmentFetchStatus.loading) {
-                return const Center(child: CircularProgressIndicator());
+                return CustomLoadingIndicator();
               }
 
               if (state.status == AppointmentFetchStatus.failure) {

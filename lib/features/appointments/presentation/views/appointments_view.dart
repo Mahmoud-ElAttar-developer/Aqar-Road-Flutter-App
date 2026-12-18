@@ -6,6 +6,7 @@ import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
+import 'package:real_estate_app/core/widgets/custom_loading_indicator.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_status.dart';
@@ -61,7 +62,7 @@ class _AppointmentsViewState extends State<AppointmentsView> {
           child: BlocBuilder<AppointmentCubit, AppointmentState>(
             builder: (context, state) {
               if (state.status == AppointmentFetchStatus.loading) {
-                return const Center(child: CircularProgressIndicator());
+                return CustomLoadingIndicator();
               }
 
               if (state.status == AppointmentFetchStatus.failure) {
