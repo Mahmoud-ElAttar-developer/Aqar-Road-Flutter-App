@@ -45,7 +45,9 @@ class AppointmentDetailsView extends StatelessWidget {
                       SizedBox(height: 12.h),
                       ElevatedButton(
                         onPressed: () {
-                          context.read<AppointmentCubit>().getAppointments();
+                          context.read<AppointmentCubit>().getAppoProp(
+                            appointment.propertyId,
+                          );
                         },
                         child: const Text('إعادة المحاولة'),
                       ),

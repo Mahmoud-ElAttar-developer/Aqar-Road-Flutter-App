@@ -77,4 +77,39 @@ class AppointmentCubit extends Cubit<AppointmentState> {
       );
     }
   }
+
+  Future<void> getProperties() async {
+    emit(
+      state.copyWith(
+        status: AppointmentFetchStatus.loading,
+        errorMessage: null,
+      ),
+    );
+
+    try {
+      final properties = await repository.getProperties();
+
+      emit(
+        state.copyWith(
+          status: AppointmentFetchStatus.success,
+          properties: properties,
+          errorMessage: null,
+        ),
+      );
+    } on AppointmentException catch (e) {
+      emit(
+        state.copyWith(
+          status: AppointmentFetchStatus.failure,
+          errorMessage: e.message,
+        ),
+      );
+    } catch (_) {
+      emit(
+        state.copyWith(
+          status: AppointmentFetchStatus.failure,
+          errorMessage: 'حدث خطأ غير متوقع، حاول مرة أخرى',
+        ),
+      );
+    }
+  }
 }
