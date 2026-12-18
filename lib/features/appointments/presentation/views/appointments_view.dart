@@ -130,7 +130,7 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                         ),
                         AppointmentsCountWidget(
                           svgIcon: 'assets/icons/done.svg',
-                          count: appointments
+                          count: dateFilteredAppointments
                               .where(
                                 (appointment) =>
                                     appointment.status ==
