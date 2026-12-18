@@ -3,7 +3,7 @@ import 'package:real_estate_app/features/appointments/presentation/widgets/appoi
 class FakeAppointmentModel {
   final String title;
   final String date;
-  final AppointmentStatus status;
+  // final AppointmentStatus status;
   final double rate;
   final int price;
   final String description;
@@ -18,7 +18,7 @@ class FakeAppointmentModel {
   new({
     required this.title,
     required this.date,
-    required this.status,
+    // required this.status,
     required this.rate,
     required this.price,
     required this.description,

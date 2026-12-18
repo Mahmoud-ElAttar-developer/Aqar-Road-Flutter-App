@@ -1,8 +1,10 @@
 enum AppointmentStatus {
-  confirmed('confirmed'),
-  pending('pending'),
-  finished('finished'),
-  unknown('unknown');
+  confirmed('Confirmed'),
+  pending('Pending'),
+  completed('Completed'),
+  cancelled('Cancelled'),
+  rejected('Rejected'),
+  noShow('NoShow');
 
   const AppointmentStatus(this.value);
 
@@ -11,7 +13,7 @@ enum AppointmentStatus {
   static AppointmentStatus fromJson(String? value) {
     return AppointmentStatus.values.firstWhere(
       (e) => e.value == value,
-      orElse: () => AppointmentStatus.unknown,
+      orElse: () => AppointmentStatus.noShow,
     );
   }
 

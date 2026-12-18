@@ -1,4 +1,7 @@
 import 'package:get_it/get_it.dart';
+import 'package:real_estate_app/features/appointments/data/datasources/appointment_remote_data_source.dart';
+import 'package:real_estate_app/features/appointments/data/repositories/appointment_repository.dart';
+import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/favorites/data/datasources/favorites_remote_data_source.dart';
@@ -158,4 +161,21 @@ Future<void> setupDependencies() async {
   getIt.registerFactory<HomeCubit>(
     () => HomeCubit(homeRepository: getIt<HomeRepository>()),
   );
+
+  // Appointments
+  getIt.registerLazySingleton<AppointmentRemoteDataSource>(
+    () => AppointmentRemoteDataSource(dio: getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<AppointmentRepository>(
+    () => AppointmentRepository(
+      remoteDataSource: getIt<AppointmentRemoteDataSource>(),
+    ),
+  );
+
+  getIt.registerFactory<AppointmentCubit>(
+    () => AppointmentCubit(repository: getIt<AppointmentRepository>()),
+  );
+
+  
 }

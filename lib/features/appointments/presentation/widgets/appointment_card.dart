@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart' as intl;
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
+import 'package:real_estate_app/features/appointments/data/models/appointment_status.dart';
 
-enum AppointmentStatus { confirmed, pending, expired }
+// enum AppointmentStatus { confirmed, pending, completed }
 
 class AppointmentCard extends StatelessWidget {
   const AppointmentCard({
@@ -15,7 +17,7 @@ class AppointmentCard extends StatelessWidget {
   });
 
   final String title;
-  final String date;
+  final DateTime date;
   final AppointmentStatus status;
   final VoidCallback? onTap;
 
@@ -25,8 +27,14 @@ class AppointmentCard extends StatelessWidget {
         return AppColors.confirmedAppointmentStatus;
       case AppointmentStatus.pending:
         return AppColors.waitingAppointmentStatus;
-      case AppointmentStatus.expired:
+      case AppointmentStatus.completed:
         return AppColors.endedAppointmentStatus;
+      case AppointmentStatus.cancelled:
+        return AppColors.endedAppointmentStatus;
+      case AppointmentStatus.rejected:
+        return AppColors.endedAppointmentStatus;
+      case AppointmentStatus.noShow:
+        return Colors.white;
     }
   }
 
@@ -36,8 +44,14 @@ class AppointmentCard extends StatelessWidget {
         return AppColors.confirmedAppointmentStatusBG;
       case AppointmentStatus.pending:
         return AppColors.waitingAppointmentStatusBG;
-      case AppointmentStatus.expired:
+      case AppointmentStatus.completed:
         return AppColors.endedAppointmentStatusBG;
+      case AppointmentStatus.cancelled:
+        return AppColors.endedAppointmentStatusBG;
+      case AppointmentStatus.rejected:
+        return AppColors.endedAppointmentStatusBG;
+      case AppointmentStatus.noShow:
+        return Colors.white;
     }
   }
 
@@ -47,8 +61,14 @@ class AppointmentCard extends StatelessWidget {
         return AppColors.confirmedAppointmentLine;
       case AppointmentStatus.pending:
         return AppColors.waitingAppointmentLine;
-      case AppointmentStatus.expired:
+      case AppointmentStatus.completed:
         return AppColors.endedAppointmentLine;
+      case AppointmentStatus.cancelled:
+        return AppColors.endedAppointmentLine;
+      case AppointmentStatus.rejected:
+        return AppColors.endedAppointmentLine;
+      case AppointmentStatus.noShow:
+        return Colors.white;
     }
   }
 
@@ -58,8 +78,14 @@ class AppointmentCard extends StatelessWidget {
         return 'مؤكد';
       case AppointmentStatus.pending:
         return 'بانتظار التأكيد';
-      case AppointmentStatus.expired:
+      case AppointmentStatus.completed:
         return 'منتهي';
+      case AppointmentStatus.cancelled:
+        return 'ملغي';
+      case AppointmentStatus.rejected:
+        return 'مرفوض';
+      case AppointmentStatus.noShow:
+        return 'مجهول';
     }
   }
 
@@ -122,7 +148,10 @@ class AppointmentCard extends StatelessWidget {
                                 SizedBox(width: 4.w),
                                 Flexible(
                                   child: Text(
-                                    date,
+                                    intl.DateFormat('hh:mm a - d MMMM', 'ar')
+                                        .format(date)
+                                        .replaceAll('AM', 'ص')
+                                        .replaceAll('PM', 'م'),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style:
