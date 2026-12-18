@@ -129,16 +129,43 @@ class FeaturedSection extends StatelessWidget {
       );
     }
 
+    final visibleCount = state.visiblePropertiesCount.clamp(
+      0,
+      state.filteredProperties.length,
+    );
+
+    final itemCount = visibleCount + (state.isLoadingMore ? 1 : 0);
+
     return SizedBox(
       height: 236.h,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        itemCount: state.filteredProperties.length,
-        separatorBuilder: (_, _) => SizedBox(width: 10.w),
-        itemBuilder: (context, index) {
-          return PropertyCard(property: state.filteredProperties[index]);
+      child: NotificationListener<ScrollNotification>(
+        onNotification: (notification) {
+          if (notification.metrics.axis == Axis.horizontal &&
+              notification.metrics.extentAfter < 250) {
+            context.read<HomeCubit>().loadMoreProperties();
+          }
+
+          return false;
         },
+
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          itemCount: itemCount,
+          separatorBuilder: (_, _) => SizedBox(width: 10.w),
+          itemBuilder: (context, index) {
+            if (index >= visibleCount) {
+              return SizedBox(
+                width: 60.w,
+                child: const Center(
+                  child: CircularProgressIndicator(color: AppColors.normalGold),
+                ),
+              );
+            }
+
+            return PropertyCard(property: state.filteredProperties[index]);
+          },
+        ),
       ),
     );
   }
@@ -280,9 +307,7 @@ class PropertyCard extends StatelessWidget {
 
     return BlocBuilder<FavoritesCubit, FavoritesState>(
       builder: (context, state) {
-        final isFavorite = state.favorites.any(
-          (favorite) => favorite.id == property.id,
-        );
+        final isFavorite = state.isFavorite(property.id);
 
         return _buildCard(
           context: context,

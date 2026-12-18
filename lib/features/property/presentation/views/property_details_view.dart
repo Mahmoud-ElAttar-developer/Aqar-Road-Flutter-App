@@ -128,8 +128,8 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             builder: (context, favoritesState) {
               final favoritesCubit = context.read<FavoritesCubit>();
 
-              final isFavorite = favoritesState.favorites.any(
-                (favorite) => favorite.id == property.id.toString(),
+              final isFavorite = favoritesState.isFavorite(
+                property.id.toString(),
               );
 
               return PropertyBottomBar(

@@ -180,17 +180,17 @@ class _LoginViewState extends State<_LoginView> {
 
                       return Text(
                         isArabic
-                            ? 'شروط كلمة المرور:\n'
-                                  '• 8 أحرف على الأقل.\n'
-                                  '• حرف إنجليزي كبير واحد على الأقل.\n'
-                                  '• حرف إنجليزي صغير واحد على الأقل.\n'
-                                  '• رقم واحد على الأقل.\n'
+                            ? 'شروط كلمة المرور:\n\n'
+                                  '• 8 أحرف على الأقل.\n\n'
+                                  '• حرف إنجليزي كبير واحد على الأقل.\n\n'
+                                  '• حرف إنجليزي صغير واحد على الأقل.\n\n'
+                                  '• رقم واحد على الأقل.\n\n'
                                   '• رمز خاص واحد على الأقل.'
-                            : 'Password requirements:\n'
-                                  '• At least 8 characters.\n'
-                                  '• At least one uppercase letter.\n'
-                                  '• At least one lowercase letter.\n'
-                                  '• At least one number.\n'
+                            : 'Password requirements:\n\n'
+                                  '• At least 8 characters.\n\n'
+                                  '• At least one uppercase letter.\n\n'
+                                  '• At least one lowercase letter.\n\n'
+                                  '• At least one number.\n\n'
                                   '• At least one special character.',
                         style: AppTextStyles.cairoFont10SecondaryMediumW500(
                           color: AppColors.colorTextSecondary,
