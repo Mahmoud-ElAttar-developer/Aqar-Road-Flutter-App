@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_font_family.dart';
 
@@ -33,10 +34,7 @@ class ProfileMenuItem extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child: IconTheme(
-                data: IconThemeData(
-                  size: 20.sp,
-                  color: AppColors.normalBlue,
-                ),
+                data: IconThemeData(size: 20.sp, color: AppColors.normalBlue),
                 child: icon,
               ),
             ),
@@ -44,7 +42,7 @@ class ProfileMenuItem extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                textDirection: TextDirection.rtl,
+                textDirection: Directionality.of(context),
                 textAlign: TextAlign.start,
                 style: TextStyle(
                   fontFamily: AppFontFamily.cairoBold,

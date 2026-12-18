@@ -80,7 +80,8 @@ class _LoginViewState extends State<_LoginView> {
       listenWhen: (previous, current) =>
           previous.status != current.status &&
           (current.status == LoginStatus.success ||
-              current.status == LoginStatus.failure),
+              (current.status == LoginStatus.failure &&
+                  current.errorMessage != null)),
       listener: (context, state) {
         if (state.status == LoginStatus.success) {
           CustomDialogs.showSuccess(
@@ -94,11 +95,12 @@ class _LoginViewState extends State<_LoginView> {
               );
             },
           );
-        } else if (state.status == LoginStatus.failure) {
+        } else if (state.status == LoginStatus.failure &&
+            state.errorMessage != null) {
           CustomDialogs.showError(
             context: context,
             title: l10n.login,
-            message: state.errorMessage ?? l10n.unknownError,
+            message: state.errorMessage!,
             buttonLabel: l10n.done,
           );
         }
@@ -119,27 +121,86 @@ class _LoginViewState extends State<_LoginView> {
                 AuthHeader(title: l10n.welcomeBack, subtitle: l10n.loginIntro),
                 SizedBox(height: AppSpacing.v24),
                 // Email.
-                CustomTextField(
-                  controller: _emailController,
-                  label: l10n.email,
-                  hint: 'user@example.com',
-                  type: CustomTextFieldType.email,
-                  textInputAction: TextInputAction.next,
-                  autovalidateMode: AutovalidateMode.onUserInteraction,
-                  validator: validators.email,
+                BlocBuilder<LoginCubit, LoginState>(
+                  buildWhen: (previous, current) =>
+                      previous.emailError != current.emailError,
+                  builder: (context, state) {
+                    return CustomTextField(
+                      controller: _emailController,
+                      label: l10n.email,
+                      hint: 'user@example.com',
+                      type: CustomTextFieldType.email,
+                      textInputAction: TextInputAction.next,
+                      autovalidateMode: AutovalidateMode.onUserInteraction,
+                      validator: validators.email,
+                      errorText: state.emailError,
+                      onChanged: (_) {
+                        context.read<LoginCubit>().clearCredentialErrors();
+                      },
+                    );
+                  },
                 ),
+
                 SizedBox(height: AppSpacing.v16),
 
                 // Password.
-                CustomTextField(
-                  controller: _passwordController,
-                  label: l10n.password,
-                  hint: '********',
-                  type: CustomTextFieldType.password,
-                  textInputAction: TextInputAction.done,
-                  validator: validators.required,
-                  onFieldSubmitted: (_) => _submit(),
+                BlocBuilder<LoginCubit, LoginState>(
+                  buildWhen: (previous, current) =>
+                      previous.passwordError != current.passwordError,
+                  builder: (context, state) {
+                    return CustomTextField(
+                      controller: _passwordController,
+                      label: l10n.password,
+                      hint: '********',
+                      type: CustomTextFieldType.password,
+                      textInputAction: TextInputAction.done,
+                      autovalidateMode: AutovalidateMode.onUserInteraction,
+                      validator: validators.required,
+                      errorText: state.passwordError,
+                      onChanged: (_) {
+                        context.read<LoginCubit>().clearCredentialErrors();
+                      },
+                      onFieldSubmitted: (_) => _submit(),
+                    );
+                  },
                 ),
+
+                SizedBox(height: AppSpacing.v8),
+
+                Padding(
+                  padding: EdgeInsets.only(
+                    top: AppSpacing.v8,
+                    right: AppSpacing.s4,
+                    left: AppSpacing.s4,
+                  ),
+                  child: Builder(
+                    builder: (context) {
+                      final isArabic =
+                          Localizations.localeOf(context).languageCode == 'ar';
+
+                      return Text(
+                        isArabic
+                            ? 'شروط كلمة المرور:\n'
+                                  '• 8 أحرف على الأقل.\n'
+                                  '• حرف إنجليزي كبير واحد على الأقل.\n'
+                                  '• حرف إنجليزي صغير واحد على الأقل.\n'
+                                  '• رقم واحد على الأقل.\n'
+                                  '• رمز خاص واحد على الأقل.'
+                            : 'Password requirements:\n'
+                                  '• At least 8 characters.\n'
+                                  '• At least one uppercase letter.\n'
+                                  '• At least one lowercase letter.\n'
+                                  '• At least one number.\n'
+                                  '• At least one special character.',
+                        style: AppTextStyles.cairoFont10SecondaryMediumW500(
+                          color: AppColors.colorTextSecondary,
+                          fontSize: 11,
+                        ),
+                      );
+                    },
+                  ),
+                ),
+
                 SizedBox(height: AppSpacing.v24),
 
                 // Login button.

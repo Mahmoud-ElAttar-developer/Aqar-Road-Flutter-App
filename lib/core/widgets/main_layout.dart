@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/widgets/custom_bottom_nav_bar.dart';
 import 'package:real_estate_app/features/appointments/presentation/views/appointments_view.dart';
+import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_cubit.dart';
 import 'package:real_estate_app/features/home/presentation/views/home_page.dart';
 import 'package:real_estate_app/features/my_properties/presentation/views/my_properties_view.dart';
@@ -31,7 +32,14 @@ class _MainLayoutState extends State<MainLayout> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => getIt<FavoritesCubit>()..loadFavorites(),
+      create: (_) {
+        final favoritesCubit = getIt<FavoritesCubit>();
+        final isLoggedIn = getIt<AuthRepository>().isLoggedIn();
+
+        favoritesCubit.initialize(isLoggedIn: isLoggedIn);
+
+        return favoritesCubit;
+      },
       child: Scaffold(
         body: _pages[_currentIndex],
         bottomNavigationBar: CustomBottomNavBar(

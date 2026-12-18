@@ -19,7 +19,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get login => 'Log in';
 
   @override
-  String get logout => 'logout';
+  String get logout => 'Log out';
 
   @override
   String get createAccount => 'Create account';

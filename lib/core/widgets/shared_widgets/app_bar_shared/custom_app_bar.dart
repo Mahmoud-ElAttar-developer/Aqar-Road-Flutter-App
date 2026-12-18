@@ -165,7 +165,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                         );
                       },
                       icon: const Icon(
-                        Icons.favorite_border_rounded,
+                        Icons.favorite_border_outlined,
                         color: Color(0xFFBDA75F),
                         size: 25,
                       ),
@@ -271,14 +271,21 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           if (showProfile)
             IconButton(
               onPressed: () {
-                Navigator.of(
-                  context,
-                ).push(MaterialPageRoute(builder: (_) => const ProfileView()));
+                final favoritesCubit = context.read<FavoritesCubit>();
+
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => BlocProvider.value(
+                      value: favoritesCubit,
+                      child: const ProfileView(showBackButton: true),
+                    ),
+                  ),
+                );
               },
               icon: const Icon(
                 Icons.account_circle_outlined,
-                color: Color.fromARGB(255, 12, 45, 108),
-                size: 30,
+                color: Color(0xFF1C2638),
+                size: 28,
               ),
             ),
         ],
