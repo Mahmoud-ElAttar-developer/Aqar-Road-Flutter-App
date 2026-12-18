@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/widgets/custom_error_state.dart';
 import 'package:real_estate_app/core/widgets/custom_loading_indicator.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
+import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
+import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_cubit.dart';
+import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_state.dart';
 import 'package:real_estate_app/features/property/presentation/view_models/property_details_cubit.dart';
 import 'package:real_estate_app/features/property/presentation/view_models/property_details_state.dart';
 import 'package:real_estate_app/features/property/presentation/widgets/property_bottom_bar.dart';
@@ -28,7 +32,6 @@ class PropertyDetailsView extends StatefulWidget {
 class _PropertyDetailsViewState extends State<PropertyDetailsView> {
   late final PropertyDetailsCubit _cubit = getIt<PropertyDetailsCubit>()
     ..loadProperty(widget.propertyId);
-  bool? _favoriteOverride;
 
   @override
   void dispose() {
@@ -36,11 +39,34 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
     super.dispose();
   }
 
+  Future<void> _toggleFavorite({
+    required BuildContext context,
+    required FavoritesCubit favoritesCubit,
+    required String propertyId,
+    required bool isFavorite,
+  }) async {
+    final isLoggedIn = getIt<AuthRepository>().isLoggedIn();
+
+    if (!isLoggedIn) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please login to manage your favorites')),
+      );
+      return;
+    }
+
+    if (isFavorite) {
+      await favoritesCubit.removeFavorite(propertyId);
+    } else {
+      await favoritesCubit.addFavorite(propertyId);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    const appBar = CustomAppBar(
-      title: 'تفاصيل العقار',
+
+    final appBar = CustomAppBar(
+      title: loc.propertyDetails,
       showBackButton: true,
       showShare: true,
     );
@@ -51,7 +77,7 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
         final property = state.property;
 
         if (state.status == PropertyDetailsStatus.loading) {
-          return const Scaffold(
+          return Scaffold(
             backgroundColor: AppColors.lightGold,
             appBar: appBar,
             body: CustomLoadingIndicator(color: AppColors.normalGold),
@@ -69,8 +95,6 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
             ),
           );
         }
-
-        final isFavorite = _favoriteOverride ?? property.isFavorited;
 
         return Scaffold(
           backgroundColor: AppColors.lightGold,
@@ -98,10 +122,26 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
               ],
             ),
           ),
-          bottomNavigationBar: PropertyBottomBar(
-            isFavorite: isFavorite,
-            onFavoritePressed: () =>
-                setState(() => _favoriteOverride = !isFavorite),
+
+          // Uses the same FavoritesCubit provided by MainLayout.
+          bottomNavigationBar: BlocBuilder<FavoritesCubit, FavoritesState>(
+            builder: (context, favoritesState) {
+              final favoritesCubit = context.read<FavoritesCubit>();
+
+              final isFavorite = favoritesState.favorites.any(
+                (favorite) => favorite.id == property.id.toString(),
+              );
+
+              return PropertyBottomBar(
+                isFavorite: isFavorite,
+                onFavoritePressed: () => _toggleFavorite(
+                  context: context,
+                  favoritesCubit: favoritesCubit,
+                  propertyId: property.id.toString(),
+                  isFavorite: isFavorite,
+                ),
+              );
+            },
           ),
         );
       },

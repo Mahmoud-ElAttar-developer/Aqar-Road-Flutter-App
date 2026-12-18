@@ -43,21 +43,20 @@ class LoginCubit extends Cubit<LoginState> {
 
       final failure = ErrorHandler.handle(error);
 
-      // The API cannot identify which credential is incorrect.
       if (failure.code == 'Auth.InvalidCredentials') {
+        final message = failure.serverMessage ?? 'Invalid email or password.';
+
         emit(
           state.copyWith(
             status: LoginStatus.failure,
-            emailError: failure.serverMessage ?? 'Invalid email or password.',
-            passwordError:
-                failure.serverMessage ?? 'Invalid email or password.',
+            emailError: message,
+            passwordError: message,
             clearErrorMessage: true,
           ),
         );
         return;
       }
 
-      // Handle field-specific validation errors returned by the API.
       String? emailError;
       String? passwordError;
 
@@ -87,6 +86,16 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
+  // Clears both credential errors when either field changes.
+  void clearCredentialErrors() {
+    if (state.emailError == null && state.passwordError == null) {
+      return;
+    }
+
+    emit(state.copyWith(clearEmailError: true, clearPasswordError: true));
+  }
+
+  // Kept in case other screens or code still use these methods.
   void clearEmailError() {
     if (state.emailError == null) return;
 

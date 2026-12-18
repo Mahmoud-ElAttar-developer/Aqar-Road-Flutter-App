@@ -19,11 +19,7 @@ import 'package:real_estate_app/core/widgets/custom_error_state.dart';
 import 'package:real_estate_app/core/widgets/custom_loading_indicator.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
-import 'package:real_estate_app/features/property/data/models/property_details_model.dart';
-import 'package:real_estate_app/features/property/data/models/property_owner_model.dart';
-import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
 import 'package:real_estate_app/features/property/presentation/views/property_details_view.dart';
-import 'package:real_estate_app/features/search/data/models/filter_option_model.dart';
 
 class FeaturedSection extends StatelessWidget {
   const FeaturedSection({super.key});
@@ -310,10 +306,22 @@ class PropertyCard extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
+        final detailsView = PropertyDetailsView(
+          propertyId: property.id.toString(),
+        );
+
         Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (_) =>
-                PropertyDetailsView(propertyId: property.id.toString()),
+            builder: (_) {
+              if (favoritesCubit == null) {
+                return detailsView;
+              }
+
+              return BlocProvider.value(
+                value: favoritesCubit,
+                child: detailsView,
+              );
+            },
           ),
         );
       },

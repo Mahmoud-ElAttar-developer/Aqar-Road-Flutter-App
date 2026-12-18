@@ -83,8 +83,13 @@ class ProfileView extends StatelessWidget {
                           fontSize: 12.sp,
                         ),
                       ),
-                      icon: Icon(Icons.logout, size: 20.sp),
-                      label: const Text('تسجيل الخروج'),
+                      icon: Transform.rotate(
+                        angle: Directionality.of(context) == TextDirection.rtl
+                            ? 0
+                            : 3.141592653589793,
+                        child: const Icon(Icons.logout, weight: 700, size: 25),
+                      ),
+                      label: Text(AppLocalizations.of(context)!.logout),
                     ),
                     SizedBox(height: 10.h),
                     TextButton.icon(
@@ -104,7 +109,7 @@ class ProfileView extends StatelessWidget {
                         ),
                       ),
                       icon: Icon(Icons.delete_outline, size: 20.sp),
-                      label: const Text('حذف الحساب'),
+                      label: Text(AppLocalizations.of(context)!.deleteAccount),
                     ),
                   ],
                 ),

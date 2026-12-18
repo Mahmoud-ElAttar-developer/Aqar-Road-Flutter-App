@@ -132,10 +132,10 @@ class _LoginViewState extends State<_LoginView> {
                       type: CustomTextFieldType.email,
                       textInputAction: TextInputAction.next,
                       autovalidateMode: AutovalidateMode.onUserInteraction,
-                      validator: (value) =>
-                          state.emailError ?? validators.email(value),
+                      validator: validators.email,
+                      errorText: state.emailError,
                       onChanged: (_) {
-                        context.read<LoginCubit>().clearEmailError();
+                        context.read<LoginCubit>().clearCredentialErrors();
                       },
                     );
                   },
@@ -155,10 +155,10 @@ class _LoginViewState extends State<_LoginView> {
                       type: CustomTextFieldType.password,
                       textInputAction: TextInputAction.done,
                       autovalidateMode: AutovalidateMode.onUserInteraction,
-                      validator: (value) =>
-                          state.passwordError ?? validators.required(value),
+                      validator: validators.required,
+                      errorText: state.passwordError,
                       onChanged: (_) {
-                        context.read<LoginCubit>().clearPasswordError();
+                        context.read<LoginCubit>().clearCredentialErrors();
                       },
                       onFieldSubmitted: (_) => _submit(),
                     );
