@@ -8,6 +8,8 @@ import 'package:real_estate_app/features/add_property/presentation/view_models/a
 import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
 import 'package:real_estate_app/features/search/data/models/filter_option_model.dart';
 
+enum MediaBatchUploadStatus { initial, uploading, success, failure }
+
 class AddPropertyState {
   const AddPropertyState({
     this.options,
@@ -26,6 +28,8 @@ class AddPropertyState {
     this.images = const [],
     this.videoUrl = '',
     this.mediaErrorMessage,
+    this.mediaUploadStatus = MediaBatchUploadStatus.initial,
+    this.mediaUploadError,
     this.price,
     this.isNegotiable = false,
     this.includesMaintenanceAndGarage = false,
@@ -51,6 +55,8 @@ class AddPropertyState {
   final List<UploadedImageModel> images;
   final String videoUrl;
   final String? mediaErrorMessage;
+  final MediaBatchUploadStatus mediaUploadStatus;
+  final String? mediaUploadError;
 
   final double? price;
   final bool isNegotiable;
@@ -62,6 +68,17 @@ class AddPropertyState {
 
   bool get canAddMoreImages => images.length < imageRules.maxImages;
   bool get hasMinImages => images.length >= imageRules.minImages;
+
+  bool get isUploadingMedia =>
+      mediaUploadStatus == MediaBatchUploadStatus.uploading;
+  int get uploadedImagesCount => images
+      .where((image) => image.uploadStatus == MediaUploadStatus.uploaded)
+      .length;
+  bool get hasFailedMedia =>
+      images.any((image) => image.uploadStatus == MediaUploadStatus.failed);
+  bool get allMediaUploaded =>
+      images.isNotEmpty &&
+      images.every((image) => image.uploadStatus == MediaUploadStatus.uploaded);
 
   String get formattedPrice => (price != null && price! > 0)
       ? NumberFormat('#,##0', 'en').format(price!.round())
@@ -95,6 +112,9 @@ class AddPropertyState {
     String? videoUrl,
     String? mediaErrorMessage,
     bool clearMediaError = false,
+    MediaBatchUploadStatus? mediaUploadStatus,
+    String? mediaUploadError,
+    bool clearMediaUploadError = false,
     double? price,
     bool clearPrice = false,
     bool? isNegotiable,
@@ -120,6 +140,10 @@ class AddPropertyState {
       mediaErrorMessage: clearMediaError
           ? null
           : mediaErrorMessage ?? this.mediaErrorMessage,
+      mediaUploadStatus: mediaUploadStatus ?? this.mediaUploadStatus,
+      mediaUploadError: clearMediaUploadError
+          ? null
+          : mediaUploadError ?? this.mediaUploadError,
       price: clearPrice ? null : price ?? this.price,
       isNegotiable: isNegotiable ?? this.isNegotiable,
       includesMaintenanceAndGarage:
