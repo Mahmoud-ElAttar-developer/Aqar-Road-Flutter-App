@@ -5,6 +5,9 @@ import 'package:real_estate_app/features/appointments/presentation/view_models/a
 import 'package:real_estate_app/features/notifications/data/datasources/notifications_remote_data_source.dart';
 import 'package:real_estate_app/features/notifications/data/repositories/notifications_repository.dart';
 import 'package:real_estate_app/features/notifications/presentation/view_models/cubit/notifications_cubit.dart';
+import 'package:real_estate_app/features/property/data/datasources/property_remote_data_source.dart';
+import 'package:real_estate_app/features/property/data/repositories/property_repository.dart';
+import 'package:real_estate_app/features/property/presentation/view_models/property_details_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/favorites/data/datasources/favorites_remote_data_source.dart';
