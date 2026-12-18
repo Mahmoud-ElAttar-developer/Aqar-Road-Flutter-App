@@ -124,7 +124,7 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                       children: [
                         AppointmentsCountWidget(
                           svgIcon: 'assets/icons/calender.svg',
-                          count: appointments.length,
+                          count: dateFilteredAppointments.length,
                           title: 'مواعيد',
                         ),
                         AppointmentsCountWidget(
