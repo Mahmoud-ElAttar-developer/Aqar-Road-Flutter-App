@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/localization/language_cubit.dart';
 import 'package:real_estate_app/core/localization/language_state.dart';
+import 'package:real_estate_app/features/notifications/presentation/view_models/cubit/notifications_cubit.dart';
 import 'package:real_estate_app/features/onboarding/presentation/views/onboarding_screen.dart';
 import 'package:real_estate_app/features/onboarding/presentation/views/splash_screen.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
@@ -39,8 +40,13 @@ class MyApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
-        return BlocProvider(
-          create: (_) => getIt<LanguageCubit>(),
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider<LanguageCubit>(create: (_) => getIt<LanguageCubit>()),
+            BlocProvider<NotificationsCubit>(
+              create: (_) => getIt<NotificationsCubit>(),
+            ),
+          ],
           child: BlocBuilder<LanguageCubit, LanguageState>(
             builder: (context, state) {
               return MaterialApp(

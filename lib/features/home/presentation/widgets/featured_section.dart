@@ -19,6 +19,8 @@ import 'package:real_estate_app/core/widgets/custom_error_state.dart';
 import 'package:real_estate_app/core/widgets/custom_loading_indicator.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
+import 'package:real_estate_app/features/property/presentation/views/property_details_view.dart';
+
 class FeaturedSection extends StatelessWidget {
   const FeaturedSection({super.key});
 
@@ -127,16 +129,43 @@ class FeaturedSection extends StatelessWidget {
       );
     }
 
+    final visibleCount = state.visiblePropertiesCount.clamp(
+      0,
+      state.filteredProperties.length,
+    );
+
+    final itemCount = visibleCount + (state.isLoadingMore ? 1 : 0);
+
     return SizedBox(
       height: 236.h,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        itemCount: state.filteredProperties.length,
-        separatorBuilder: (_, _) => SizedBox(width: 10.w),
-        itemBuilder: (context, index) {
-          return PropertyCard(property: state.filteredProperties[index]);
+      child: NotificationListener<ScrollNotification>(
+        onNotification: (notification) {
+          if (notification.metrics.axis == Axis.horizontal &&
+              notification.metrics.extentAfter < 250) {
+            context.read<HomeCubit>().loadMoreProperties();
+          }
+
+          return false;
         },
+
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          itemCount: itemCount,
+          separatorBuilder: (_, _) => SizedBox(width: 10.w),
+          itemBuilder: (context, index) {
+            if (index >= visibleCount) {
+              return SizedBox(
+                width: 60.w,
+                child: const Center(
+                  child: CircularProgressIndicator(color: AppColors.normalGold),
+                ),
+              );
+            }
+
+            return PropertyCard(property: state.filteredProperties[index]);
+          },
+        ),
       ),
     );
   }
@@ -278,9 +307,7 @@ class PropertyCard extends StatelessWidget {
 
     return BlocBuilder<FavoritesCubit, FavoritesState>(
       builder: (context, state) {
-        final isFavorite = state.favorites.any(
-          (favorite) => favorite.id == property.id,
-        );
+        final isFavorite = state.isFavorite(property.id);
 
         return _buildCard(
           context: context,
@@ -304,8 +331,24 @@ class PropertyCard extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(property.title)));
+        final detailsView = PropertyDetailsView(
+          propertyId: property.id.toString(),
+        );
+
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) {
+              if (favoritesCubit == null) {
+                return detailsView;
+              }
+
+              return BlocProvider.value(
+                value: favoritesCubit,
+                child: detailsView,
+              );
+            },
+          ),
+        );
       },
       child: Container(
         width: width ?? 180.w,
