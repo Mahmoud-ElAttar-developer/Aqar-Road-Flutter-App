@@ -1,20 +1,23 @@
 enum NotificationType {
-  newPropertyMatch('new_property_match'),
-  priceDrop('price_drop'),
-  newMessage('new_message'),
-  appUpdate('app_update'),
-  unknown('unknown');
+  newInquiry,
+  priceDrop,
+  newMessage,
+  appUpdate,
+  unknown;
 
-  const NotificationType(this.value);
-
-  final String value;
-
-  static NotificationType fromJson(String? value) {
-    return NotificationType.values.firstWhere(
-      (e) => e.value == value,
-      orElse: () => NotificationType.unknown,
-    );
+  factory NotificationType.fromJson(String? value) {
+    switch (value?.toLowerCase()) {
+      case 'newinquiry':
+        return NotificationType.newInquiry;
+      case 'pricedrop':
+      case 'pricechanged':
+        return NotificationType.priceDrop;
+      case 'newmessage':
+        return NotificationType.newMessage;
+      case 'appupdate':
+        return NotificationType.appUpdate;
+      default:
+        return NotificationType.unknown;
+    }
   }
-
-  String toJson() => value;
 }

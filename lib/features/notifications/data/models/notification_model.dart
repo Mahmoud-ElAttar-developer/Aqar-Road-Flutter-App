@@ -2,46 +2,48 @@ import 'notification_type.dart';
 
 class NotificationModel {
   final String id;
-  final NotificationType type;
   final String title;
-  final String body;
-  final DateTime createdAt;
+  final String message;
+  final NotificationType type;
+  final String channel;
   final bool isRead;
-  final String? propertyId;
-  final String? conversationId;
+  final DateTime? readAtUtc;
+  final DateTime createdAtUtc;
+  final DateTime? expiresAtUtc;
+  final String? propertyInquiryId;
+  final String? deliveryStatus;
 
   const NotificationModel({
     required this.id,
-    required this.type,
     required this.title,
-    required this.body,
-    required this.createdAt,
+    required this.message,
+    required this.type,
+    required this.channel,
     required this.isRead,
-    required this.propertyId,
-    required this.conversationId,
+    this.readAtUtc,
+    required this.createdAtUtc,
+    this.expiresAtUtc,
+    this.propertyInquiryId,
+    this.deliveryStatus,
   });
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) {
     return NotificationModel(
       id: json['id'].toString(),
-      type: NotificationType.fromJson(json['type']),
-      title: json['title'],
-      body: json['body'],
-      createdAt: DateTime.parse(json['created_at']),
-      isRead: json['is_read'],
-      propertyId: json['property_id']?.toString(),
-      conversationId: json['conversation_id']?.toString(),
+      title: json['title']?.toString() ?? '',
+      message: json['message']?.toString() ?? '',
+      type: NotificationType.fromJson(json['type']?.toString()),
+      channel: json['channel']?.toString() ?? '',
+      isRead: json['isRead'] as bool? ?? false,
+      readAtUtc: json['readAtUtc'] != null
+          ? DateTime.tryParse(json['readAtUtc'].toString())
+          : null,
+      createdAtUtc: DateTime.parse(json['createdAtUtc'].toString()),
+      expiresAtUtc: json['expiresAtUtc'] != null
+          ? DateTime.tryParse(json['expiresAtUtc'].toString())
+          : null,
+      propertyInquiryId: json['propertyInquiryId']?.toString(),
+      deliveryStatus: json['deliveryStatus']?.toString(),
     );
   }
-
-  Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-    'title': title,
-    'body': body,
-    'created_at': createdAt.toIso8601String(),
-    'is_read': isRead,
-    'property_id': propertyId,
-    'conversation_id': conversationId,
-  };
 }
