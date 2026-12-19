@@ -1,40 +1,40 @@
-import 'favorite_category_model.dart';
 import 'favorite_model.dart';
 
 class FavoritesResponseModel {
-  final List<FavoriteCategoryModel> categories;
-  final List<FavoriteModel> favorites;
+  final List<FavoriteModel> items;
   final int page;
-  final int limit;
-  final int total;
+  final int pageSize;
+  final int totalCount;
+  final int totalPages;
 
   const FavoritesResponseModel({
-    required this.categories,
-    required this.favorites,
+    required this.items,
     required this.page,
-    required this.limit,
-    required this.total,
+    required this.pageSize,
+    required this.totalCount,
+    required this.totalPages,
   });
 
   factory FavoritesResponseModel.fromJson(Map<String, dynamic> json) {
     return FavoritesResponseModel(
-      categories: (json['categories'] as List)
-          .map((e) => FavoriteCategoryModel.fromJson(e))
+      items: (json['items'] as List<dynamic>? ?? [])
+          .map(
+            (item) =>
+                FavoriteModel.fromJson(Map<String, dynamic>.from(item as Map)),
+          )
           .toList(),
-      favorites: (json['favorites'] as List)
-          .map((e) => FavoriteModel.fromJson(e))
-          .toList(),
-      page: json['page'],
-      limit: json['limit'],
-      total: json['total'],
+      page: (json['page'] as num?)?.toInt() ?? 1,
+      pageSize: (json['pageSize'] as num?)?.toInt() ?? 20,
+      totalCount: (json['totalCount'] as num?)?.toInt() ?? 0,
+      totalPages: (json['totalPages'] as num?)?.toInt() ?? 0,
     );
   }
 
   Map<String, dynamic> toJson() => {
-    'categories': categories.map((e) => e.toJson()).toList(),
-    'favorites': favorites.map((e) => e.toJson()).toList(),
+    'items': items.map((item) => item.toJson()).toList(),
     'page': page,
-    'limit': limit,
-    'total': total,
+    'pageSize': pageSize,
+    'totalCount': totalCount,
+    'totalPages': totalPages,
   };
 }

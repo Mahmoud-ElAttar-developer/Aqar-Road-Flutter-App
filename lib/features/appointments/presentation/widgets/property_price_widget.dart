@@ -5,7 +5,7 @@ import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 
 class PropertyPriceWidget extends StatelessWidget {
-  final int price;
+  final double price;
 
   const new({super.key, required this.price});
 

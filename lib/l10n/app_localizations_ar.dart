@@ -280,6 +280,91 @@ class AppLocalizationsAr extends AppLocalizations {
   String get roleNotAllowed => 'نوع الحساب المحدد غير متاح للتسجيل';
 
   @override
+  String get statusCancelled => 'ملغي';
+
+  @override
+  String get statusRejected => 'مرفوض';
+
+  @override
+  String get statusNoShow => 'لم يحضر';
+
+  @override
+  String get methodInPerson => 'لقاء شخصي';
+
+  @override
+  String get methodVideoCall => 'مكالمة فيديو';
+
+  @override
+  String get appointmentDateLabel => 'التاريخ';
+
+  @override
+  String get appointmentTimeLabel => 'الوقت';
+
+  @override
+  String get appointmentMethodLabel => 'طريقة اللقاء';
+
+  @override
+  String get cancelAppointment => 'إلغاء الموعد';
+
+  @override
+  String get cancelAppointmentQuestion => 'هل تريد إلغاء هذا الموعد؟';
+
+  @override
+  String get cancelAppointmentWarning => 'لن تتمكن من التراجع عن هذا الإجراء.';
+
+  @override
+  String get keepAppointment => 'الإبقاء على الموعد';
+
+  @override
+  String get rescheduleAppointment => 'إعادة جدولة الموعد';
+
+  @override
+  String get chooseNewAppointmentTime => 'اختر التاريخ والوقت الجديدين';
+
+  @override
+  String get confirmNewTime => 'تأكيد الموعد الجديد';
+
+  @override
+  String get rejectAppointment => 'رفض الموعد';
+
+  @override
+  String get rejectAppointmentQuestion => 'هل تريد رفض هذا الموعد؟';
+
+  @override
+  String get markAppointmentCompleted => 'تم إتمام الموعد';
+
+  @override
+  String get markAppointmentNoShow => 'لم يحضر العميل';
+
+  @override
+  String get markNoShowQuestion => 'هل تريد تسجيل أن العميل لم يحضر؟';
+
+  @override
+  String get appointmentCancelledMessage => 'تم إلغاء الموعد';
+
+  @override
+  String get appointmentRescheduledMessage => 'تمت إعادة جدولة الموعد';
+
+  @override
+  String get appointmentUpdatedMessage => 'تم تحديث حالة الموعد';
+
+  @override
+  String get actionFailed => 'تعذر تنفيذ الإجراء';
+
+  @override
+  String get noPermissionForAction => 'ليس لديك صلاحية لتنفيذ هذا الإجراء';
+
+  @override
+  String get appointmentNotFound => 'لم يتم العثور على الموعد';
+
+  @override
+  String get appointmentStateConflict =>
+      'لا يمكن تنفيذ هذا الإجراء في الوقت أو الحالة الحالية للموعد';
+
+  @override
+  String get associatedEstate => 'العقار المرتبط';
+
+  @override
   String get ok => 'حسنًا';
 
   @override

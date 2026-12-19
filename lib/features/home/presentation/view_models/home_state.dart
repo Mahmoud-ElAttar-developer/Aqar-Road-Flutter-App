@@ -11,6 +11,14 @@ class HomeState {
   final String selectedCategoryId;
   final String? errorMessage;
 
+  // Pagination
+  final int currentPage;
+  final int totalPages;
+  final bool isLoadingMore;
+
+  // Number of properties currently visible in the horizontal list.
+  final int visiblePropertiesCount;
+
   const HomeState({
     this.status = HomeStatus.initial,
     this.allProperties = const [],
@@ -18,9 +26,18 @@ class HomeState {
     this.categories = const [],
     this.selectedCategoryId = PropertyCategoryModel.allId,
     this.errorMessage,
+    this.currentPage = 0,
+    this.totalPages = 1,
+    this.isLoadingMore = false,
+    this.visiblePropertiesCount = 4,
   });
 
   bool get isLoading => status == HomeStatus.loading;
+
+  bool get hasMorePages => currentPage < totalPages;
+
+  bool get hasMoreVisibleProperties =>
+      visiblePropertiesCount < filteredProperties.length;
 
   PropertyCategoryModel? get selectedCategory {
     for (final category in categories) {
@@ -39,6 +56,10 @@ class HomeState {
     String? selectedCategoryId,
     String? errorMessage,
     bool clearErrorMessage = false,
+    int? currentPage,
+    int? totalPages,
+    bool? isLoadingMore,
+    int? visiblePropertiesCount,
   }) {
     return HomeState(
       status: status ?? this.status,
@@ -49,6 +70,11 @@ class HomeState {
       errorMessage: clearErrorMessage
           ? null
           : (errorMessage ?? this.errorMessage),
+      currentPage: currentPage ?? this.currentPage,
+      totalPages: totalPages ?? this.totalPages,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      visiblePropertiesCount:
+          visiblePropertiesCount ?? this.visiblePropertiesCount,
     );
   }
 }

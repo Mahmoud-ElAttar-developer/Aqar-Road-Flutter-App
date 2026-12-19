@@ -3,12 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
-import 'package:real_estate_app/core/widgets/custom_empty_state.dart';
-import 'package:real_estate_app/core/widgets/custom_error_state.dart';
-import 'package:real_estate_app/core/widgets/custom_loading_indicator.dart';
-import 'package:real_estate_app/features/favorites/data/models/favorite_model.dart';
+import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_cubit.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_state.dart';
 import 'package:real_estate_app/features/home/data/models/property_card_model.dart';
@@ -16,7 +14,12 @@ import 'package:real_estate_app/features/home/data/models/property_category_mode
 import 'package:real_estate_app/features/home/presentation/view_models/home_cubit.dart';
 import 'package:real_estate_app/features/home/presentation/view_models/home_state.dart';
 import 'package:real_estate_app/features/home/presentation/views/category_properties_view.dart';
+import 'package:real_estate_app/core/widgets/custom_empty_state.dart';
+import 'package:real_estate_app/core/widgets/custom_error_state.dart';
+import 'package:real_estate_app/core/widgets/custom_loading_indicator.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
+
+import 'package:real_estate_app/features/property/presentation/views/property_details_view.dart';
 
 class FeaturedSection extends StatelessWidget {
   const FeaturedSection({super.key});
@@ -32,13 +35,14 @@ class FeaturedSection extends StatelessWidget {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
         final selectedCategory = state.selectedCategory;
+
         final sectionTitle =
             (selectedCategory == null || selectedCategory.isAll)
-                ? loc.featuredProperties
-                : selectedCategory.localizedLabel(
-                    isArabic: isArabic,
-                    allLabel: loc.allProperties,
-                  );
+            ? loc.featuredProperties
+            : selectedCategory.localizedLabel(
+                isArabic: isArabic,
+                allLabel: loc.allProperties,
+              );
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -125,23 +129,52 @@ class FeaturedSection extends StatelessWidget {
       );
     }
 
+    final visibleCount = state.visiblePropertiesCount.clamp(
+      0,
+      state.filteredProperties.length,
+    );
+
+    final itemCount = visibleCount + (state.isLoadingMore ? 1 : 0);
+
     return SizedBox(
       height: 236.h,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        itemCount: state.filteredProperties.length,
-        separatorBuilder: (_, _) => SizedBox(width: 10.w),
-        itemBuilder: (context, index) {
-          return PropertyCard(property: state.filteredProperties[index]);
+      child: NotificationListener<ScrollNotification>(
+        onNotification: (notification) {
+          if (notification.metrics.axis == Axis.horizontal &&
+              notification.metrics.extentAfter < 250) {
+            context.read<HomeCubit>().loadMoreProperties();
+          }
+
+          return false;
         },
+
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          itemCount: itemCount,
+          separatorBuilder: (_, _) => SizedBox(width: 10.w),
+          itemBuilder: (context, index) {
+            if (index >= visibleCount) {
+              return SizedBox(
+                width: 60.w,
+                child: const Center(
+                  child: CircularProgressIndicator(color: AppColors.normalGold),
+                ),
+              );
+            }
+
+            return PropertyCard(property: state.filteredProperties[index]);
+          },
+        ),
       ),
     );
   }
 
   void _openCategoryProperties(BuildContext context) {
     final homeCubit = context.read<HomeCubit>();
+
     FavoritesCubit? favoritesCubit;
+
     try {
       favoritesCubit = context.read<FavoritesCubit>();
     } catch (_) {
@@ -155,9 +188,11 @@ class FeaturedSection extends StatelessWidget {
             value: homeCubit,
             child: const CategoryPropertiesView(),
           );
+
           if (favoritesCubit != null) {
             return BlocProvider.value(value: favoritesCubit, child: view);
           }
+
           return view;
         },
       ),
@@ -170,40 +205,41 @@ class PropertyCard extends StatelessWidget {
   final double? width;
   final double? imageHeight;
 
+  // Optional fields used by the Favorites screen.
+  final DateTime? savedAt;
+  final String? bedroomsLabel;
+  final String? bathroomsLabel;
+
   const PropertyCard({
     super.key,
     required this.property,
     this.width,
     this.imageHeight,
+    this.savedAt,
+    this.bedroomsLabel,
+    this.bathroomsLabel,
   });
-
-  FavoriteModel _toFavoriteModel() {
-    return FavoriteModel(
-      id: property.id,
-      title: property.title,
-      location: property.locationLabel,
-      price: property.price,
-      currency: property.currency,
-      areaSqm: property.areaSqm,
-      bedrooms: property.bedrooms,
-      bathrooms: property.bathrooms,
-      images: property.imageUrl.isNotEmpty ? [property.imageUrl] : const [],
-      isVerified: true,
-      savedAt: DateTime.now(),
-    );
-  }
 
   Future<void> _toggleFavorite(
     BuildContext context,
     FavoritesCubit? cubit,
     bool isFavorite,
   ) async {
+    final isLoggedIn = getIt<AuthRepository>().isLoggedIn();
+
+    if (!isLoggedIn) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please login to manage your favorites')),
+      );
+      return;
+    }
+
     if (cubit == null) return;
 
     if (isFavorite) {
       await cubit.removeFavorite(property.id);
     } else {
-      await cubit.addFavorite(_toFavoriteModel());
+      await cubit.addFavorite(property.id);
     }
   }
 
@@ -234,17 +270,22 @@ class PropertyCard extends StatelessWidget {
   }
 
   String _formattedPrice(bool isArabic) {
-    final formattedNumber = intl.NumberFormat('#,##0', 'en').format(
-      property.price,
-    );
+    final formattedNumber = intl.NumberFormat(
+      '#,##0',
+      'en',
+    ).format(property.price);
+
     final base = '$formattedNumber ${property.currency}';
     final period = property.rentPeriod?.trim();
+
     if (period != null && period.isNotEmpty) {
       final periodLabel = period.toLowerCase() == 'monthly'
           ? (isArabic ? 'شهرياً' : 'mo')
           : period;
+
       return '$base / $periodLabel';
     }
+
     return base;
   }
 
@@ -266,9 +307,7 @@ class PropertyCard extends StatelessWidget {
 
     return BlocBuilder<FavoritesCubit, FavoritesState>(
       builder: (context, state) {
-        final isFavorite =
-            state.favorites.any((favorite) => favorite.id == property.id) ||
-            property.isFavorited;
+        final isFavorite = state.isFavorite(property.id);
 
         return _buildCard(
           context: context,
@@ -292,8 +331,23 @@ class PropertyCard extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(property.title)),
+        final detailsView = PropertyDetailsView(
+          propertyId: property.id.toString(),
+        );
+
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) {
+              if (favoritesCubit == null) {
+                return detailsView;
+              }
+
+              return BlocProvider.value(
+                value: favoritesCubit,
+                child: detailsView,
+              );
+            },
+          ),
         );
       },
       child: Container(
@@ -325,7 +379,6 @@ class PropertyCard extends StatelessWidget {
                   else
                     _buildImagePlaceholder(),
 
-                  // Purpose & Type Badge
                   PositionedDirectional(
                     top: 8.h,
                     start: 8.w,
@@ -351,7 +404,6 @@ class PropertyCard extends StatelessWidget {
                     ),
                   ),
 
-                  // Favorite Icon
                   PositionedDirectional(
                     top: 7.h,
                     end: 7.w,
@@ -369,9 +421,7 @@ class PropertyCard extends StatelessWidget {
                           width: 32.w,
                           height: 32.h,
                           child: Icon(
-                            isFavorite
-                                ? Icons.favorite
-                                : Icons.favorite_border,
+                            isFavorite ? Icons.favorite : Icons.favorite_border,
                             color: isFavorite
                                 ? const Color(0xFFC51C20)
                                 : Colors.grey.shade600,
@@ -444,12 +494,12 @@ class PropertyCard extends StatelessWidget {
                       children: [
                         PropertyFeature(
                           icon: Icons.bathtub_outlined,
-                          text: '${property.bathrooms}',
+                          text: bathroomsLabel ?? '${property.bathrooms}',
                         ),
                         SizedBox(width: 8.w),
                         PropertyFeature(
                           icon: Icons.bed_outlined,
-                          text: '${property.bedrooms}',
+                          text: bedroomsLabel ?? '${property.bedrooms}',
                         ),
                         SizedBox(width: 8.w),
                         PropertyFeature(
@@ -460,6 +510,18 @@ class PropertyCard extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (savedAt != null) ...[
+                    SizedBox(height: 8.h),
+                    Text(
+                      '${isArabic ? 'تاريخ الإضافة للمفضلة' : 'Saved on'}: '
+                      '${intl.DateFormat('dd/MM/yyyy').format(savedAt!)}',
+                      style: TextStyle(
+                        color: Colors.grey.shade600,
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
