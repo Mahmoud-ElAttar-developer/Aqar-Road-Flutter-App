@@ -8,8 +8,6 @@ extension PropertyPurposeLabel on PropertyPurpose {
         return 'للبيع';
       case PropertyPurpose.rent:
         return 'للايجار';
-      case PropertyPurpose.dailyRent:
-        return 'للايجار اليومي';
       case PropertyPurpose.shared:
         return 'للمشاركة';
       case PropertyPurpose.unknown:

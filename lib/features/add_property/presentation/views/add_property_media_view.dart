@@ -5,7 +5,11 @@ import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/core/widgets/custom_text_field.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
-import 'package:real_estate_app/features/add_property/presentation/view_models/add_property_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/basic_info/basic_info_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_details/property_details_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_media/property_media_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_pricing/property_pricing_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/add_property/add_property_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/views/add_property_pricing_view.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/add_property_header.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/add_property_nav_buttons.dart';
@@ -29,7 +33,7 @@ class _AddPropertyMediaViewState extends State<AddPropertyMediaView> {
   void initState() {
     super.initState();
     _videoUrlController = TextEditingController(
-      text: context.read<AddPropertyCubit>().state.videoUrl,
+      text: context.read<PropertyMediaCubit>().state.videoUrl,
     );
   }
 
@@ -45,20 +49,14 @@ class _AddPropertyMediaViewState extends State<AddPropertyMediaView> {
     final uri = Uri.tryParse(value.trim());
     final bool isValid =
         uri != null &&
-        uri.hasScheme &&
         (uri.scheme == 'http' || uri.scheme == 'https') &&
         uri.host.isNotEmpty;
 
     return isValid ? null : 'يرجى إدخال رابط فيديو صحيح';
   }
 
-  void _onPrevious() {
-    context.read<AddPropertyCubit>().saveVideoUrl(_videoUrlController.text);
-    Navigator.pop(context);
-  }
-
   void _onNext() {
-    final cubit = context.read<AddPropertyCubit>();
+    final cubit = context.read<PropertyMediaCubit>();
     final bool hasEnoughImages = cubit.state.hasMinImages;
     final bool isFormValid = _formKey.currentState!.validate();
 
@@ -67,13 +65,17 @@ class _AddPropertyMediaViewState extends State<AddPropertyMediaView> {
     }
     if (!hasEnoughImages || !isFormValid) return;
 
-    cubit.saveVideoUrl(_videoUrlController.text);
-
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => BlocProvider.value(
-          value: cubit,
+        builder: (_) => MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: context.read<BasicInfoCubit>()),
+            BlocProvider.value(value: context.read<PropertyDetailsCubit>()),
+            BlocProvider.value(value: context.read<PropertyMediaCubit>()),
+            BlocProvider.value(value: context.read<PropertyPricingCubit>()),
+            BlocProvider.value(value: context.read<AddPropertyCubit>()),
+          ],
           child: const AddPropertyPricingView(),
         ),
       ),
@@ -112,7 +114,7 @@ class _AddPropertyMediaViewState extends State<AddPropertyMediaView> {
             ),
             SizedBox(height: AppSpacing.v16),
             ImagesDropzone(
-              onPickImages: context.read<AddPropertyCubit>().pickImages,
+              onPickImages: context.read<PropertyMediaCubit>().pickImages,
             ),
             SizedBox(height: AppSpacing.v24),
             MediaUploadSection(showMinImagesError: _showMinImagesError),
@@ -121,6 +123,7 @@ class _AddPropertyMediaViewState extends State<AddPropertyMediaView> {
               key: _formKey,
               child: CustomTextField(
                 controller: _videoUrlController,
+                onChanged: context.read<PropertyMediaCubit>().saveVideoUrl,
                 label: 'رابط فيديو (اختياري)',
                 hint: 'https://www.youtube.com/watch?v=...',
                 fillColor: AppColors.lightGoldHover,
@@ -129,7 +132,10 @@ class _AddPropertyMediaViewState extends State<AddPropertyMediaView> {
               ),
             ),
             SizedBox(height: AppSpacing.v32),
-            AddPropertyNavButtons(onNext: _onNext, onPrevious: _onPrevious),
+            AddPropertyNavButtons(
+              onNext: _onNext,
+              onPrevious: () => Navigator.pop(context),
+            ),
           ],
         ),
       ),

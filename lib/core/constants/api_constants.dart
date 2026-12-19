@@ -1,7 +1,9 @@
+
 class ApiConstants {
   ApiConstants._();
 
-  static const String baseUrl = 'https://afaqrealestate-api.runasp.net';
+  static const String baseUrl =
+      'https://afaqrealestate-api.runasp.net';
 
   // Authentication Endpoints
   static const String loginEndpoint = '/api/Auth/login';
@@ -16,6 +18,8 @@ class ApiConstants {
       '/api/Notifications/unread-count';
   // Properties Endpoints
   static const String propertiesEndpoint = '/api/Properties';
+  static const String activePropertyTypesEndpoint =
+      '/api/PropertyTypes/active';
 
   // Appointments Endpoints
   static const String getAppointments = '/api/appointments';

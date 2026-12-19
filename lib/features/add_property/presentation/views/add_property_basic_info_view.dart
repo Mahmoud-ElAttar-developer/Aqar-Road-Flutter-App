@@ -1,23 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
-import 'package:real_estate_app/features/add_property/presentation/view_models/add_property_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/basic_info/basic_info_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_details/property_details_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_media/property_media_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_pricing/property_pricing_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/add_property/add_property_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/views/add_property_details_view.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/add_property_header.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/add_property_nav_buttons.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/basic_info_form.dart';
+import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
 
 class AddPropertyBasicInfoView extends StatelessWidget {
   const AddPropertyBasicInfoView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      // TODO(api): loadOptions will become async when the API is connected.
-      create: (_) => AddPropertyCubit()..loadOptions(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => getIt<BasicInfoCubit>()..loadOptions()),
+        BlocProvider(create: (_) => getIt<PropertyDetailsCubit>()),
+        BlocProvider(create: (_) => getIt<PropertyMediaCubit>()),
+        BlocProvider(create: (_) => getIt<PropertyPricingCubit>()),
+        BlocProvider(create: (_) => getIt<AddPropertyCubit>()),
+      ],
       child: const _BasicInfoScreen(),
     );
   }
@@ -34,15 +45,13 @@ class _BasicInfoScreenState extends State<_BasicInfoScreen> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _titleController;
 
-  // Becomes true after the first "next" tap with missing selections.
   bool _showSelectionErrors = false;
 
   @override
   void initState() {
     super.initState();
-    // Fill the field from the state (useful when coming back from step 2).
     _titleController = TextEditingController(
-      text: context.read<AddPropertyCubit>().state.title,
+      text: context.read<BasicInfoCubit>().state.title,
     );
   }
 
@@ -53,23 +62,35 @@ class _BasicInfoScreenState extends State<_BasicInfoScreen> {
   }
 
   void _onNext() {
-    final cubit = context.read<AddPropertyCubit>();
+    final cubit = context.read<BasicInfoCubit>();
 
     final bool isFormValid = _formKey.currentState!.validate();
+
     final bool hasSelections =
-        cubit.state.propertyType != null && cubit.state.purpose != null;
+        cubit.state.propertyType != null &&
+        cubit.state.purpose != null &&
+        (cubit.state.purpose != PropertyPurpose.rent ||
+            cubit.state.rentPeriod != null);
 
     if (!hasSelections) {
       setState(() => _showSelectionErrors = true);
     }
+
     if (!isFormValid || !hasSelections) return;
 
     cubit.saveBasicInfo(title: _titleController.text);
-Navigator.push(
+
+    Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => BlocProvider.value(
-          value: cubit,
+        builder: (_) => MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: context.read<BasicInfoCubit>()),
+            BlocProvider.value(value: context.read<PropertyDetailsCubit>()),
+            BlocProvider.value(value: context.read<PropertyMediaCubit>()),
+            BlocProvider.value(value: context.read<PropertyPricingCubit>()),
+            BlocProvider.value(value: context.read<AddPropertyCubit>()),
+          ],
           child: const AddPropertyDetailsView(),
         ),
       ),
@@ -103,7 +124,6 @@ Navigator.push(
 
             SizedBox(height: AppSpacing.v32),
 
-            // First page: only the "next" button.
             AddPropertyNavButtons(onNext: _onNext),
           ],
         ),

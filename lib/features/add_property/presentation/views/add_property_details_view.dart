@@ -4,16 +4,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
-import 'package:real_estate_app/features/add_property/presentation/view_models/add_property_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/basic_info/basic_info_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_details/property_details_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_media/property_media_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_pricing/property_pricing_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/add_property/add_property_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/views/add_property_media_view.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/add_property_header.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/add_property_nav_buttons.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/details_form.dart';
 
-/// Step 2 of the add property flow (details).
-///
-/// It does not create the cubit: it receives the one created by step 1
-/// through BlocProvider.value.
 class AddPropertyDetailsView extends StatefulWidget {
   const AddPropertyDetailsView({super.key});
 
@@ -29,12 +29,15 @@ class _AddPropertyDetailsViewState extends State<AddPropertyDetailsView> {
   late final TextEditingController _bathroomsController;
   late final TextEditingController _floorController;
   late final TextEditingController _descriptionController;
+  late final TextEditingController _addressController;
+  late final TextEditingController _postalCodeController;
 
   @override
   void initState() {
     super.initState();
-    // Fill the fields from the state (useful when coming back from step 3).
-    final state = context.read<AddPropertyCubit>().state;
+
+    final state = context.read<PropertyDetailsCubit>().state;
+
     _areaController = TextEditingController(
       text: state.areaSqm?.toInt().toString() ?? '',
     );
@@ -48,6 +51,8 @@ class _AddPropertyDetailsViewState extends State<AddPropertyDetailsView> {
       text: state.floor?.toString() ?? '',
     );
     _descriptionController = TextEditingController(text: state.description);
+    _addressController = TextEditingController(text: state.propertyAddress);
+    _postalCodeController = TextEditingController(text: state.postalCode);
   }
 
   @override
@@ -57,23 +62,24 @@ class _AddPropertyDetailsViewState extends State<AddPropertyDetailsView> {
     _bathroomsController.dispose();
     _floorController.dispose();
     _descriptionController.dispose();
+    _addressController.dispose();
+    _postalCodeController.dispose();
     super.dispose();
   }
 
-  // Sends the typed values to the cubit.
   void _saveDetails() {
-    context.read<AddPropertyCubit>().saveDetails(
+    context.read<PropertyDetailsCubit>().saveDetails(
       areaSqm: double.tryParse(_areaController.text),
       bedrooms: int.tryParse(_bedroomsController.text),
       bathrooms: int.tryParse(_bathroomsController.text),
       floor: int.tryParse(_floorController.text),
       description: _descriptionController.text,
+      propertyAddress: _addressController.text,
+      postalCode: _postalCodeController.text,
     );
   }
 
   void _onPrevious() {
-    // Keep what the user typed so it is still there when they come back.
-    _saveDetails();
     Navigator.pop(context);
   }
 
@@ -82,12 +88,17 @@ class _AddPropertyDetailsViewState extends State<AddPropertyDetailsView> {
 
     _saveDetails();
 
-    final cubit = context.read<AddPropertyCubit>();
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => BlocProvider.value(
-          value: cubit,
+        builder: (_) => MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: context.read<BasicInfoCubit>()),
+            BlocProvider.value(value: context.read<PropertyDetailsCubit>()),
+            BlocProvider.value(value: context.read<PropertyMediaCubit>()),
+            BlocProvider.value(value: context.read<PropertyPricingCubit>()),
+            BlocProvider.value(value: context.read<AddPropertyCubit>()),
+          ],
           child: const AddPropertyMediaView(),
         ),
       ),
@@ -96,37 +107,39 @@ class _AddPropertyDetailsViewState extends State<AddPropertyDetailsView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.lightGold,
-      // No back arrow: the user goes back with the "previous" button.
-      appBar: const CustomAppBar(title: 'اضف عقار' , showBackButton: true,),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
-          horizontal: AppSpacing.s16,
-          vertical: AppSpacing.v16,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const AddPropertyHeader(currentStep: 1),
-
-            SizedBox(height: AppSpacing.v24),
-
-            Form(
-              key: _formKey,
-              child: DetailsForm(
-                areaController: _areaController,
-                bedroomsController: _bedroomsController,
-                bathroomsController: _bathroomsController,
-                floorController: _floorController,
-                descriptionController: _descriptionController,
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) _saveDetails();
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.lightGold,
+        appBar: const CustomAppBar(title: 'اضف عقار', showBackButton: true),
+        body: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacing.s16,
+            vertical: AppSpacing.v16,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const AddPropertyHeader(currentStep: 1),
+              SizedBox(height: AppSpacing.v24),
+              Form(
+                key: _formKey,
+                child: DetailsForm(
+                  areaController: _areaController,
+                  bedroomsController: _bedroomsController,
+                  bathroomsController: _bathroomsController,
+                  floorController: _floorController,
+                  descriptionController: _descriptionController,
+                  addressController: _addressController,
+                  postalCodeController: _postalCodeController,
+                ),
               ),
-            ),
-
-            SizedBox(height: AppSpacing.v32),
-
-            AddPropertyNavButtons(onNext: _onNext, onPrevious: _onPrevious),
-          ],
+              SizedBox(height: AppSpacing.v32),
+              AddPropertyNavButtons(onNext: _onNext, onPrevious: _onPrevious),
+            ],
+          ),
         ),
       ),
     );

@@ -1,4 +1,13 @@
 import 'package:get_it/get_it.dart';
+import 'package:real_estate_app/features/add_property/data/datasources/add_property_remote_data_source.dart';
+import 'package:real_estate_app/features/add_property/data/repositories/add_property_repository.dart';
+import 'package:real_estate_app/features/add_property/data/repositories/add_property_repository_impl.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/basic_info/basic_info_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_details/property_details_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_media/property_media_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_pricing/property_pricing_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/add_property/add_property_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_location/property_location_cubit.dart';
 import 'package:real_estate_app/features/appointments/data/datasources/appointment_remote_data_source.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_model.dart';
 import 'package:real_estate_app/features/appointments/data/repositories/appointment_repository.dart';
@@ -173,55 +182,25 @@ Future<void> setupDependencies() async {
     () => HomeCubit(homeRepository: getIt<HomeRepository>()),
   );
 
-  // Property Details
-  getIt.registerLazySingleton<PropertyRemoteDataSource>(
-        () => PropertyRemoteDataSource(getIt<DioClient>()),
+  // Add Property
+  getIt.registerLazySingleton<AddPropertyRemoteDataSource>(
+    () => AddPropertyRemoteDataSource(getIt<DioClient>()),
   );
 
-  getIt.registerLazySingleton<PropertyRepository>(
-        () => PropertyRepository(
-      remoteDataSource: getIt<PropertyRemoteDataSource>(),
-    ),
+  getIt.registerLazySingleton<AddPropertyRepository>(
+    () => AddPropertyRepositoryImpl(getIt<AddPropertyRemoteDataSource>()),
   );
-
-  getIt.registerFactory<PropertyDetailsCubit>(
-        () => PropertyDetailsCubit(propertyRepository: getIt<PropertyRepository>()),
+  // Each add-property flow owns its form cubits.
+  getIt.registerFactory<BasicInfoCubit>(
+    () => BasicInfoCubit(repository: getIt<AddPropertyRepository>()),
   );
-
-  // Notifications
-  getIt.registerLazySingleton<NotificationsRemoteDataSource>(
-    () => NotificationsRemoteDataSource(getIt<DioClient>()),
+  getIt.registerFactory<PropertyDetailsCubit>(PropertyDetailsCubit.new);
+  getIt.registerFactory<PropertyLocationCubit>(PropertyLocationCubit.new);
+  getIt.registerFactory<PropertyMediaCubit>(
+    () => PropertyMediaCubit(repository: getIt<AddPropertyRepository>()),
   );
-
-  getIt.registerLazySingleton<NotificationsRepository>(
-    () => NotificationsRepository(getIt<NotificationsRemoteDataSource>()),
+  getIt.registerFactory<PropertyPricingCubit>(PropertyPricingCubit.new);
+  getIt.registerFactory<AddPropertyCubit>(
+    () => AddPropertyCubit(repository: getIt<AddPropertyRepository>()),
   );
-
-  getIt.registerFactory<NotificationsCubit>(
-    () => NotificationsCubit(getIt<NotificationsRepository>()),
-  );
-
-  // Appointments
-  getIt.registerLazySingleton<AppointmentRemoteDataSource>(
-    () => AppointmentRemoteDataSource(dio: getIt<DioClient>()),
-  );
-
-  getIt.registerLazySingleton<AppointmentRepository>(
-    () => AppointmentRepository(
-      remoteDataSource: getIt<AppointmentRemoteDataSource>(),
-    ),
-  );
-
-  getIt.registerFactory<AppointmentCubit>(
-    () => AppointmentCubit(repository: getIt<AppointmentRepository>()),
-  );
-  getIt.registerFactoryParam<AppointmentDetailsCubit, AppointmentModel, void>(
-        (appointment, _) => AppointmentDetailsCubit(
-      repository: getIt<AppointmentRepository>(),
-      profileRepository: getIt<ProfileRepository>(),
-      appointment: appointment,
-    ),
-  );
-
-
 }
