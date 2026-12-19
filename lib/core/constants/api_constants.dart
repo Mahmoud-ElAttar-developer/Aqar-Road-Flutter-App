@@ -20,4 +20,11 @@ class ApiConstants {
   // Appointments Endpoints
   static const String getAppointments = '/api/appointments';
   static String getAppoProp(String propId) => '/api/Properties/$propId';
+  static String getAppointment(String appointmentId) =>
+      '/api/appointments/$appointmentId';
+  // Actions on an appointment (reschedule, cancel, status).
+  static String inquiryAppointment(
+      String inquiryId,
+      String appointmentId,
+      ) => '/api/inquiries/$inquiryId/appointments/$appointmentId';
 }

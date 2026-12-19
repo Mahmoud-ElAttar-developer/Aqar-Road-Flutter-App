@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:real_estate_app/features/appointments/data/datasources/appointment_remote_data_source.dart';
+import 'package:real_estate_app/features/appointments/data/models/appointment_model.dart';
 import 'package:real_estate_app/features/appointments/data/repositories/appointment_repository.dart';
 import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_cubit.dart';
 import 'package:real_estate_app/features/notifications/data/datasources/notifications_remote_data_source.dart';
@@ -10,6 +11,7 @@ import 'package:real_estate_app/features/property/data/repositories/property_rep
 import 'package:real_estate_app/features/property/presentation/view_models/property_details_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/appointments/presentation/view_models/appointment_details_cubit.dart';
 import '../../features/favorites/data/datasources/favorites_remote_data_source.dart';
 
 import 'package:real_estate_app/core/constants/api_constants.dart';
@@ -209,6 +211,13 @@ Future<void> setupDependencies() async {
 
   getIt.registerFactory<AppointmentCubit>(
     () => AppointmentCubit(repository: getIt<AppointmentRepository>()),
+  );
+  getIt.registerFactoryParam<AppointmentDetailsCubit, AppointmentModel, void>(
+        (appointment, _) => AppointmentDetailsCubit(
+      repository: getIt<AppointmentRepository>(),
+      profileRepository: getIt<ProfileRepository>(),
+      appointment: appointment,
+    ),
   );
 
 

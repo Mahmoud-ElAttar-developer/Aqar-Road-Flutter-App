@@ -1,7 +1,10 @@
+import 'package:dio/dio.dart';
 import 'package:real_estate_app/core/constants/api_constants.dart';
 import 'package:real_estate_app/core/network/dio_client.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_model.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_property_model.dart';
+import 'package:real_estate_app/features/appointments/data/models/change_appointment_status_request_model.dart';
+import 'package:real_estate_app/features/appointments/data/models/reschedule_appointment_request_model.dart';
 
 class AppointmentRemoteDataSource {
   final DioClient dio;
@@ -41,5 +44,62 @@ class AppointmentRemoteDataSource {
         'Invalid appointment property response format',
       );
     }
+  }
+  Future<AppointmentModel> getAppointment(String appointmentId) async {
+    final response = await dio.get(ApiConstants.getAppointment(appointmentId));
+
+    return AppointmentModel.fromJson(response.data as Map<String, dynamic>);
+  }
+
+  Future<AppointmentModel> rescheduleAppointment({
+    required String inquiryId,
+    required String appointmentId,
+    required RescheduleAppointmentRequestModel request,
+  }) async {
+    final response = await dio.patch(
+      '${ApiConstants.inquiryAppointment(inquiryId, appointmentId)}/reschedule',
+      data: request.toJson(),
+    );
+
+    return _parseOrReload(response, appointmentId);
+  }
+
+  Future<AppointmentModel> cancelAppointment({
+    required String inquiryId,
+    required String appointmentId,
+  }) async {
+    final response = await dio.patch(
+      '${ApiConstants.inquiryAppointment(inquiryId, appointmentId)}/cancel',
+    );
+
+    return _parseOrReload(response, appointmentId);
+  }
+
+  Future<AppointmentModel> changeStatus({
+    required String inquiryId,
+    required String appointmentId,
+    required ChangeAppointmentStatusRequestModel request,
+  }) async {
+    final response = await dio.patch(
+      '${ApiConstants.inquiryAppointment(inquiryId, appointmentId)}/status',
+      data: request.toJson(),
+    );
+
+    return _parseOrReload(response, appointmentId);
+  }
+
+  // The spec does not describe the body of every PATCH response. When the
+  // server returns the appointment we use it, otherwise we load it again.
+  Future<AppointmentModel> _parseOrReload(
+      Response response,
+      String appointmentId,
+      ) async {
+    final data = response.data;
+
+    if (data is Map<String, dynamic> && data['id'] != null) {
+      return AppointmentModel.fromJson(data);
+    }
+
+    return getAppointment(appointmentId);
   }
 }
