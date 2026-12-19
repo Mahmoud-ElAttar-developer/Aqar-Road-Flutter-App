@@ -27,6 +27,42 @@ class AddNewAppointmentView extends StatefulWidget {
 class _AddNewAppointmentViewState extends State<AddNewAppointmentView> {
   AppointmentPropertyListModel? selectedProperty;
   String appointmentType = 'InPerson';
+  DateTime? selectedDate;
+  TimeOfDay selectedTime = const TimeOfDay(hour: 9, minute: 0);
+  GlobalKey<FormState> formState = GlobalKey<FormState>();
+  TextEditingController name = TextEditingController();
+  TextEditingController email = TextEditingController();
+  TextEditingController phone = TextEditingController();
+  TextEditingController message = TextEditingController();
+  TextEditingController notes = TextEditingController();
+
+  DateTime getScheduledDateTime() {
+    final date = selectedDate!;
+
+    final scheduledDateTime = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      selectedTime.hour,
+      selectedTime.minute,
+    );
+
+    return scheduledDateTime.toUtc().add(const Duration(hours: 2));
+  }
+
+  DateTime getEndsAtDateTime() {
+    return getScheduledDateTime().add(const Duration(hours: 1));
+  }
+
+  @override
+  void dispose() {
+    name.dispose();
+    email.dispose();
+    phone.dispose();
+    message.dispose();
+    notes.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -98,21 +134,172 @@ class _AddNewAppointmentViewState extends State<AddNewAppointmentView> {
                     Center(
                       child: CalendarWidget(
                         onDateSelected: (date) {
-                          debugPrint('Selected date: $date');
+                          setState(() {
+                            selectedDate = date;
+                          });
                         },
                       ),
                     ),
                     SizedBox(height: AppSpacing.s32),
-                    TimeSelectionWidget(),
-                    SizedBox(height: AppSpacing.s32),
-                    AdditionalNotesWidget(),
-                    SizedBox(height: AppSpacing.s32),
-                    CustomPrimaryButton(
-                      text: 'تأكيد الموعد',
-                      onPressed: () {},
-                      backgroundColor: AppColors.normalGold,
-                      textColor: AppColors.colorTextBtn1,
+                    TimeSelectionWidget(
+                      onChanged: (time) {
+                        selectedTime = time;
+                      },
                     ),
+                    SizedBox(height: AppSpacing.s32),
+                    Form(
+                      key: formState,
+                      child: Column(
+                        children: [
+                          AdditionalNotesWidget(
+                            controller: name,
+                            title: 'الاسم',
+                            hintText: 'أدخل الاسم هنا...',
+                            height: 46,
+                            keyboardType: TextInputType.text,
+                          ),
+                          SizedBox(height: AppSpacing.v8),
+                          AdditionalNotesWidget(
+                            controller: email,
+                            title: 'الايميل',
+                            hintText: 'أدخل الايميل هنا...',
+                            height: 46,
+                            keyboardType: TextInputType.emailAddress,
+                          ),
+                          SizedBox(height: AppSpacing.v8),
+                          AdditionalNotesWidget(
+                            controller: phone,
+                            title: 'الهاتف',
+                            hintText: 'أدخل رقم الهاتف هنا هنا...',
+                            height: 46,
+                            keyboardType: TextInputType.number,
+                          ),
+                          SizedBox(height: AppSpacing.v8),
+                          AdditionalNotesWidget(
+                            controller: message,
+                            title: 'رسالة',
+                            hintText: 'أدخل الرسالة هنا...',
+                            keyboardType: TextInputType.text,
+                          ),
+                          SizedBox(height: AppSpacing.v8),
+                          AdditionalNotesWidget(
+                            controller: notes,
+                            title: 'ملاحظات إضافية',
+                            hintText: 'أدخل أي ملاحظات خاصة بالموعد هنا...',
+                            validator: (value) => null,
+                            keyboardType: TextInputType.text,
+                          ),
+                          SizedBox(height: AppSpacing.s32),
+                          CustomPrimaryButton(
+                            isLoading:
+                                state.inquiryStatus == InquiryStatus.loading ||
+                                state.appointmentCreateStatus ==
+                                    AppointmentCreateStatus.loading,
+                            text: 'تأكيد الموعد',
+                            onPressed: () async {
+                              if (selectedProperty == null) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('من فضلك اختر العقار'),
+                                    backgroundColor: Colors.red,
+                                    behavior: SnackBarBehavior.floating,
+                                  ),
+                                );
+                                return;
+                              }
+
+                              if (selectedDate == null) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('من فضلك اختر تاريخ الموعد'),
+                                    backgroundColor: Colors.red,
+                                    behavior: SnackBarBehavior.floating,
+                                  ),
+                                );
+                                return;
+                              } else if (getScheduledDateTime().isBefore(
+                                DateTime.now().toUtc(),
+                              )) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'من فضلك اختر تاريخ ووقت في المستقبل',
+                                    ),
+                                    backgroundColor: Colors.red,
+                                    behavior: SnackBarBehavior.floating,
+                                  ),
+                                );
+                                return;
+                              }
+
+                              if (!formState.currentState!.validate()) return;
+
+                              final cubit = context.read<AppointmentCubit>();
+
+                              await cubit.createInquiry(
+                                propertyId: selectedProperty!.id,
+                                contactName: name.text,
+                                contactEmail: email.text,
+                                contactPhone: phone.text,
+                                message: message.text,
+                              );
+
+                              if (cubit.state.inquiryStatus !=
+                                  InquiryStatus.success) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      cubit.state.errorMessage ??
+                                          'فشل إنشاء الاستفسار',
+                                    ),
+                                    backgroundColor: Colors.red,
+                                    behavior: SnackBarBehavior.floating,
+                                  ),
+                                );
+                                return;
+                              }
+
+                              await cubit.createAppointment(
+                                propertyInquiryId: cubit.state.inquiry!.id,
+                                scheduledAtUtc: getScheduledDateTime(),
+                                endsAtUtc: getEndsAtDateTime(),
+                                method: appointmentType,
+                                notes: notes.text.isEmpty ? '' : notes.text,
+                              );
+
+                              if (!context.mounted) return;
+
+                              if (cubit.state.appointmentCreateStatus ==
+                                  AppointmentCreateStatus.success) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('تم إنشاء الموعد بنجاح'),
+                                    backgroundColor: Colors.green,
+                                    behavior: SnackBarBehavior.floating,
+                                  ),
+                                );
+
+                                Navigator.pop(context, true);
+                              } else {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      cubit.state.errorMessage ??
+                                          'فشل إنشاء الموعد',
+                                    ),
+                                    backgroundColor: Colors.red,
+                                    behavior: SnackBarBehavior.floating,
+                                  ),
+                                );
+                              }
+                            },
+                            backgroundColor: AppColors.normalGold,
+                            textColor: AppColors.colorTextBtn1,
+                          ),
+                        ],
+                      ),
+                    ),
+
                     SizedBox(height: AppSpacing.s32),
                     SizedBox(height: AppSpacing.s32),
                   ],

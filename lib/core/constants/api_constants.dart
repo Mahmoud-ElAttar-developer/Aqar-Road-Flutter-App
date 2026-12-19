@@ -17,4 +17,7 @@ class ApiConstants {
   // Appointments Endpoints
   static const String getAppointments = '/api/appointments';
   static String getAppoProp(String propId) => '/api/Properties/$propId';
+  static String createInquiry = '/api/PropertyInquiries';
+  static String createAppointment(String inquiryId) => '/api/inquiries/$inquiryId/appointments';
+  
 }

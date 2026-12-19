@@ -1,5 +1,7 @@
 import 'package:real_estate_app/core/constants/api_constants.dart';
 import 'package:real_estate_app/core/network/dio_client.dart';
+import 'package:real_estate_app/features/appointments/data/models/appointment_create_model.dart';
+import 'package:real_estate_app/features/appointments/data/models/appointment_inquiry_model.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_model.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_property_list_model.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_property_model.dart';
@@ -61,5 +63,51 @@ class AppointmentRemoteDataSource {
         Map<String, dynamic>.from(json as Map),
       );
     }).toList();
+  }
+
+  Future<AppointmentInquiryModel> createInquiry({
+    required String propertyId,
+    required String contactName,
+    required String contactEmail,
+    required String contactPhone,
+    required String message,
+  }) async {
+    final response = await dio.post(
+      ApiConstants.createInquiry,
+      data: {
+        'propertyId': propertyId,
+        'contactName': contactName,
+        'contactEmail': contactEmail,
+        'contactPhone': contactPhone,
+        'message': message,
+        'source': 'MobileApp',
+      },
+    );
+
+    return AppointmentInquiryModel.fromJson(
+      Map<String, dynamic>.from(response.data),
+    );
+  }
+
+  Future<AppointmentCreateModel> createAppointment({
+    required String propertyInquiryId,
+    required DateTime scheduledAtUtc,
+    required DateTime endsAtUtc,
+    required String method,
+    required String notes,
+  }) async {
+    final response = await dio.post(
+      ApiConstants.createAppointment(propertyInquiryId),
+      data: {
+        'scheduledAtUtc': scheduledAtUtc.toIso8601String(),
+        'endsAtUtc': endsAtUtc.toIso8601String(),
+        'method': method,
+        'notes': notes,
+      },
+    );
+
+    return AppointmentCreateModel.fromJson(
+      Map<String, dynamic>.from(response.data),
+    );
   }
 }

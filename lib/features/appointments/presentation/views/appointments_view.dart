@@ -157,12 +157,17 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                     ),
                     child: CustomPrimaryButton(
                       text: 'موعد جديد +',
-                      onPressed: () {
-                        Navigator.of(context).push(
+                      onPressed: () async {
+                        final result = await Navigator.push(
+                          context,
                           MaterialPageRoute(
-                            builder: (context) => AddNewAppointmentView(),
+                            builder: (context) => const AddNewAppointmentView(),
                           ),
                         );
+
+                        if (result == true && context.mounted) {
+                          context.read<AppointmentCubit>().getAppointments();
+                        }
                       },
                       backgroundColor: AppColors.normalGold,
                       textColor: const Color(0xffffffff),
