@@ -47,7 +47,7 @@ class _AddNewAppointmentViewState extends State<AddNewAppointmentView> {
       selectedTime.minute,
     );
 
-    return scheduledDateTime.toUtc().add(const Duration(hours: 2));
+    return scheduledDateTime.toUtc();
   }
 
   DateTime getEndsAtDateTime() {
