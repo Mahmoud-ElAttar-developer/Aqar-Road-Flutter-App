@@ -18,6 +18,8 @@ abstract class AddPropertyRepository {
 
   Future<List<PropertyMediaModel>> getPropertyMedia(String propertyId);
 
+  Future<String> getPropertyPublicationState(String propertyId);
+
   Future<void> updatePropertyStatus({
     required String propertyId,
     required String targetStatus,

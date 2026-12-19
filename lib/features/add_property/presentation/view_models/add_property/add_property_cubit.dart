@@ -130,7 +130,13 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
         }
       }
 
-      if (createdProperty.publicationState.trim().toLowerCase() == 'draft') {
+      final currentState = await repository.getPropertyPublicationState(
+        createdProperty.id,
+      );
+      if (isClosed) return;
+
+      final normalizedState = currentState.trim().toLowerCase();
+      if (normalizedState == 'draft') {
         await repository.updatePropertyStatus(
           propertyId: createdProperty.id,
           targetStatus: 'PendingReview',
@@ -141,6 +147,19 @@ class AddPropertyCubit extends Cubit<AddPropertyState> {
         createdProperty = createdProperty.copyWith(
           publicationState: 'PendingReview',
         );
+      } else if (normalizedState == 'pendingreview') {
+        createdProperty = createdProperty.copyWith(
+          publicationState: currentState.trim(),
+        );
+      } else {
+        emit(
+          state.copyWith(
+            isPublishing: false,
+            publishError:
+                'تعذر إتمام النشر لأن حالة العقار الحالية هي $currentState',
+          ),
+        );
+        return;
       }
 
       emit(

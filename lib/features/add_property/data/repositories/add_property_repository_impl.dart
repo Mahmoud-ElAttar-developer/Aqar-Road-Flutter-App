@@ -41,6 +41,11 @@ class AddPropertyRepositoryImpl implements AddPropertyRepository {
   }
 
   @override
+  Future<String> getPropertyPublicationState(String propertyId) {
+    return remoteDataSource.getPropertyPublicationState(propertyId);
+  }
+
+  @override
   Future<void> updatePropertyStatus({
     required String propertyId,
     required String targetStatus,
