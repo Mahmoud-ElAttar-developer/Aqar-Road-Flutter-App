@@ -39,8 +39,9 @@
 //   };
 // }
 
+import 'package:real_estate_app/features/appointments/data/models/appointment_method.dart';
+
 import 'appointment_status.dart';
-import 'appointment_type.dart';
 
 class AppointmentModel {
   final String id;
@@ -52,7 +53,7 @@ class AppointmentModel {
   final String propertyOwnerId;
   final DateTime scheduledAtUtc;
   final DateTime endsAtUtc;
-  final AppointmentType method;
+  final AppointmentMethod method;
   final AppointmentStatus status;
   final String? notes;
   final DateTime? confirmedAtUtc;
@@ -76,6 +77,10 @@ class AppointmentModel {
     this.completedAtUtc,
     this.cancelledAtUtc,
   });
+  DateTime get scheduledAt => scheduledAtUtc.toLocal();
+  DateTime get endsAt => endsAtUtc.toLocal();
+
+  Duration get duration => endsAtUtc.difference(scheduledAtUtc);
 
   factory AppointmentModel.fromJson(Map<String, dynamic> json) {
     return AppointmentModel(
@@ -88,7 +93,7 @@ class AppointmentModel {
       propertyOwnerId: json['propertyOwnerId'].toString(),
       scheduledAtUtc: DateTime.parse(json['scheduledAtUtc']),
       endsAtUtc: DateTime.parse(json['endsAtUtc']),
-      method: AppointmentType.fromJson(json['method']),
+      method: AppointmentMethod.fromJson(json['method']),
       status: AppointmentStatus.fromJson(json['status']),
       notes: json['notes'],
       confirmedAtUtc: json['confirmedAtUtc'] != null

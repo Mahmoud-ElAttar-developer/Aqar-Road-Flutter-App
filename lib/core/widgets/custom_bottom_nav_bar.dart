@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
   final int currentIndex;
@@ -16,6 +17,8 @@ class CustomBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+
     return Container(
       height: 75.h,
       decoration: BoxDecoration(
@@ -28,34 +31,27 @@ class CustomBottomNavBar extends StatelessWidget {
           ),
         ],
       ),
-      child: Directionality(
-        textDirection: TextDirection.rtl,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            _buildNavItem(
-              index: 0,
-              icon: Icons.home_rounded,
-              label: 'الرئيسية',
-            ),
-            _buildNavItem(
-              index: 1,
-              icon: Icons.apartment_rounded,
-              label: 'عقاراتي',
-            ),
-            _buildCenterAddButton(),
-            _buildNavItem(
-              index: 3,
-              icon: Icons.calendar_today_rounded,
-              label: 'التقويم',
-            ),
-            _buildNavItem(
-              index: 4,
-              icon: Icons.person_outline_rounded,
-              label: 'حسابي',
-            ),
-          ],
-        ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          _buildNavItem(index: 0, icon: Icons.home_rounded, label: loc.home),
+          _buildNavItem(
+            index: 1,
+            icon: Icons.apartment_rounded,
+            label: loc.myProperties,
+          ),
+          _buildCenterAddButton(label: loc.addProperty),
+          _buildNavItem(
+            index: 3,
+            icon: Icons.calendar_today_rounded,
+            label: loc.appointmentCalendar,
+          ),
+          _buildNavItem(
+            index: 4,
+            icon: Icons.person_outline_rounded,
+            label: loc.myAccount,
+          ),
+        ],
       ),
     );
   }
@@ -66,6 +62,7 @@ class CustomBottomNavBar extends StatelessWidget {
     required String label,
   }) {
     final bool isSelected = currentIndex == index;
+
     return GestureDetector(
       onTap: () => onTap(index),
       behavior: HitTestBehavior.opaque,
@@ -92,7 +89,7 @@ class CustomBottomNavBar extends StatelessWidget {
     );
   }
 
-  Widget _buildCenterAddButton() {
+  Widget _buildCenterAddButton({required String label}) {
     return GestureDetector(
       onTap: () => onTap(2),
       child: Column(
@@ -120,7 +117,7 @@ class CustomBottomNavBar extends StatelessWidget {
           Transform.translate(
             offset: Offset(0, -10.h),
             child: Text(
-              'أضف عقار',
+              label,
               style: TextStyle(
                 fontSize: 11.sp,
                 fontWeight: FontWeight.w600,

@@ -8,6 +8,10 @@ import '../../../home/presentation/widgets/featured_section.dart';
 import '../../data/models/favorite_model.dart';
 import '../view_models/favorites_cubit.dart';
 import '../view_models/favorites_state.dart';
+import '../../../home/presentation/view_models/home_cubit.dart';
+import '../../../home/presentation/views/category_properties_view.dart';
+
+import 'package:real_estate_app/core/di/injection_container.dart';
 
 class FavoritesView extends StatefulWidget {
   const FavoritesView({super.key});
@@ -93,7 +97,7 @@ class _FavoritesViewState extends State<FavoritesView> {
       city: favorite.city,
       state: favorite.state,
       publishedAtUtc: favorite.publishedAt,
-      isFavorited: false,
+      isFavorited: true,
     );
   }
 
@@ -375,7 +379,14 @@ class _FavoritesViewState extends State<FavoritesView> {
                   height: 47,
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.pop(context);
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => BlocProvider<HomeCubit>(
+                            create: (_) => getIt<HomeCubit>()..loadProperties(),
+                            child: const CategoryPropertiesView(),
+                          ),
+                        ),
+                      );
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: goldColor,

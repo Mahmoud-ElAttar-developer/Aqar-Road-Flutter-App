@@ -1,38 +1,33 @@
 import 'notification_model.dart';
 
 class NotificationsResponseModel {
-  final List<NotificationModel> notifications;
-
-  final int unreadCount;
+  final List<NotificationModel> items;
   final int page;
-  final int limit;
-  final int total;
+  final int pageSize;
+  final int totalCount;
+  final int totalPages;
 
   const NotificationsResponseModel({
-    required this.notifications,
-    required this.unreadCount,
+    required this.items,
     required this.page,
-    required this.limit,
-    required this.total,
+    required this.pageSize,
+    required this.totalCount,
+    required this.totalPages,
   });
 
   factory NotificationsResponseModel.fromJson(Map<String, dynamic> json) {
     return NotificationsResponseModel(
-      notifications: (json['notifications'] as List)
-          .map((e) => NotificationModel.fromJson(e))
+      items: (json['items'] as List? ?? [])
+          .map(
+            (item) => NotificationModel.fromJson(
+              Map<String, dynamic>.from(item as Map),
+            ),
+          )
           .toList(),
-      unreadCount: json['unread_count'],
-      page: json['page'],
-      limit: json['limit'],
-      total: json['total'],
+      page: (json['page'] as num?)?.toInt() ?? 1,
+      pageSize: (json['pageSize'] as num?)?.toInt() ?? 20,
+      totalCount: (json['totalCount'] as num?)?.toInt() ?? 0,
+      totalPages: (json['totalPages'] as num?)?.toInt() ?? 0,
     );
   }
-
-  Map<String, dynamic> toJson() => {
-    'notifications': notifications.map((e) => e.toJson()).toList(),
-    'unread_count': unreadCount,
-    'page': page,
-    'limit': limit,
-    'total': total,
-  };
 }

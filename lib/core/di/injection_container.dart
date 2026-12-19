@@ -1,9 +1,17 @@
 import 'package:get_it/get_it.dart';
 import 'package:real_estate_app/features/appointments/data/datasources/appointment_remote_data_source.dart';
+import 'package:real_estate_app/features/appointments/data/models/appointment_model.dart';
 import 'package:real_estate_app/features/appointments/data/repositories/appointment_repository.dart';
 import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_cubit.dart';
+import 'package:real_estate_app/features/notifications/data/datasources/notifications_remote_data_source.dart';
+import 'package:real_estate_app/features/notifications/data/repositories/notifications_repository.dart';
+import 'package:real_estate_app/features/notifications/presentation/view_models/cubit/notifications_cubit.dart';
+import 'package:real_estate_app/features/property/data/datasources/property_remote_data_source.dart';
+import 'package:real_estate_app/features/property/data/repositories/property_repository.dart';
+import 'package:real_estate_app/features/property/presentation/view_models/property_details_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/appointments/presentation/view_models/appointment_details_cubit.dart';
 import '../../features/favorites/data/datasources/favorites_remote_data_source.dart';
 
 import 'package:real_estate_app/core/constants/api_constants.dart';
@@ -162,6 +170,34 @@ Future<void> setupDependencies() async {
     () => HomeCubit(homeRepository: getIt<HomeRepository>()),
   );
 
+  // Property Details
+  getIt.registerLazySingleton<PropertyRemoteDataSource>(
+        () => PropertyRemoteDataSource(getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<PropertyRepository>(
+        () => PropertyRepository(
+      remoteDataSource: getIt<PropertyRemoteDataSource>(),
+    ),
+  );
+
+  getIt.registerFactory<PropertyDetailsCubit>(
+        () => PropertyDetailsCubit(propertyRepository: getIt<PropertyRepository>()),
+  );
+
+  // Notifications
+  getIt.registerLazySingleton<NotificationsRemoteDataSource>(
+    () => NotificationsRemoteDataSource(getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<NotificationsRepository>(
+    () => NotificationsRepository(getIt<NotificationsRemoteDataSource>()),
+  );
+
+  getIt.registerFactory<NotificationsCubit>(
+    () => NotificationsCubit(getIt<NotificationsRepository>()),
+  );
+
   // Appointments
   getIt.registerLazySingleton<AppointmentRemoteDataSource>(
     () => AppointmentRemoteDataSource(dio: getIt<DioClient>()),
@@ -176,6 +212,13 @@ Future<void> setupDependencies() async {
   getIt.registerFactory<AppointmentCubit>(
     () => AppointmentCubit(repository: getIt<AppointmentRepository>()),
   );
+  getIt.registerFactoryParam<AppointmentDetailsCubit, AppointmentModel, void>(
+        (appointment, _) => AppointmentDetailsCubit(
+      repository: getIt<AppointmentRepository>(),
+      profileRepository: getIt<ProfileRepository>(),
+      appointment: appointment,
+    ),
+  );
 
-  
+
 }

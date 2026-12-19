@@ -28,27 +28,31 @@ class CategoriesSection extends StatelessWidget {
           padding: padding ?? EdgeInsets.only(top: 16.h, bottom: 14.h),
           child: SizedBox(
             height: 44.h,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              itemCount: state.categories.length,
-              separatorBuilder: (_, _) => SizedBox(width: 8.w),
-              itemBuilder: (context, index) {
-                final category = state.categories[index];
-                final isSelected = category.id == state.selectedCategoryId;
+            child: Directionality(
+              textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                itemCount: state.categories.length,
+                separatorBuilder: (_, _) => SizedBox(width: 8.w),
+                itemBuilder: (context, index) {
+                  final category = state.categories[index];
+                  final isSelected = category.id == state.selectedCategoryId;
 
-                return _CategoryChip(
-                  category: category,
-                  label: category.localizedLabel(
-                    isArabic: isArabic,
-                    allLabel: loc.allProperties,
-                  ),
-                  isSelected: isSelected,
-                  onTap: () {
-                    context.read<HomeCubit>().selectCategory(category.id);
-                  },
-                );
-              },
+                  return _CategoryChip(
+                    category: category,
+                    label: category.localizedLabel(
+                      isArabic: isArabic,
+                      allLabel: loc.allProperties,
+                    ),
+                    isSelected: isSelected,
+                    onTap: () {
+                      context.read<HomeCubit>().selectCategory(category.id);
+                    },
+                  );
+                },
+              ),
             ),
           ),
         );
