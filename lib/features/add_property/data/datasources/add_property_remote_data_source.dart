@@ -1,17 +1,54 @@
-
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 
-import '../../../../core/network/dio_client.dart';
-import '../models/property_media_model.dart';
+import 'package:real_estate_app/core/constants/api_constants.dart';
+import 'package:real_estate_app/core/network/dio_client.dart';
+import 'package:real_estate_app/features/add_property/data/models/add_property_request_model.dart';
+import 'package:real_estate_app/features/add_property/data/models/add_property_response_model.dart';
+import 'package:real_estate_app/features/add_property/data/models/property_media_model.dart';
+import 'package:real_estate_app/features/search/data/models/filter_option_model.dart';
 
 class AddPropertyRemoteDataSource {
-  final DioClient _dioClient;
+  final DioClient dioClient;
 
-  AddPropertyRemoteDataSource(this._dioClient);
+  AddPropertyRemoteDataSource(this.dioClient);
 
   String _mediaEndpoint(String propertyId) =>
       '/api/Properties/$propertyId/media';
+
+  // Create Property
+  Future<AddPropertyResponseModel> createProperty(
+    AddPropertyRequestModel request,
+  ) async {
+    try {
+      final response = await dioClient.post(
+        ApiConstants.propertiesEndpoint,
+        data: request.toJson(),
+      );
+
+      return AddPropertyResponseModel.fromJson(
+        response.data as Map<String, dynamic>,
+      );
+    } on DioException {
+      rethrow;
+    }
+  }
+
+  // Get Active Property Types
+  Future<List<FilterOptionModel>> getActivePropertyTypes() async {
+    final response = await dioClient.get(
+      ApiConstants.activePropertyTypesEndpoint,
+    );
+
+    final List<dynamic> data = response.data as List<dynamic>;
+
+    return data
+        .map(
+          (item) => FilterOptionModel.fromJson(
+            item as Map<String, dynamic>,
+          ),
+        )
+        .toList();
+  }
 
   Future<PropertyMediaModel> uploadPropertyMedia({
     required String propertyId,
@@ -25,29 +62,32 @@ class AddPropertyRemoteDataSource {
       ),
     });
 
-    final response = await _dioClient.post(
+    final response = await dioClient.post(
       _mediaEndpoint(propertyId),
       data: formData,
     );
 
-    debugPrint('POST Status Code: ${response.statusCode}');
-    debugPrint('POST Response: ${response.data}');
+    final data = response.data;
+    if (data is! Map) {
+      throw const FormatException('Unexpected media upload response format.');
+    }
 
-    return PropertyMediaModel.fromJson(response.data);
+    return PropertyMediaModel.fromJson(Map<String, dynamic>.from(data));
   }
 
-  Future<List<PropertyMediaModel>> getPropertyMedia(
-      String propertyId,
-      ) async {
-    final response = await _dioClient.get(
-      _mediaEndpoint(propertyId),
-    );
+  Future<List<PropertyMediaModel>> getPropertyMedia(String propertyId) async {
+    final response = await dioClient.get(_mediaEndpoint(propertyId));
 
-    debugPrint('GET Status Code: ${response.statusCode}');
-    debugPrint('GET Response: ${response.data}');
+    final data = response.data;
+    if (data is! List) {
+      throw const FormatException('Unexpected property media list format.');
+    }
 
-    return (response.data as List)
-        .map((item) => PropertyMediaModel.fromJson(item))
-        .toList();
+    return data.map((item) {
+      if (item is! Map) {
+        throw const FormatException('Unexpected property media item format.');
+      }
+      return PropertyMediaModel.fromJson(Map<String, dynamic>.from(item));
+    }).toList();
   }
 }

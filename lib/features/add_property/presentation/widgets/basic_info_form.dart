@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -22,14 +23,30 @@ class BasicInfoForm extends StatelessWidget {
   });
 
   final TextEditingController titleController;
-
-  // When true, chips with no selection show an error message.
   final bool showSelectionErrors;
 
-  // Purposes the user can pick (unknown is only a fallback for the API).
   static final List<PropertyPurpose> _purposes = PropertyPurpose.values
       .where((purpose) => purpose != PropertyPurpose.unknown)
       .toList();
+
+  static const List<String> _rentPeriods = [
+    'Daily',
+    'Monthly',
+    'Yearly',
+  ];
+
+  static String _rentPeriodLabel(String period) {
+    switch (period) {
+      case 'Daily':
+        return 'يومي';
+      case 'Monthly':
+        return 'شهري';
+      case 'Yearly':
+        return 'سنوي';
+      default:
+        return period;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +55,6 @@ class BasicInfoForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Ad title.
         CustomTextField(
           controller: titleController,
           label: 'عنوان الاعلان',
@@ -50,7 +66,6 @@ class BasicInfoForm extends StatelessWidget {
 
         SizedBox(height: AppSpacing.v24),
 
-        // Property type (options come from the cubit / API).
         BlocBuilder<AddPropertyCubit, AddPropertyState>(
           buildWhen: (previous, current) =>
               previous.options != current.options ||
@@ -80,9 +95,10 @@ class BasicInfoForm extends StatelessWidget {
 
         SizedBox(height: AppSpacing.v24),
 
-        // Purpose.
         BlocBuilder<AddPropertyCubit, AddPropertyState>(
-          buildWhen: (previous, current) => previous.purpose != current.purpose,
+          buildWhen: (previous, current) =>
+              previous.purpose != current.purpose ||
+              previous.rentPeriod != current.rentPeriod,
           builder: (context, state) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,8 +112,24 @@ class BasicInfoForm extends StatelessWidget {
                   itemHeight: 58,
                   onSelected: cubit.selectPurpose,
                 ),
+
                 if (showSelectionErrors && state.purpose == null)
                   const _SelectionError(message: 'اختر الغرض'),
+
+                if (state.purpose == PropertyPurpose.rent) ...[
+                  SizedBox(height: AppSpacing.v24),
+                  CustomSelectableChips<String>(
+                    label: 'مدة الإيجار',
+                    options: _rentPeriods,
+                    labelOf: _rentPeriodLabel,
+                    selected: state.rentPeriod,
+                    columns: 3,
+                    itemHeight: 45,
+                    onSelected: cubit.selectRentPeriod,
+                  ),
+                  if (showSelectionErrors && state.rentPeriod == null)
+                    const _SelectionError(message: 'اختر مدة الإيجار'),
+                ],
               ],
             );
           },
@@ -107,7 +139,6 @@ class BasicInfoForm extends StatelessWidget {
   }
 }
 
-// Small red message shown under chips when nothing is selected.
 class _SelectionError extends StatelessWidget {
   const _SelectionError({required this.message});
 
