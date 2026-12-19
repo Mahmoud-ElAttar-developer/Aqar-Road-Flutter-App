@@ -1,69 +1,75 @@
+import 'package:real_estate_app/features/appointments/data/models/property_classification_model.dart';
+import 'package:real_estate_app/features/appointments/data/models/property_listing_model.dart';
+import 'package:real_estate_app/features/appointments/data/models/property_location_model.dart';
+import 'package:real_estate_app/features/appointments/data/models/property_media_model.dart';
+import 'package:real_estate_app/features/appointments/data/models/property_pricing_model.dart';
+
 class AppointmentPropertyModel {
   final String id;
   final String title;
-  final double? rating;
-  final double price;
-  final String currency;
-  final List<String> images;
   final String description;
-  final double areaSqm;
-  final int garages;
-  final int bathrooms;
-  final int bedrooms;
-  final String address;
-  final double? latitude;
-  final double? longitude;
+  final PropertyClassificationModel classification;
+  final PropertyPricingModel pricing;
+  final double areaSize;
+  final String areaUnit;
+  final int bedroomsCount;
+  final int bathroomsCount;
+  final PropertyLocationModel location;
+  final PropertyListingModel listing;
+  final List<PropertyMediaModel> media;
+  final bool isFavorited;
 
   const AppointmentPropertyModel({
     required this.id,
     required this.title,
-    required this.rating,
-    required this.price,
-    required this.currency,
-    required this.images,
     required this.description,
-    required this.areaSqm,
-    required this.garages,
-    required this.bathrooms,
-    required this.bedrooms,
-    required this.address,
-    required this.latitude,
-    required this.longitude,
+    required this.classification,
+    required this.pricing,
+    required this.areaSize,
+    required this.areaUnit,
+    required this.bedroomsCount,
+    required this.bathroomsCount,
+    required this.location,
+    required this.listing,
+    required this.media,
+    required this.isFavorited,
   });
 
   factory AppointmentPropertyModel.fromJson(Map<String, dynamic> json) {
     return AppointmentPropertyModel(
       id: json['id'].toString(),
-      title: json['title'],
-      rating: (json['rating'] as num?)?.toDouble(),
-      price: (json['price'] as num).toDouble(),
-      currency: json['currency'],
-      images: (json['images'] as List).map((e) => e.toString()).toList(),
-      description: json['description'],
-      areaSqm: (json['area_sqm'] as num).toDouble(),
-      garages: json['garages'],
-      bathrooms: json['bathrooms'],
-      bedrooms: json['bedrooms'],
-      address: json['address'],
-      latitude: (json['latitude'] as num?)?.toDouble(),
-      longitude: (json['longitude'] as num?)?.toDouble(),
+      title: json['title'] ?? '',
+      description: json['description'] ?? '',
+      classification: PropertyClassificationModel.fromJson(
+        json['classification'] ?? {},
+      ),
+      pricing: PropertyPricingModel.fromJson(json['pricing'] ?? {}),
+      areaSize: (json['areaSize'] as num?)?.toDouble() ?? 0,
+      areaUnit: json['areaUnit'] ?? '',
+      bedroomsCount: json['bedroomsCount'] ?? 0,
+      bathroomsCount: json['bathroomsCount'] ?? 0,
+      location: PropertyLocationModel.fromJson(json['location'] ?? {}),
+      listing: PropertyListingModel.fromJson(json['listing'] ?? {}),
+      media: (json['media'] as List? ?? [])
+          .map((e) => PropertyMediaModel.fromJson(Map<String, dynamic>.from(e)))
+          .toList(),
+      isFavorited: json['isFavorited'] ?? false,
     );
   }
 
   Map<String, dynamic> toJson() => {
     'id': id,
     'title': title,
-    'rating': rating,
-    'price': price,
-    'currency': currency,
-    'images': images,
     'description': description,
-    'area_sqm': areaSqm,
-    'garages': garages,
-    'bathrooms': bathrooms,
-    'bedrooms': bedrooms,
-    'address': address,
-    'latitude': latitude,
-    'longitude': longitude,
+    'classification': classification.toJson(),
+    'pricing': pricing.toJson(),
+    'areaSize': areaSize,
+    'areaUnit': areaUnit,
+    'bedroomsCount': bedroomsCount,
+    'bathroomsCount': bathroomsCount,
+    'location': location.toJson(),
+    'listing': listing.toJson(),
+    'media': media.map((e) => e.toJson()).toList(),
+    'isFavorited': isFavorited,
   };
 }

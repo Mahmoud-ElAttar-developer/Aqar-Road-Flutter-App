@@ -1,74 +1,262 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'package:real_estate_app/core/di/injection_container.dart';
+import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
+import 'package:real_estate_app/core/widgets/app_messenger.dart';
+import 'package:real_estate_app/core/widgets/custom_dialogs.dart';
+import 'package:real_estate_app/core/widgets/custom_loading_indicator.dart';
+import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
+import 'package:real_estate_app/features/appointments/data/models/appointment_model.dart';
+import 'package:real_estate_app/features/appointments/data/models/appointment_property_model.dart';
+import 'package:real_estate_app/features/appointments/presentation/utils/appointment_failure_messages.dart';
+import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_details_cubit.dart';
+import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_details_state.dart';
+import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_permissions.dart';
+import 'package:real_estate_app/features/appointments/presentation/views/reschedule_appointment_view.dart';
+import 'package:real_estate_app/features/appointments/presentation/widgets/appointment_actions_section.dart';
+import 'package:real_estate_app/features/appointments/presentation/widgets/appointment_card.dart';
+import 'package:real_estate_app/features/appointments/presentation/widgets/appointment_info_card.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/property_address_widget.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/property_content_widget.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/property_description_widget.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/property_price_widget.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/property_title_widget.dart';
-import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
-import 'package:real_estate_app/features/appointments/data/models/fake_appointment_model.dart';
-import 'package:real_estate_app/features/appointments/presentation/widgets/appointment_card.dart';
+import 'package:real_estate_app/l10n/app_localizations.dart';
+import 'package:real_estate_app/l10n/app_localizations_ar.dart';
 
 class AppointmentDetailsView extends StatelessWidget {
-  final FakeAppointmentModel appointment;
+  final AppointmentModel appointment;
 
-  const new({super.key, required this.appointment});
+  const AppointmentDetailsView({super.key, required this.appointment});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xffF8F6F0),
-      appBar: CustomAppBar(title: 'تفاصيل الموعد', showBackButton: true),
-      body: SafeArea(
-        child: ListView(
-          children: [
-            SizedBox(height: AppSpacing.v16),
-            Padding(
-              padding: EdgeInsetsGeometry.symmetric(horizontal: AppSpacing.s16),
-              child: AppointmentCard(
-                title: appointment.title,
-                date: appointment.date,
-                status: appointment.status,
-              ),
+    return BlocProvider(
+      create: (_) =>
+      getIt<AppointmentDetailsCubit>(param1: appointment)..init(),
+      child: _AppointmentDetailsBody(),
+    );
+  }
+}
+
+class _AppointmentDetailsBody extends StatelessWidget {
+  _AppointmentDetailsBody();
+
+  final AppLocalizationsAr l10n = AppLocalizationsAr();
+
+  String _successMessage(AppLocalizations l10n, AppointmentAction? action) {
+    switch (action) {
+      case AppointmentAction.reschedule:
+        return l10n.appointmentRescheduledMessage;
+      case AppointmentAction.cancel:
+        return l10n.appointmentCancelledMessage;
+      default:
+        return l10n.appointmentUpdatedMessage;
+    }
+  }
+
+  Future<void> _handleAction(
+      BuildContext context,
+      AppointmentAction action,
+      ) async {
+    final cubit = context.read<AppointmentDetailsCubit>();
+    final l10n = AppLocalizations.of(context)!;
+
+    switch (action) {
+      case AppointmentAction.reschedule:
+        final DateTimeRange? range = await Navigator.of(context)
+            .push<DateTimeRange>(
+          MaterialPageRoute<DateTimeRange>(
+            builder: (_) => RescheduleAppointmentView(
+              appointment: cubit.state.appointment,
             ),
-            SizedBox(height: AppSpacing.v32),
-            Padding(
-              padding: EdgeInsetsGeometry.symmetric(horizontal: AppSpacing.s16),
-              child: Text(
-                'العقار المرتبط',
-                style: AppTextStyles.cairoFont14PrimaryRegularW400(),
-              ),
-            ),
-            SizedBox(height: AppSpacing.v4),
-            Image.asset(
-              appointment.image,
-              width: double.infinity,
-              height: 200.h,
-              fit: BoxFit.cover,
-            ),
-            SizedBox(height: AppSpacing.v32),
-            PropertyTitleWidget(
-              title: appointment.akarName,
-              rate: appointment.rate,
-            ),
-            SizedBox(height: AppSpacing.v16),
-            PropertyPriceWidget(price: appointment.price),
-            SizedBox(height: AppSpacing.v32),
-            ProertyDescriptionWidget(description: appointment.description),
-            SizedBox(height: AppSpacing.v16),
-            PropertyContentWidget(
-              bedroomCount: appointment.bedroomCount,
-              bathroomCount: appointment.bathroomCount,
-              garageCount: appointment.garageCount,
-              area: appointment.area,
-            ),
-            SizedBox(height: AppSpacing.v16),
-            PropertyLocationWidget(address: appointment.address),
-            SizedBox(height: AppSpacing.v32),
-            SizedBox(height: AppSpacing.v32),
-          ],
+          ),
+        );
+
+        if (range != null) {
+          cubit.reschedule(startsAt: range.start, endsAt: range.end);
+        }
+        return;
+
+      case AppointmentAction.cancel:
+        final bool? confirmedCancel = await CustomDialogs.showConfirmation(
+          context: context,
+          title: l10n.cancelAppointmentQuestion,
+          message: l10n.cancelAppointmentWarning,
+          confirmLabel: l10n.cancelAppointment,
+          cancelLabel: l10n.keepAppointment,
+          confirmColor: AppColors.redColor,
+        );
+        if (confirmedCancel == true) cubit.perform(action);
+        return;
+
+      case AppointmentAction.reject:
+        final bool? confirmedReject = await CustomDialogs.showConfirmation(
+          context: context,
+          title: l10n.rejectAppointmentQuestion,
+          message: l10n.cancelAppointmentWarning,
+          confirmLabel: l10n.rejectAppointment,
+          cancelLabel: l10n.cancel,
+          confirmColor: AppColors.redColor,
+        );
+        if (confirmedReject == true) cubit.perform(action);
+        return;
+
+      case AppointmentAction.noShow:
+        final bool? confirmedNoShow = await CustomDialogs.showConfirmation(
+          context: context,
+          title: l10n.markNoShowQuestion,
+          message: l10n.cancelAppointmentWarning,
+          confirmLabel: l10n.markAppointmentNoShow,
+          cancelLabel: l10n.cancel,
+          confirmColor: AppColors.redColor,
+        );
+        if (confirmedNoShow == true) cubit.perform(action);
+        return;
+
+      case AppointmentAction.confirm:
+      case AppointmentAction.complete:
+        cubit.perform(action);
+        return;
+    }
+  }
+
+  List<Widget> _propertySection(AppointmentPropertyModel property) {
+    final imageUrl = property.media.isNotEmpty
+        ? property.media.first.url
+        : null;
+
+    return [
+      Padding(
+        padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+        child: Text(
+          l10n.associatedEstate,
+          style: AppTextStyles.cairoFont14PrimaryRegularW400(),
+        ),
+      ),
+      SizedBox(height: AppSpacing.v4),
+      imageUrl == null
+          ? Container(
+        width: double.infinity,
+        height: 200.h,
+        alignment: Alignment.center,
+        color: Colors.grey,
+        child: Icon(Icons.broken_image, size: 24.sp),
+      )
+          : Image.network(
+        imageUrl,
+        width: double.infinity,
+        height: 200.h,
+        fit: BoxFit.cover,
+      ),
+      SizedBox(height: AppSpacing.v32),
+      PropertyTitleWidget(title: property.title),
+      SizedBox(height: AppSpacing.v16),
+      PropertyPriceWidget(price: property.pricing.price),
+      SizedBox(height: AppSpacing.v32),
+      ProertyDescriptionWidget(description: property.description),
+      SizedBox(height: AppSpacing.v16),
+      PropertyContentWidget(
+        bedroomCount: property.bedroomsCount,
+        bathroomCount: property.bathroomsCount,
+        area: property.areaSize,
+      ),
+      SizedBox(height: AppSpacing.v16),
+      PropertyLocationWidget(address: property.location.address),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final String languageCode = Localizations.localeOf(context).languageCode;
+
+    return BlocListener<AppointmentDetailsCubit, AppointmentDetailsState>(
+      listenWhen: (previous, current) =>
+      previous.actionStatus != current.actionStatus &&
+          (current.actionStatus == AppointmentActionStatus.success ||
+              current.actionStatus == AppointmentActionStatus.failure),
+      listener: (context, state) {
+        if (state.actionStatus == AppointmentActionStatus.success) {
+          AppMessenger.showSuccess(_successMessage(l10n, state.currentAction));
+          return;
+        }
+
+        CustomDialogs.showError(
+          context: context,
+          title: l10n.actionFailed,
+          message:
+          state.actionFailure?.appointmentMessage(l10n) ??
+              l10n.unknownError,
+          buttonLabel: l10n.ok,
+        );
+      },
+      child: Scaffold(
+        backgroundColor: const Color(0xffF8F6F0),
+        appBar: CustomAppBar(title: l10n.appointmentDetails, showBackButton: true),
+        body: SafeArea(
+          child: BlocBuilder<AppointmentDetailsCubit, AppointmentDetailsState>(
+            builder: (context, state) {
+              final appointment = state.appointment;
+              final actions = state.availableActions;
+              final property = state.property;
+
+              return ListView(
+                children: [
+                  SizedBox(height: AppSpacing.v16),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+                    child: AppointmentCard(
+                      title: appointment.propertyTitle,
+                      date: appointment.scheduledAtUtc,
+                      status: appointment.status,
+                    ),
+                  ),
+                  SizedBox(height: AppSpacing.v16),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+                    child: AppointmentInfoCard(
+                      appointment: appointment,
+                      languageCode: languageCode,
+                    ),
+                  ),
+
+                  // Buttons
+                  if (actions.isNotEmpty) ...[
+                    SizedBox(height: AppSpacing.v24),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+                      child: AppointmentActionsSection(
+                        actions: actions,
+                        isBusy: state.isSubmitting,
+                        runningAction: state.isSubmitting
+                            ? state.currentAction
+                            : null,
+                        onAction: (action) => _handleAction(context, action),
+                      ),
+                    ),
+                  ],
+                  SizedBox(height: AppSpacing.v32),
+
+                  // Related property
+                  if (state.propertyStatus == PropertyLoadStatus.loading)
+                    SizedBox(
+                      height: 80.h,
+                      child: const CustomLoadingIndicator(
+                        color: AppColors.normalGold,
+                      ),
+                    ),
+                  if (property != null) ..._propertySection(property),
+                  SizedBox(height: AppSpacing.v32),
+                  SizedBox(height: AppSpacing.v32),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

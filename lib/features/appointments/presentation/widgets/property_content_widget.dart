@@ -5,14 +5,12 @@ import 'package:real_estate_app/features/appointments/presentation/widgets/akar_
 class PropertyContentWidget extends StatelessWidget {
   final int bedroomCount;
   final int bathroomCount;
-  final int garageCount;
-  final int area;
+  final double area;
 
   const new({
     super.key,
     required this.bedroomCount,
     required this.bathroomCount,
-    required this.garageCount,
     required this.area,
   });
 
@@ -21,23 +19,19 @@ class PropertyContentWidget extends StatelessWidget {
     return Padding(
       padding: EdgeInsetsGeometry.symmetric(horizontal: AppSpacing.s16),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           AkarContentWidget(
             svgIcon: 'assets/icons/Sleeping.svg',
             value: bedroomCount,
             title: 'غرفة نوم',
           ),
+          SizedBox(width: AppSpacing.s16),
           AkarContentWidget(
             svgIcon: 'assets/icons/Bathtub.svg',
             value: bathroomCount,
             title: 'حمام',
           ),
-          AkarContentWidget(
-            svgIcon: 'assets/icons/Car.svg',
-            value: garageCount,
-            title: 'جراج',
-          ),
+          SizedBox(width: AppSpacing.s16),
           AkarContentWidget(
             svgIcon: 'assets/icons/Calipers.svg',
             value: area,

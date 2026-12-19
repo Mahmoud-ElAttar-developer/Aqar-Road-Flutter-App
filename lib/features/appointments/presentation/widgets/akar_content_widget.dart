@@ -6,7 +6,7 @@ import 'package:real_estate_app/core/theme/app_text_styles.dart';
 
 class AkarContentWidget extends StatelessWidget {
   final String svgIcon;
-  final int value;
+  final num value;
   final String title;
 
   const new({
