@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart' as intl;
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
+import 'package:real_estate_app/features/appointments/data/models/appointment_status.dart';
+import 'package:real_estate_app/l10n/app_localizations.dart';
 
-enum AppointmentStatus { confirmed, pending, expired }
 
 class AppointmentCard extends StatelessWidget {
   const AppointmentCard({
@@ -15,56 +17,75 @@ class AppointmentCard extends StatelessWidget {
   });
 
   final String title;
-  final String date;
+  final DateTime date;
   final AppointmentStatus status;
   final VoidCallback? onTap;
 
+  bool get _isNegative =>
+      status == AppointmentStatus.cancelled ||
+      status == AppointmentStatus.rejected ||
+      status == AppointmentStatus.noShow;
+
   Color get _statusColor {
+    if (_isNegative) return AppColors.redColor;
+
     switch (status) {
       case AppointmentStatus.confirmed:
         return AppColors.confirmedAppointmentStatus;
       case AppointmentStatus.pending:
         return AppColors.waitingAppointmentStatus;
-      case AppointmentStatus.expired:
+      default:
         return AppColors.endedAppointmentStatus;
     }
   }
 
   Color get _statusBackground {
+    if (_isNegative) return AppColors.redColor.withValues(alpha: 0.1);
+
     switch (status) {
       case AppointmentStatus.confirmed:
         return AppColors.confirmedAppointmentStatusBG;
       case AppointmentStatus.pending:
         return AppColors.waitingAppointmentStatusBG;
-      case AppointmentStatus.expired:
+      default:
         return AppColors.endedAppointmentStatusBG;
     }
   }
 
   Color get _statusRightIndicator {
+    if (_isNegative) return AppColors.redColor;
+
     switch (status) {
       case AppointmentStatus.confirmed:
         return AppColors.confirmedAppointmentLine;
       case AppointmentStatus.pending:
         return AppColors.waitingAppointmentLine;
-      case AppointmentStatus.expired:
+      default:
         return AppColors.endedAppointmentLine;
     }
   }
 
-  String get _statusText {
+  String _statusText(AppLocalizations l10n) {
     switch (status) {
-      case AppointmentStatus.confirmed:
-        return 'مؤكد';
       case AppointmentStatus.pending:
-        return 'بانتظار التأكيد';
-      case AppointmentStatus.expired:
-        return 'منتهي';
-    }
+        return l10n.pendingConfirmation;
+      case AppointmentStatus.confirmed:
+        return l10n.appointmentConfirmed;
+      case AppointmentStatus.completed:
+        return l10n.completed;
+      case AppointmentStatus.cancelled:
+        return l10n.statusCancelled;
+      case AppointmentStatus.rejected:
+        return l10n.statusRejected;
+      case AppointmentStatus.noShow:
+        return l10n.statusNoShow;
+      }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: GestureDetector(
@@ -86,7 +107,6 @@ class AppointmentCard extends StatelessWidget {
           ),
           child: Row(
             children: [
-              // Right status indicator
               Container(width: 4.w, color: _statusRightIndicator),
 
               Expanded(
@@ -122,7 +142,10 @@ class AppointmentCard extends StatelessWidget {
                                 SizedBox(width: 4.w),
                                 Flexible(
                                   child: Text(
-                                    date,
+                                    intl.DateFormat('hh:mm a - d MMMM', 'ar')
+                                        .format(date.toLocal())
+                                        .replaceAll('AM', 'ص')
+                                        .replaceAll('PM', 'م'),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style:
@@ -163,7 +186,7 @@ class AppointmentCard extends StatelessWidget {
                               SizedBox(width: 3.w),
                             ],
                             Text(
-                              _statusText,
+                              _statusText(l10n),
                               style: AppTextStyles.cairoFont16BlueBoldW700(
                                 fontSize: 12,
                                 color: _statusColor,

@@ -9,11 +9,13 @@ class PropertySelectorWidget extends StatelessWidget {
     this.title,
     this.hint = 'اختر العقار...',
     this.onTap,
+    this.imageUrl,
   });
 
   final String? title;
   final String hint;
   final VoidCallback? onTap;
+  final String? imageUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -36,19 +38,32 @@ class PropertySelectorWidget extends StatelessWidget {
           child: Row(
             children: [
               // Property icon
-              Container(
-                width: 48.w,
-                height: 48.h,
-                decoration: BoxDecoration(
-                  color: AppColors.e2White,
-                  borderRadius: BorderRadius.circular(9.r),
-                ),
-                child: Icon(
-                  Icons.apartment_rounded,
-                  size: 25.sp,
-                  color: const Color(0xFF444444),
-                ),
-              ),
+              imageUrl != null
+                  ? Container(
+                      width: 48.w,
+                      height: 48.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.e2White,
+                        borderRadius: BorderRadius.circular(9.r),
+                        image: DecorationImage(
+                          image: NetworkImage(imageUrl!),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    )
+                  : Container(
+                      width: 48.w,
+                      height: 48.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.e2White,
+                        borderRadius: BorderRadius.circular(9.r),
+                      ),
+                      child: Icon(
+                        Icons.apartment_rounded,
+                        size: 25.sp,
+                        color: const Color(0xFF444444),
+                      ),
+                    ),
 
               SizedBox(width: 12.w),
 

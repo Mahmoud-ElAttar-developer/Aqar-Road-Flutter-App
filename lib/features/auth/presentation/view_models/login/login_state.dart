@@ -7,11 +7,15 @@ class LoginState {
     this.status = LoginStatus.initial,
     this.authResponse,
     this.errorMessage,
+    this.emailError,
+    this.passwordError,
   });
 
   final LoginStatus status;
   final AuthResponseModel? authResponse;
   final String? errorMessage;
+  final String? emailError;
+  final String? passwordError;
 
   bool get isLoading => status == LoginStatus.loading;
 
@@ -19,7 +23,11 @@ class LoginState {
     LoginStatus? status,
     AuthResponseModel? authResponse,
     String? errorMessage,
+    String? emailError,
+    String? passwordError,
     bool clearErrorMessage = false,
+    bool clearEmailError = false,
+    bool clearPasswordError = false,
   }) {
     return LoginState(
       status: status ?? this.status,
@@ -27,6 +35,10 @@ class LoginState {
       errorMessage: clearErrorMessage
           ? null
           : (errorMessage ?? this.errorMessage),
+      emailError: clearEmailError ? null : (emailError ?? this.emailError),
+      passwordError: clearPasswordError
+          ? null
+          : (passwordError ?? this.passwordError),
     );
   }
 }

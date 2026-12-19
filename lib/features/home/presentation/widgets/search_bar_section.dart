@@ -59,15 +59,23 @@ class SearchBarSection extends StatelessWidget {
 
             SizedBox(width: 10.w),
 
-            // Filter Button
-            Container(
-              width: 41.w,
-              height: 35.h,
-              decoration: BoxDecoration(
-                color: AppColors.normalGold,
-                borderRadius: BorderRadius.circular(17.r),
+            GestureDetector(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const SearchView(openFilterOnStart: true),
+                  ),
+                );
+              },
+              child: Container(
+                width: 41.w,
+                height: 35.h,
+                decoration: BoxDecoration(
+                  color: AppColors.normalGold,
+                  borderRadius: BorderRadius.circular(17.r),
+                ),
+                child: Icon(Icons.tune, color: Colors.white, size: 18.sp),
               ),
-              child: Icon(Icons.tune, color: Colors.white, size: 18.sp),
             ),
           ],
         ),

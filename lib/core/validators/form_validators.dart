@@ -1,4 +1,3 @@
-
 class FormValidators {
   // Prevent creating an instance of this utility class.
   FormValidators._();
@@ -21,11 +20,11 @@ class FormValidators {
     final email = value.trim();
 
     final emailRegex = RegExp(
-      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$',
+      r"^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+$",
     );
 
     if (!emailRegex.hasMatch(email)) {
-      return 'Please enter a valid email address (e.g. name@example.com).';
+      return 'Please enter a valid email address.';
     }
 
     return null;
@@ -61,10 +60,7 @@ class FormValidators {
   }
 
   // Validates Egyptian and international phone numbers.
-  static String? validatePhone(
-    String? value, {
-    String countryCode = '+20',
-  }) {
+  static String? validatePhone(String? value, {String countryCode = '+20'}) {
     if (value == null || value.trim().isEmpty) {
       return 'Phone number is required.';
     }
@@ -125,10 +121,7 @@ class FormValidators {
   }
 
   // Checks if confirm password matches the original password.
-  static String? validateConfirmPassword(
-    String? value,
-    String password,
-  ) {
+  static String? validateConfirmPassword(String? value, String password) {
     if (value == null || value.isEmpty) {
       return 'Please confirm your password.';
     }
@@ -141,10 +134,7 @@ class FormValidators {
   }
 
   // Checks if the value meets the minimum length.
-  static String? validateMinLength(
-    String? value,
-    int minLength,
-  ) {
+  static String? validateMinLength(String? value, int minLength) {
     if (value == null || value.length < minLength) {
       return 'Must be at least $minLength characters.';
     }
@@ -153,10 +143,7 @@ class FormValidators {
   }
 
   // Checks if the value exceeds the maximum length.
-  static String? validateMaxLength(
-    String? value,
-    int maxLength,
-  ) {
+  static String? validateMaxLength(String? value, int maxLength) {
     if (value != null && value.length > maxLength) {
       return 'Must not exceed $maxLength characters.';
     }

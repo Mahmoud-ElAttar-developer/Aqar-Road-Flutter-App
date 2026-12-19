@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_font_family.dart';
 
-
 class NotificationCard extends StatelessWidget {
   const NotificationCard({
     super.key,
@@ -12,12 +11,16 @@ class NotificationCard extends StatelessWidget {
     required this.description,
     required this.time,
     required this.icon,
+    this.isRead = false,
+    this.onTap,
   });
 
   final String title;
   final String description;
   final String time;
   final IconData icon;
+  final bool isRead;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +28,7 @@ class NotificationCard extends StatelessWidget {
       color: AppColors.lightGrey.withValues(alpha: 0.4),
       borderRadius: BorderRadius.circular(12.r),
       child: InkWell(
-        onTap: () {},
+        onTap: onTap,
         borderRadius: BorderRadius.circular(12.r),
         child: Container(
           padding: EdgeInsets.all(16.r),
@@ -57,13 +60,30 @@ class NotificationCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(
-                          child: Text(
-                            title,
-                            style: TextStyle(
-                              fontFamily: AppFontFamily.cairoSemiBold,
-                              fontSize: 16.sp,
-                              color: AppColors.darkBlueHover,
-                            ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  title,
+                                  style: TextStyle(
+                                    fontFamily: AppFontFamily.cairoSemiBold,
+                                    fontSize: 16.sp,
+                                    color: AppColors.darkBlueHover,
+                                  ),
+                                ),
+                              ),
+                              if (!isRead) ...[
+                                SizedBox(width: 5.w),
+                                Container(
+                                  width: 7.r,
+                                  height: 7.r,
+                                  decoration: const BoxDecoration(
+                                    color: AppColors.normalBlue,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
                         ),
                         SizedBox(width: 8.w),
@@ -74,7 +94,7 @@ class NotificationCard extends StatelessWidget {
                             fontSize: 12.sp,
                             height: 1.5,
                             letterSpacing: 0,
-                            color: Color(0xff444748),
+                            color: const Color(0xff444748),
                           ),
                         ),
                       ],
