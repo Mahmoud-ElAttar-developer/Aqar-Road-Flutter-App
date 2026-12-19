@@ -54,4 +54,19 @@ class SearchRemoteDataSource {
         .map((json) => PropertyCardModel.fromJson(json))
         .toList();
   }
+    Future<List<Map<String, String>>> getActivePropertyTypes() async {
+    final response = await _dioClient.get('/api/PropertyTypes/active');
+    final data = response.data;
+    if (data is! List) return [];
+
+    return data
+        .whereType<Map<String, dynamic>>()
+        .map((item) => {
+              'id': item['id']?.toString() ?? '',
+              'name': item['name']?.toString() ?? '',
+            })
+        .where((e) => e['id']!.isNotEmpty && e['name']!.isNotEmpty)
+        .toList();
+  }
+
 }
