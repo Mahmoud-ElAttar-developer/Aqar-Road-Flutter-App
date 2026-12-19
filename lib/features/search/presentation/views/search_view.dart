@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
@@ -16,7 +17,7 @@ class SearchView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => SearchCubit(),
+      create: (context) => getIt<SearchCubit>()..fetchProperties(),
       child: Builder(
         builder: (context) {
           return Scaffold(
@@ -74,20 +75,25 @@ class SearchView extends StatelessWidget {
                         child: TextField(
                           textAlign: TextAlign.right,
                           onChanged: (value) {
-                            context.read<SearchCubit>().updateSearchQuery(value);
+                            context.read<SearchCubit>().updateSearchQuery(
+                              value,
+                            );
                           },
                           decoration: InputDecoration(
                             hintText: '...ابحث عن كمبوند أو مدينة',
-                            hintStyle: AppTextStyles.cairoFont10SecondaryMediumW500(
-                              fontSize: 12,
-                            ),
+                            hintStyle:
+                                AppTextStyles.cairoFont10SecondaryMediumW500(
+                                  fontSize: 12,
+                                ),
                             prefixIcon: Icon(
                               Icons.search,
                               color: AppColors.colorTextSecondary,
                               size: 20.sp,
                             ),
                             filled: true,
-                            fillColor: AppColors.lightGrey.withValues(alpha: 0.5),
+                            fillColor: AppColors.lightGrey.withValues(
+                              alpha: 0.5,
+                            ),
                             contentPadding: EdgeInsets.symmetric(
                               horizontal: AppSpacing.s12,
                             ),
@@ -106,6 +112,14 @@ class SearchView extends StatelessWidget {
                       builder: (context, state) {
                         final cubit = context.read<SearchCubit>();
                         final properties = cubit.properties;
+                        if (state is SearchLoading) {
+                          return const Center(
+                            child: CircularProgressIndicator(),
+                          );
+                        }
+                        if (state is SearchError) {
+                          return Center(child: Text(state.message));
+                        }
 
                         return Column(
                           children: [
@@ -114,11 +128,13 @@ class SearchView extends StatelessWidget {
                               children: [
                                 Text(
                                   cubit.currentSort,
-                                  style: AppTextStyles.cairoFont12DarkGoldHoverSemiBoldW600(),
+                                  style:
+                                      AppTextStyles.cairoFont12DarkGoldHoverSemiBoldW600(),
                                 ),
                                 Text(
                                   'النتائج المتاحة (${properties.length})',
-                                  style: AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(),
+                                  style:
+                                      AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(),
                                 ),
                               ],
                             ),
