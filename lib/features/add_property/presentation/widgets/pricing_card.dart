@@ -6,8 +6,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
-import 'package:real_estate_app/features/add_property/presentation/view_models/add_property_cubit.dart';
-import 'package:real_estate_app/features/add_property/presentation/view_models/add_property_state.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_pricing/property_pricing_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_pricing/property_pricing_state.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/custom_field_label.dart';
 
 class PricingCard extends StatelessWidget {
@@ -31,6 +31,40 @@ class PricingCard extends StatelessWidget {
         maintainCursorPosition: true,
       );
 
+  static final _invalidCharacter = RegExp(r'[^0-9,]');
+  static final _priceInput = TextInputFormatter.withFunction((
+    oldValue,
+    newValue,
+  ) {
+    final text = newValue.text;
+    if (_invalidCharacter.hasMatch(text)) return oldValue;
+
+    // Keep the 15-character input limit without truncating a paste.
+    // Grouping may have made the previous display longer, so allow deletion.
+    if (text.length > 15 &&
+        text.replaceAll(',', '').length >=
+            oldValue.text.replaceAll(',', '').length) {
+      return oldValue;
+    }
+
+    // Only existing commas may be temporarily out of place during editing.
+    if (text.contains(',') &&
+        PropertyPricingCubit.parsePriceText(text) == null) {
+      final cursor = newValue.selection.end;
+      final selection = oldValue.selection;
+      if (cursor < 0 || !selection.isValid) return oldValue;
+      final left = text.substring(0, cursor);
+      final prefix = left.substring(0, left.lastIndexOf(',') + 1);
+      if (!selection.textBefore(oldValue.text).startsWith(prefix) ||
+          !selection
+              .textAfter(oldValue.text)
+              .endsWith(text.substring(cursor))) {
+        return oldValue;
+      }
+    }
+    return _priceFormatter.formatEditUpdate(oldValue, newValue);
+  });
+
   OutlineInputBorder _border(Color color) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(10),
     borderSide: BorderSide(color: color),
@@ -38,8 +72,7 @@ class PricingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AddPropertyCubit>();
-
+    final cubit = context.read<PropertyPricingCubit>();
     return SizedBox(
       width: double.infinity,
       child: Material(
@@ -84,10 +117,7 @@ class PricingCard extends StatelessWidget {
                 controller: priceController,
                 keyboardType: TextInputType.number,
                 textInputAction: TextInputAction.done,
-                inputFormatters: [
-                  LengthLimitingTextInputFormatter(15),
-                  _priceFormatter,
-                ],
+                inputFormatters: [_priceInput],
                 onChanged: onPriceChanged,
                 validator: priceValidator,
                 style: AppTextStyles.cairoFont16BlueBoldW700(
@@ -140,7 +170,7 @@ class PricingCard extends StatelessWidget {
                 ),
               ),
 
-              BlocBuilder<AddPropertyCubit, AddPropertyState>(
+              BlocBuilder<PropertyPricingCubit, PropertyPricingState>(
                 buildWhen: (previous, current) =>
                     previous.price != current.price,
                 builder: (context, state) {
@@ -189,7 +219,7 @@ class PricingCard extends StatelessWidget {
               const Divider(color: AppColors.lightGrey, height: 1),
               SizedBox(height: AppSpacing.v8),
 
-              BlocBuilder<AddPropertyCubit, AddPropertyState>(
+              BlocBuilder<PropertyPricingCubit, PropertyPricingState>(
                 buildWhen: (previous, current) =>
                     previous.isNegotiable != current.isNegotiable ||
                     previous.includesMaintenanceAndGarage !=
@@ -201,14 +231,13 @@ class PricingCard extends StatelessWidget {
                         icon: Icons.handshake_outlined,
                         label: 'قابل للتفاوض البسيط عند الجدية',
                         value: state.isNegotiable,
-                        onChanged: (_) => cubit.toggleNegotiable(),
+                        onChanged: cubit.setNegotiable,
                       ),
                       _buildToggle(
                         icon: Icons.verified_user_outlined,
                         label: 'السعر شامل وديعة الصيانة ورسوم الجراج',
                         value: state.includesMaintenanceAndGarage,
-                        onChanged: (_) =>
-                            cubit.toggleIncludesMaintenanceAndGarage(),
+                        onChanged: cubit.setIncludesMaintenanceAndGarage,
                       ),
                     ],
                   );

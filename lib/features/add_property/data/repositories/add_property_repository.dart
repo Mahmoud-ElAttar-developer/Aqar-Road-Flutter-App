@@ -17,4 +17,10 @@ abstract class AddPropertyRepository {
   });
 
   Future<List<PropertyMediaModel>> getPropertyMedia(String propertyId);
+
+  Future<void> updatePropertyStatus({
+    required String propertyId,
+    required String targetStatus,
+    String? reason,
+  });
 }

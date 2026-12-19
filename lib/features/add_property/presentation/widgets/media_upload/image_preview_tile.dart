@@ -25,7 +25,7 @@ class ImagePreviewTile extends StatelessWidget {
         onRemove != null &&
         status != MediaUploadStatus.uploading &&
         status != MediaUploadStatus.uploaded;
-    final localPath = image.localPath ?? image.url;
+    final localPath = image.localPath;
     final remoteUrl = image.remoteUrl;
 
     return Stack(

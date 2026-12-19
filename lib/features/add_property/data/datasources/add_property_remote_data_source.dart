@@ -90,4 +90,18 @@ class AddPropertyRemoteDataSource {
       return PropertyMediaModel.fromJson(Map<String, dynamic>.from(item));
     }).toList();
   }
+
+  Future<void> updatePropertyStatus({
+    required String propertyId,
+    required String targetStatus,
+    String? reason,
+  }) async {
+    await dioClient.patch(
+      '${ApiConstants.propertiesEndpoint}/$propertyId/status',
+      data: {
+        'targetStatus': targetStatus,
+        'reason': reason,
+      },
+    );
+  }
 }

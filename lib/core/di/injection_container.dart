@@ -2,7 +2,12 @@ import 'package:get_it/get_it.dart';
 import 'package:real_estate_app/features/add_property/data/datasources/add_property_remote_data_source.dart';
 import 'package:real_estate_app/features/add_property/data/repositories/add_property_repository.dart';
 import 'package:real_estate_app/features/add_property/data/repositories/add_property_repository_impl.dart';
-import 'package:real_estate_app/features/add_property/presentation/view_models/add_property_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/basic_info/basic_info_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_details/property_details_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_media/property_media_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_pricing/property_pricing_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/add_property/add_property_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_location/property_location_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:real_estate_app/core/constants/api_constants.dart';
@@ -162,20 +167,25 @@ Future<void> setupDependencies() async {
     () => HomeCubit(homeRepository: getIt<HomeRepository>()),
   );
 
-    // Add Property
+  // Add Property
   getIt.registerLazySingleton<AddPropertyRemoteDataSource>(
     () => AddPropertyRemoteDataSource(getIt<DioClient>()),
   );
 
   getIt.registerLazySingleton<AddPropertyRepository>(
-    () => AddPropertyRepositoryImpl(
-      getIt<AddPropertyRemoteDataSource>(),
-    ),
+    () => AddPropertyRepositoryImpl(getIt<AddPropertyRemoteDataSource>()),
   );
-  // Add Property Cubit
-getIt.registerFactory<AddPropertyCubit>(
-  () => AddPropertyCubit(
-    repository: getIt<AddPropertyRepository>(),
-  ),
-);
+  // Each add-property flow owns its form cubits.
+  getIt.registerFactory<BasicInfoCubit>(
+    () => BasicInfoCubit(repository: getIt<AddPropertyRepository>()),
+  );
+  getIt.registerFactory<PropertyDetailsCubit>(PropertyDetailsCubit.new);
+  getIt.registerFactory<PropertyLocationCubit>(PropertyLocationCubit.new);
+  getIt.registerFactory<PropertyMediaCubit>(
+    () => PropertyMediaCubit(repository: getIt<AddPropertyRepository>()),
+  );
+  getIt.registerFactory<PropertyPricingCubit>(PropertyPricingCubit.new);
+  getIt.registerFactory<AddPropertyCubit>(
+    () => AddPropertyCubit(repository: getIt<AddPropertyRepository>()),
+  );
 }

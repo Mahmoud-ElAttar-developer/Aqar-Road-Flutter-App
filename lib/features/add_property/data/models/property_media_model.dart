@@ -17,15 +17,24 @@ class PropertyMediaModel {
   });
 
   factory PropertyMediaModel.fromJson(Map<String, dynamic> json) {
+    final id = json['id'];
+    final url = json['url'];
+    if (id is! String ||
+        id.trim().isEmpty ||
+        url is! String ||
+        url.trim().isEmpty) {
+      throw const FormatException('Invalid property media response.');
+    }
+
     final rawSortOrder = json['sortOrder'];
     final parsedSortOrder = rawSortOrder is num
         ? rawSortOrder.toInt()
         : int.tryParse(rawSortOrder?.toString() ?? '') ?? 0;
 
     return PropertyMediaModel(
-      id: (json['id'] ?? '').toString(),
+      id: id.trim(),
       type: (json['type'] ?? 'Image').toString(),
-      url: (json['url'] ?? '').toString(),
+      url: url.trim(),
       contentType: json['contentType']?.toString(),
       sortOrder: parsedSortOrder,
       isPrimary: (json['isPrimary'] as bool?) ?? false,

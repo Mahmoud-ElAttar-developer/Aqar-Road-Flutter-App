@@ -43,4 +43,24 @@ class AddPropertyResponseModel {
       country: json['country']?.toString() ?? '',
     );
   }
+
+  AddPropertyResponseModel copyWith({
+    String? status,
+    String? publicationState,
+  }) {
+    return AddPropertyResponseModel(
+      id: id,
+      title: title,
+      purpose: purpose,
+      status: status ?? this.status,
+      publicationState: publicationState ?? this.publicationState,
+      ownerId: ownerId,
+      propertyTypeId: propertyTypeId,
+      price: price,
+      currency: currency,
+      city: city,
+      state: state,
+      country: country,
+    );
+  }
 }

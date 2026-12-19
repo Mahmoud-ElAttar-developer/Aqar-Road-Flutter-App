@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -8,8 +7,8 @@ import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/core/validators/form_validators.dart';
 import 'package:real_estate_app/core/widgets/custom_text_field.dart';
 import 'package:real_estate_app/features/add_property/data/models/property_purpose_label.dart';
-import 'package:real_estate_app/features/add_property/presentation/view_models/add_property_cubit.dart';
-import 'package:real_estate_app/features/add_property/presentation/view_models/add_property_state.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/basic_info/basic_info_cubit.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/basic_info/basic_info_state.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/custom_selectable_chips.dart';
 import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
 import 'package:real_estate_app/features/search/data/models/filter_option_model.dart';
@@ -29,11 +28,7 @@ class BasicInfoForm extends StatelessWidget {
       .where((purpose) => purpose != PropertyPurpose.unknown)
       .toList();
 
-  static const List<String> _rentPeriods = [
-    'Daily',
-    'Monthly',
-    'Yearly',
-  ];
+  static const List<String> _rentPeriods = ['Daily', 'Monthly', 'Yearly'];
 
   static String _rentPeriodLabel(String period) {
     switch (period) {
@@ -50,7 +45,7 @@ class BasicInfoForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AddPropertyCubit>();
+    final cubit = context.read<BasicInfoCubit>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,13 +61,12 @@ class BasicInfoForm extends StatelessWidget {
 
         SizedBox(height: AppSpacing.v24),
 
-        BlocBuilder<AddPropertyCubit, AddPropertyState>(
+        BlocBuilder<BasicInfoCubit, BasicInfoState>(
           buildWhen: (previous, current) =>
-              previous.options != current.options ||
+              previous.propertyTypes != current.propertyTypes ||
               previous.propertyType != current.propertyType,
           builder: (context, state) {
-            final types =
-                state.options?.propertyTypes ?? const <FilterOptionModel>[];
+            final types = state.propertyTypes;
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,7 +89,7 @@ class BasicInfoForm extends StatelessWidget {
 
         SizedBox(height: AppSpacing.v24),
 
-        BlocBuilder<AddPropertyCubit, AddPropertyState>(
+        BlocBuilder<BasicInfoCubit, BasicInfoState>(
           buildWhen: (previous, current) =>
               previous.purpose != current.purpose ||
               previous.rentPeriod != current.rentPeriod,

@@ -43,7 +43,7 @@ class ImagesDropzone extends StatelessWidget {
               ),
               SizedBox(height: AppSpacing.v8),
               Text(
-                'اسحب الصور هنا أو اضغط للرفع',
+                'اضغط هنا لاختيار الصور',
                 textAlign: TextAlign.center,
                 style: AppTextStyles.cairoFont14SecondaryMediumW500(
                   fontSize: 13,

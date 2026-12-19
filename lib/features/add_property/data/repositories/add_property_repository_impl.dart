@@ -39,4 +39,17 @@ class AddPropertyRepositoryImpl implements AddPropertyRepository {
   Future<List<PropertyMediaModel>> getPropertyMedia(String propertyId) {
     return remoteDataSource.getPropertyMedia(propertyId);
   }
+
+  @override
+  Future<void> updatePropertyStatus({
+    required String propertyId,
+    required String targetStatus,
+    String? reason,
+  }) {
+    return remoteDataSource.updatePropertyStatus(
+      propertyId: propertyId,
+      targetStatus: targetStatus,
+      reason: reason,
+    );
+  }
 }
