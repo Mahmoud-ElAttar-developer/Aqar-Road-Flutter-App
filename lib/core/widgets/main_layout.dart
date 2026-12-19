@@ -6,10 +6,10 @@ import 'package:real_estate_app/features/appointments/presentation/views/appoint
 import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_cubit.dart';
 import 'package:real_estate_app/features/home/presentation/views/home_page.dart';
-import 'package:real_estate_app/features/my_properties/presentation/views/my_properties_view.dart';
 import 'package:real_estate_app/features/profile/presentation/views/profile_view.dart';
 
 import '../../features/add_property/presentation/views/add_property_basic_info_view.dart';
+import '../../features/add_property/presentation/views/owner_properties_view.dart';
 
 class MainLayout extends StatefulWidget {
   const MainLayout({super.key});
@@ -23,7 +23,7 @@ class _MainLayoutState extends State<MainLayout> {
 
   final List<Widget> _pages = [
     const HomePage(),
-    const MyPropertiesView(),
+    const OwnerPropertiesView(),
     const SizedBox(),
     const AppointmentsView(),
     const ProfileView(),
@@ -44,14 +44,22 @@ class _MainLayoutState extends State<MainLayout> {
         body: _pages[_currentIndex],
         bottomNavigationBar: CustomBottomNavBar(
           currentIndex: _currentIndex,
-          onTap: (index) {
+          onTap: (index) async {
             if (index == 2) {
-              Navigator.push(
+              final submitted = await Navigator.push<bool>(
                 context,
                 MaterialPageRoute(
+                  settings: const RouteSettings(name: '/add-property'),
                   builder: (context) => const AddPropertyBasicInfoView(),
                 ),
               );
+              if (mounted && submitted == true) {
+                setState(() {
+                  // Reload even when submission started on the owner's tab.
+                  _pages[1] = OwnerPropertiesView(key: UniqueKey());
+                  _currentIndex = 1;
+                });
+              }
             } else {
               setState(() {
                 _currentIndex = index;

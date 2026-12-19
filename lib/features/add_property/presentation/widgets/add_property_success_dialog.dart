@@ -7,38 +7,20 @@ import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 
 class AddPropertySuccessDialog extends StatelessWidget {
-  const AddPropertySuccessDialog({
-    super.key,
-    required this.onReturnToDashboard,
-    required this.onViewProperty,
-  });
+  const AddPropertySuccessDialog({super.key});
 
-  final VoidCallback onReturnToDashboard;
-  final VoidCallback onViewProperty;
-
-  static Future<void> show(
-    BuildContext context, {
-    required VoidCallback onReturnToDashboard,
-    required VoidCallback onViewProperty,
-  }) {
+  static Future<void> show(BuildContext context) {
     return showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (dialogContext) => AddPropertySuccessDialog(
-        onReturnToDashboard: () {
-          Navigator.of(dialogContext).pop();
-          onReturnToDashboard();
-        },
-        onViewProperty: () {
-          Navigator.of(dialogContext).pop();
-          onViewProperty();
-        },
-      ),
+      builder: (_) => const AddPropertySuccessDialog(),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    void close() => Navigator.of(context).pop();
+
     return PopScope(
       canPop: false,
       child: Dialog(
@@ -93,7 +75,7 @@ class AddPropertySuccessDialog extends StatelessWidget {
               SizedBox(height: AppSpacing.v24),
               CustomPrimaryButton(
                 text: 'العودة إلى لوحة التحكم',
-                onPressed: onReturnToDashboard,
+                onPressed: close,
                 backgroundColor: AppColors.normalBlue,
                 textColor: Colors.white,
                 hoverColor: AppColors.normalBlueHover,
@@ -104,7 +86,7 @@ class AddPropertySuccessDialog extends StatelessWidget {
               ),
               SizedBox(height: AppSpacing.v8),
               TextButton(
-                onPressed: onViewProperty,
+                onPressed: close,
                 child: Text(
                   'عرض العقار',
                   style:

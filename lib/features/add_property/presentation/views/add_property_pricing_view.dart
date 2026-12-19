@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
@@ -67,20 +66,15 @@ class _AddPropertyPricingViewState extends State<AddPropertyPricingView> {
     );
   }
 
-  void _showSuccessDialog() {
-    final navigator = Navigator.of(context);
-    final messenger = ScaffoldMessenger.of(context);
+  Future<void> _showSuccessDialog() async {
+    await AddPropertySuccessDialog.show(context);
+    if (!mounted) return;
 
-    AddPropertySuccessDialog.show(
-      context,
-      onReturnToDashboard: () => navigator.popUntil((route) => route.isFirst),
-      onViewProperty: () {
-        navigator.popUntil((route) => route.isFirst);
-        messenger.showSnackBar(
-          const SnackBar(content: Text('سيتم تفعيل عرض العقار قريباً')),
-        );
-      },
+    final navigator = Navigator.of(context);
+    navigator.popUntil(
+      (route) => route.settings.name == '/add-property' || route.isFirst,
     );
+    if (navigator.canPop()) navigator.pop(true);
   }
 
   @override
