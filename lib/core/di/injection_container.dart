@@ -1,4 +1,8 @@
 import 'package:get_it/get_it.dart';
+import 'package:real_estate_app/features/add_property/data/datasources/add_property_remote_data_source.dart';
+import 'package:real_estate_app/features/add_property/data/repositories/add_property_repository.dart';
+import 'package:real_estate_app/features/add_property/data/repositories/add_property_repository_impl.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/add_property_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:real_estate_app/core/constants/api_constants.dart';
@@ -157,4 +161,21 @@ Future<void> setupDependencies() async {
   getIt.registerFactory<HomeCubit>(
     () => HomeCubit(homeRepository: getIt<HomeRepository>()),
   );
+
+    // Add Property
+  getIt.registerLazySingleton<AddPropertyRemoteDataSource>(
+    () => AddPropertyRemoteDataSource(getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<AddPropertyRepository>(
+    () => AddPropertyRepositoryImpl(
+      getIt<AddPropertyRemoteDataSource>(),
+    ),
+  );
+  // Add Property Cubit
+getIt.registerFactory<AddPropertyCubit>(
+  () => AddPropertyCubit(
+    repository: getIt<AddPropertyRepository>(),
+  ),
+);
 }
