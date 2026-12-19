@@ -1,9 +1,14 @@
 import 'package:dio/dio.dart';
+import 'package:real_estate_app/core/errors/error_handler.dart';
 import 'package:real_estate_app/features/appointments/data/datasources/appointment_remote_data_source.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_create_model.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_inquiry_model.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_model.dart';
+import 'package:real_estate_app/features/appointments/data/models/appointment_property_list_model.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_property_model.dart';
+import 'package:real_estate_app/features/appointments/data/models/appointment_status.dart';
+import 'package:real_estate_app/features/appointments/data/models/change_appointment_status_request_model.dart';
+import 'package:real_estate_app/features/appointments/data/models/reschedule_appointment_request_model.dart';
 
 class AppointmentException implements Exception {
   final String message;
