@@ -12,14 +12,22 @@ import 'package:real_estate_app/features/search/presentation/widgets/search_resu
 import 'package:real_estate_app/features/search/presentation/widgets/sort_bottom_sheet.dart';
 
 class SearchView extends StatelessWidget {
-  const SearchView({super.key});
+  final bool openFilterOnStart;
+  const SearchView({super.key, this.openFilterOnStart = false});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => getIt<SearchCubit>()..fetchProperties(),
+      create: (context) => getIt<SearchCubit>()
+        ..loadPropertyTypes()
+        ..fetchProperties(),
       child: Builder(
         builder: (context) {
+          if (openFilterOnStart) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              _openFilterSheet(context);
+            });
+          }
           return Scaffold(
             backgroundColor: Colors.white,
             appBar: AppBar(
@@ -176,6 +184,10 @@ class SearchView extends StatelessWidget {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => FilterBottomSheet(
+        availablePropertyTypes: searchCubit.propertyTypesList
+            .map((e) => e['name']!)
+            .toList(),
+        initialFilters: searchCubit.activeFilters,
         onApplyFilters: (filters) {
           searchCubit.applyFilters(filters);
         },

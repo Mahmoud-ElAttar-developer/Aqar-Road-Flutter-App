@@ -1,8 +1,6 @@
 import 'dart:async';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../home/data/models/property_card_model.dart';
 import '../../data/repositories/search_repository.dart';
 
@@ -26,15 +24,25 @@ class SearchCubit extends Cubit<SearchState> {
   };
 
   List<Map<String, dynamic>> properties = [];
+  List<Map<String, String>> propertyTypesList = [];
+
+  Future<void> loadPropertyTypes() async {
+    try {
+      propertyTypesList = await _searchRepository.getActivePropertyTypes();
+    } catch (_) {}
+  }
 
   Future<void> fetchProperties() async {
     emit(SearchLoading());
     try {
       final sortParams = _mapSortOption(currentSort);
-      final cityFilter = activeFilters['city'];
-      final cityParam = (cityFilter != null && cityFilter != 'كل المدن')
-          ? cityFilter
-          : null;
+            final cityFilter = activeFilters['city'];
+      final cityKeyword =
+          (cityFilter != null && cityFilter != 'كل المدن') ? cityFilter : '';
+
+      final combinedKeyword = [searchQuery.trim(), cityKeyword]
+          .where((s) => s.isNotEmpty)
+          .join(' ');
 
       final statusFilter = activeFilters['status'];
       String? purposeParam;
@@ -44,27 +52,44 @@ class SearchCubit extends Cubit<SearchState> {
         purposeParam = 'Rent';
       }
 
+      final selectedTypeName = activeFilters['propertyType'];
+      String? propertyTypeIdParam;
+      if (selectedTypeName != null && selectedTypeName.isNotEmpty) {
+        final match = propertyTypesList.firstWhere(
+          (e) => e['name'] == selectedTypeName,
+          orElse: () => {},
+        );
+        if (match['id'] != null && match['id']!.isNotEmpty) {
+          propertyTypeIdParam = match['id'];
+        }
+      }
+
+      final priceBounds = _parsePriceFilter(
+        activeFilters['budget'],
+        activeFilters['priceRange'],
+      );
+
       final results = await _searchRepository.searchProperties(
-        keyword: searchQuery,
-        city: cityParam,
+        keyword:combinedKeyword,
+        minPrice: priceBounds['min'],
+        maxPrice: priceBounds['max'],
+        propertyTypeId: propertyTypeIdParam,
         purpose: purposeParam,
         sortBy: sortParams['sortBy'],
         sortDirection: sortParams['sortDirection'],
       );
 
       properties = results.map(_mapPropertyToCardMap).toList();
+
       if (currentSort == 'السعر: من الأقل إلى الأعلى') {
-        properties.sort(
-          (a, b) => (a['price'] as num).compareTo(b['price'] as num),
-        );
+        properties
+            .sort((a, b) => (a['price'] as num).compareTo(b['price'] as num));
       } else if (currentSort == 'السعر: من الأعلى إلى الأقل') {
-        properties.sort(
-          (a, b) => (b['price'] as num).compareTo(a['price'] as num),
-        );
+        properties
+            .sort((a, b) => (b['price'] as num).compareTo(a['price'] as num));
       } else if (currentSort == 'المساحة: من الأكبر إلى الأصغر') {
-        properties.sort(
-          (a, b) => (b['area'] as num).compareTo(a['area'] as num),
-        );
+        properties
+            .sort((a, b) => (b['area'] as num).compareTo(a['area'] as num));
       }
 
       _emitUpdatedState();
@@ -94,6 +119,25 @@ class SearchCubit extends Cubit<SearchState> {
   void selectSort(String sortOption) {
     currentSort = sortOption;
     fetchProperties();
+  }
+
+  Map<String, double?> _parsePriceFilter(String? budget, String? priceRange) {
+    final selected =
+        (priceRange != null && priceRange != 'أي سعر') ? priceRange : budget;
+
+    if (selected == null || selected == 'أي سعر') {
+      return {'min': null, 'max': null};
+    }
+    if (selected.contains('أقل من 5') || selected.contains('1M - 3M')) {
+      return {'min': null, 'max': 3000000};
+    }
+    if (selected.contains('5 - 10') || selected.contains('3M - 7M')) {
+      return {'min': 3000000, 'max': 7000000};
+    }
+    if (selected.contains('أكثر من 10')) {
+      return {'min': 7000000, 'max': null};
+    }
+    return {'min': null, 'max': null};
   }
 
   Map<String, String?> _mapSortOption(String sortOption) {
@@ -128,14 +172,12 @@ class SearchCubit extends Cubit<SearchState> {
   }
 
   void _emitUpdatedState() {
-    emit(
-      SearchFiltersUpdated(
-        query: searchQuery,
-        currentSort: currentSort,
-        activeFilters: activeFilters,
-        properties: properties,
-      ),
-    );
+    emit(SearchFiltersUpdated(
+      query: searchQuery,
+      currentSort: currentSort,
+      activeFilters: activeFilters,
+      properties: properties,
+    ));
   }
 
   @override

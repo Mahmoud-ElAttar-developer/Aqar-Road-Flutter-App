@@ -32,4 +32,8 @@ class SearchRepository {
       pageSize: pageSize,
     );
   }
+
+  Future<List<Map<String, String>>> getActivePropertyTypes() {
+    return remoteDataSource.getActivePropertyTypes();
+  }
 }
