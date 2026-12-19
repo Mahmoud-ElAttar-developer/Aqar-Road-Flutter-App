@@ -1,11 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:real_estate_app/core/errors/error_handler.dart';
 import 'package:real_estate_app/features/appointments/data/datasources/appointment_remote_data_source.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_model.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_property_model.dart';
-import 'package:real_estate_app/features/appointments/data/models/appointment_status.dart';
-import 'package:real_estate_app/features/appointments/data/models/change_appointment_status_request_model.dart';
-import 'package:real_estate_app/features/appointments/data/models/reschedule_appointment_request_model.dart';
 
 class AppointmentException implements Exception {
   final String message;
@@ -125,6 +121,31 @@ class AppointmentRepository {
       );
     } catch (error) {
       throw ErrorHandler.handle(error);
+    }
+  }
+
+  Future<List<AppointmentPropertyListModel>> getProperties() async {
+    try {
+      return await remoteDataSource.getProperties();
+    } on DioException catch (e) {
+      final responseData = e.response?.data;
+      String message = 'حدث خطأ أثناء تحميل العقارات';
+
+      if (responseData is Map<String, dynamic>) {
+        message =
+            responseData['detail'] ??
+            responseData['message'] ??
+            responseData['title'] ??
+            message;
+      } else if (e.message != null) {
+        message = e.message!;
+      }
+
+      throw AppointmentException(message);
+    } on FormatException {
+      throw const AppointmentException(
+        'تنسيق بيانات العقارات المستلمة من السيرفر غير صحيح',
+      );
     }
   }
 }

@@ -1,10 +1,7 @@
-import 'package:dio/dio.dart';
 import 'package:real_estate_app/core/constants/api_constants.dart';
 import 'package:real_estate_app/core/network/dio_client.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_model.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_property_model.dart';
-import 'package:real_estate_app/features/appointments/data/models/change_appointment_status_request_model.dart';
-import 'package:real_estate_app/features/appointments/data/models/reschedule_appointment_request_model.dart';
 
 class AppointmentRemoteDataSource {
   final DioClient dio;
@@ -101,5 +98,24 @@ class AppointmentRemoteDataSource {
     }
 
     return getAppointment(appointmentId);
+  }
+
+  Future<List<AppointmentPropertyListModel>> getProperties() async {
+    final response = await dio.get(ApiConstants.propertiesEndpoint);
+
+    final responseData = response.data;
+
+    if (responseData is! Map<String, dynamic> ||
+        responseData['items'] is! List) {
+      throw const FormatException('Invalid properties response format');
+    }
+
+    final List<dynamic> data = responseData['items'];
+
+    return data.map((json) {
+      return AppointmentPropertyListModel.fromJson(
+        Map<String, dynamic>.from(json as Map),
+      );
+    }).toList();
   }
 }
