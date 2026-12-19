@@ -9,6 +9,9 @@ import 'package:real_estate_app/features/notifications/presentation/view_models/
 import 'package:real_estate_app/features/property/data/datasources/property_remote_data_source.dart';
 import 'package:real_estate_app/features/property/data/repositories/property_repository.dart';
 import 'package:real_estate_app/features/property/presentation/view_models/property_details_cubit.dart';
+import 'package:real_estate_app/features/search/data/datasources/search_remote_data_source.dart';
+import 'package:real_estate_app/features/search/data/repositories/search_repository.dart';
+import 'package:real_estate_app/features/search/presentation/view_models/search_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/appointments/presentation/view_models/appointment_details_cubit.dart';
