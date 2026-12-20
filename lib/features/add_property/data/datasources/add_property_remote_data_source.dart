@@ -42,11 +42,7 @@ class AddPropertyRemoteDataSource {
     final List<dynamic> data = response.data as List<dynamic>;
 
     return data
-        .map(
-          (item) => FilterOptionModel.fromJson(
-            item as Map<String, dynamic>,
-          ),
-        )
+        .map((item) => FilterOptionModel.fromJson(item as Map<String, dynamic>))
         .toList();
   }
 
@@ -127,10 +123,7 @@ class AddPropertyRemoteDataSource {
   }) async {
     await dioClient.patch(
       '${ApiConstants.propertiesEndpoint}/$propertyId/status',
-      data: {
-        'targetStatus': targetStatus,
-        'reason': reason,
-      },
+      data: {'targetStatus': targetStatus, 'reason': reason},
     );
   }
 }

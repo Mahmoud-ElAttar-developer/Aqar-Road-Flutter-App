@@ -5,7 +5,6 @@ import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/custom_stepper.dart';
 
-
 class AddPropertyHeader extends StatelessWidget {
   const AddPropertyHeader({super.key, required this.currentStep});
 

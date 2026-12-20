@@ -6,15 +6,42 @@ import 'package:real_estate_app/features/search/data/models/filter_option_model.
 import 'basic_info_state.dart';
 
 class BasicInfoCubit extends Cubit<BasicInfoState> {
-  BasicInfoCubit({required this.repository}) : super(BasicInfoState());
+  BasicInfoCubit({required this.repository})
+      : super(const BasicInfoState());
+
   final AddPropertyRepository repository;
 
   Future<void> loadOptions() async {
+    emit(
+      state.copyWith(
+        status: BasicInfoStatus.loading,
+        clearError: true,
+        propertyTypes: const [],
+      ),
+    );
+
     try {
       final types = await repository.getActivePropertyTypes();
-      if (!isClosed) emit(state.copyWith(propertyTypes: types));
-    } catch (_) {
-      // Keep the initial mock types when the request fails.
+
+      if (isClosed) return;
+
+      emit(
+        state.copyWith(
+          status: BasicInfoStatus.success,
+          propertyTypes: types,
+          clearError: true,
+        ),
+      );
+    } catch (error) {
+      if (isClosed) return;
+
+      emit(
+        state.copyWith(
+          status: BasicInfoStatus.error,
+          propertyTypes: const [],
+          errorMessage: 'تعذر تحميل أنواع العقارات. تأكدي من الاتصال بالإنترنت وحاولي مرة أخرى.',
+        ),
+      );
     }
   }
 

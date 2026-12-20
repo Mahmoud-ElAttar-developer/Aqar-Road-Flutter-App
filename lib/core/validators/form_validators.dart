@@ -159,4 +159,74 @@ class FormValidators {
 
     return null;
   }
+
+  // Validates Egyptian postal code (5 digits).
+static String? validateEgyptianPostalCode(String? value) {
+  if (value == null || value.trim().isEmpty) {
+    return 'الرمز البريدي مطلوب';
+  }
+
+  if (!RegExp(r'^[0-9]{5}$').hasMatch(value.trim())) {
+    return 'الرمز البريدي يجب أن يتكون من 5 أرقام';
+  }
+
+  return null;
+}
+
+// Validates a positive numeric value.
+static String? validatePositiveNumber(String? value) {
+  if (value == null || value.trim().isEmpty) {
+    return 'هذا الحقل مطلوب';
+  }
+
+  final number = double.tryParse(value.trim());
+
+  if (number == null) {
+    return 'أدخل رقمًا صحيحًا';
+  }
+
+  if (!number.isFinite || number <= 0) {
+    return 'يجب أن تكون القيمة أكبر من صفر';
+  }
+
+  return null;
+}
+
+// Validates a positive integer.
+static String? validatePositiveInteger(String? value) {
+  if (value == null || value.trim().isEmpty) {
+    return 'هذا الحقل مطلوب';
+  }
+
+  final number = int.tryParse(value.trim());
+
+  if (number == null) {
+    return 'أدخل عددًا صحيحًا';
+  }
+
+  if (number <= 0) {
+    return 'يجب أن يكون العدد أكبر من صفر';
+  }
+
+  return null;
+}
+
+// Validates a non-negative integer (zero is allowed).
+static String? validateNonNegativeInteger(String? value) {
+  if (value == null || value.trim().isEmpty) {
+    return 'هذا الحقل مطلوب';
+  }
+
+  final number = int.tryParse(value.trim());
+
+  if (number == null) {
+    return 'أدخل عددًا صحيحًا';
+  }
+
+  if (number < 0) {
+    return 'لا يمكن أن تكون القيمة أقل من صفر';
+  }
+
+  return null;
+}
 }

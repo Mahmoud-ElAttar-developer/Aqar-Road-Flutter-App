@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:latlong2/latlong.dart';
@@ -85,54 +86,63 @@ class DetailsForm extends StatelessWidget {
 
         SizedBox(height: AppSpacing.v16),
 
-        // City.
+        // City: enabled only after selecting a governorate.
         BlocBuilder<PropertyDetailsCubit, PropertyDetailsState>(
-          buildWhen: (previous, current) => previous.city != current.city,
+          buildWhen: (previous, current) =>
+              previous.governorate != current.governorate ||
+              previous.city != current.city,
           builder: (context, state) {
             return CustomDropdownField<FilterOptionModel>(
               label: 'المدينة',
-              hint: 'اختر المدينة',
+              hint: state.governorate == null
+                  ? 'اختر المحافظة أولًا'
+                  : 'اختر المدينة',
               items: state.cities,
               labelOf: (city) => city.name,
               value: state.city,
+              enabled: state.governorate != null,
               fillColor: AppColors.lightGoldHover,
               onChanged: cubit.selectCity,
-              validator: (city) => FormValidators.validateRequired(city?.name),
+              validator: (city) =>
+                  FormValidators.validateRequired(city?.name),
             );
           },
         ),
 
         SizedBox(height: AppSpacing.v16),
 
-        // District.
+        // District: optional, enabled only when districts are available.
         BlocBuilder<PropertyDetailsCubit, PropertyDetailsState>(
           buildWhen: (previous, current) =>
+              previous.city != current.city ||
               previous.districts != current.districts ||
               previous.district != current.district,
           builder: (context, state) {
             return CustomDropdownField<FilterOptionModel>(
               label: 'الحي / المنطقة',
-              hint: 'مثال القطامية',
+              hint: state.city == null
+                  ? 'اختر المدينة أولًا'
+                  : 'اختر الحي / المنطقة',
               items: state.districts,
               labelOf: (district) => district.name,
               value: state.district,
+              enabled: state.city != null && state.districts.isNotEmpty,
               fillColor: AppColors.lightGoldHover,
               onChanged: cubit.selectDistrict,
-              validator: (district) =>
-                  FormValidators.validateRequired(district?.name),
             );
           },
         ),
 
         SizedBox(height: AppSpacing.v16),
 
-        // Property address.
+        // Detailed property address.
         const CustomFieldLabel(label: 'العنوان بالتفصيل'),
         SizedBox(height: AppSpacing.v8),
         CustomTextField(
           controller: addressController,
           hint: 'أدخل العنوان بالتفصيل',
           fillColor: AppColors.lightGoldHover,
+          validator: FormValidators.validateRequired,
         ),
 
         SizedBox(height: AppSpacing.v16),
@@ -145,6 +155,7 @@ class DetailsForm extends StatelessWidget {
           hint: 'أدخل الرمز البريدي',
           type: CustomTextFieldType.number,
           fillColor: AppColors.lightGoldHover,
+          validator: FormValidators.validateEgyptianPostalCode,
         ),
 
         SizedBox(height: AppSpacing.v16),
@@ -236,7 +247,7 @@ class DetailsForm extends StatelessWidget {
               child: _NumberField(
                 label: 'المساحة',
                 controller: areaController,
-                validator: FormValidators.validateRequired,
+                validator: FormValidators.validatePositiveNumber,
               ),
             ),
             SizedBox(width: AppSpacing.s8),
@@ -244,7 +255,7 @@ class DetailsForm extends StatelessWidget {
               child: _NumberField(
                 label: 'غرف النوم',
                 controller: bedroomsController,
-                validator: FormValidators.validateRequired,
+                validator: FormValidators.validatePositiveInteger,
               ),
             ),
             SizedBox(width: AppSpacing.s8),
@@ -252,12 +263,16 @@ class DetailsForm extends StatelessWidget {
               child: _NumberField(
                 label: 'الحمامات',
                 controller: bathroomsController,
-                validator: FormValidators.validateRequired,
+                validator: FormValidators.validatePositiveInteger,
               ),
             ),
             SizedBox(width: AppSpacing.s8),
             Expanded(
-              child: _NumberField(label: 'الطابق', controller: floorController),
+              child: _NumberField(
+                label: 'الطابق',
+                controller: floorController,
+                validator: FormValidators.validateNonNegativeInteger,
+              ),
             ),
           ],
         ),
