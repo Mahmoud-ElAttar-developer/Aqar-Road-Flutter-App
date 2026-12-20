@@ -26,4 +26,12 @@ class OwnerPropertiesRepository {
     }
     return PropertiesResponseModel.fromJson(Map<String, dynamic>.from(data));
   }
+
+  Future<void> deleteProperty(String propertyId) async {
+    if (!_auth.isLoggedIn()) {
+      throw const Failure(statusCode: 401, message: 'Sign in required.');
+    }
+
+    await _client.delete('${ApiConstants.propertiesEndpoint}/$propertyId');
+  }
 }

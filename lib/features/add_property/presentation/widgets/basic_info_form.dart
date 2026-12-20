@@ -8,6 +8,7 @@ import 'package:real_estate_app/core/validators/form_validators.dart';
 import 'package:real_estate_app/core/widgets/custom_text_field.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/basic_info/basic_info_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/basic_info/basic_info_state.dart';
+import 'package:real_estate_app/features/add_property/presentation/widgets/add_property_loading.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/custom_selectable_chips.dart';
 import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
 import 'package:real_estate_app/features/search/data/models/filter_option_model.dart';
@@ -181,7 +182,7 @@ class _PropertyTypesLoading extends StatelessWidget {
         SizedBox(height: AppSpacing.v16),
 
         const Center(
-          child: CircularProgressIndicator(color: AppColors.normalGold),
+          child: AddPropertyLoading(),
         ),
 
         SizedBox(height: AppSpacing.v16),

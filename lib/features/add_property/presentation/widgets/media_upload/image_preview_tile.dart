@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:real_estate_app/core/theme/app_colors.dart';
-import 'package:real_estate_app/core/widgets/custom_loading_indicator.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/card_shared/widgets_card/custom_card_image.dart';
 import 'package:real_estate_app/features/add_property/data/models/uploaded_image_model.dart';
+import 'package:real_estate_app/features/add_property/presentation/widgets/add_property_loading.dart';
 
 class ImagePreviewTile extends StatelessWidget {
   const ImagePreviewTile({
@@ -70,10 +70,11 @@ class ImagePreviewTile extends StatelessWidget {
               color: AppColors.darkerBlue.withValues(alpha: 0.45),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: CustomLoadingIndicator(
-              size: 20.r,
-              strokeWidth: 2,
-              color: Colors.white,
+            child: Center(
+              child: AddPropertyLoading(
+                size: 24.r,
+                color: Colors.white,
+              ),
             ),
           ),
         if (status == MediaUploadStatus.uploaded ||
