@@ -4,18 +4,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
-import 'package:real_estate_app/features/edit_property/presentation/models/edit_property_ui_models.dart';
+import 'package:real_estate_app/features/add_property/data/models/property_purpose_label.dart';
+import 'package:real_estate_app/features/edit_property/presentation/view_models/edit_property/edit_property_state.dart';
+import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
 
 class EditPropertySummaryHeader extends StatelessWidget {
   const EditPropertySummaryHeader({super.key, required this.data});
 
-  final EditPropertyInitialData data;
+  final EditPropertySummary data;
 
-  String get _purposeLabel => switch (data.purpose.toLowerCase()) {
-    'rent' => 'للإيجار',
-    'shared' => 'للمشاركة',
-    _ => 'للبيع',
-  };
+  String get _purposeLabel {
+    final purpose = PropertyPurpose.fromJson(data.purpose.trim().toLowerCase());
+    return purpose == PropertyPurpose.unknown ? 'للبيع' : purpose.label;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +38,7 @@ class EditPropertySummaryHeader extends StatelessWidget {
               'بيانات تجريبية للمعاينة فقط وليست بيانات عقار محفوظة',
               textAlign: TextAlign.center,
               style: AppTextStyles.cairoFont10SecondaryMediumW500(
-                fontSize: 12.sp,
+                fontSize: 12,
                 color: AppColors.waitingAppointmentStatus,
               ),
             ),
@@ -49,53 +50,50 @@ class EditPropertySummaryHeader extends StatelessWidget {
             border: Border.all(color: AppColors.lightGoldActive),
           ),
           clipBehavior: Clip.antiAlias,
-          child: Directionality(
-            textDirection: TextDirection.rtl,
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 112.w,
-                  height: 112.h,
-                  child: data.imageUrl.isNotEmpty
-                      ? CachedNetworkImage(
-                          imageUrl: data.imageUrl,
-                          fit: BoxFit.cover,
-                          errorWidget: (_, _, _) => _missingImage(),
-                        )
-                      : _missingImage(),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.all(AppSpacing.s12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          data.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style:
-                              AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(
-                                fontSize: 16.sp,
-                                color: AppColors.darkerBlue,
-                              ),
-                        ),
-                        SizedBox(height: AppSpacing.v8),
-                        Wrap(
-                          spacing: AppSpacing.s8,
-                          runSpacing: AppSpacing.v8,
-                          children: [
-                            _summaryChip(data.propertyType),
-                            _summaryChip(_purposeLabel),
-                            _summaryChip(data.status),
-                          ],
-                        ),
-                      ],
-                    ),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 112.w,
+                height: 112.h,
+                child: data.imageUrl.isNotEmpty
+                    ? CachedNetworkImage(
+                        imageUrl: data.imageUrl,
+                        fit: BoxFit.cover,
+                        errorWidget: (_, _, _) => _missingImage(),
+                      )
+                    : _missingImage(),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.all(AppSpacing.s12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        data.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style:
+                            AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(
+                              fontSize: 16,
+                              color: AppColors.darkerBlue,
+                            ),
+                      ),
+                      SizedBox(height: AppSpacing.v8),
+                      Wrap(
+                        spacing: AppSpacing.s8,
+                        runSpacing: AppSpacing.v8,
+                        children: [
+                          _summaryChip(data.propertyType),
+                          _summaryChip(_purposeLabel),
+                          _summaryChip(data.status),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ],
@@ -124,7 +122,7 @@ class EditPropertySummaryHeader extends StatelessWidget {
       child: Text(
         label,
         style: AppTextStyles.cairoFont10SecondaryMediumW500(
-          fontSize: 11.sp,
+          fontSize: 11,
           color: AppColors.normalBlue,
         ),
       ),

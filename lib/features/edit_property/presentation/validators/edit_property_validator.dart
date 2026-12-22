@@ -41,48 +41,45 @@ class EditPropertyValidator {
       errors[EditPropertyField.rentPeriod] = 'اختر مدة الإيجار';
     }
 
-    final priceError = FormValidators.validatePositiveNumber(
-      state.price?.toString(),
+    _addIfError(
+      errors,
+      EditPropertyField.price,
+      FormValidators.validatePositiveNumber(state.price?.toString()),
     );
-    if (priceError != null) {
-      errors[EditPropertyField.price] = priceError;
-    }
 
     if (!EditPropertyValidationRules.currencies.contains(state.currency)) {
       errors[EditPropertyField.currency] = 'اختر العملة';
     }
 
-    final areaError = FormValidators.validatePositiveNumber(
-      state.areaSize?.toString(),
+    _addIfError(
+      errors,
+      EditPropertyField.areaSize,
+      FormValidators.validatePositiveNumber(state.areaSize?.toString()),
     );
-    if (areaError != null) {
-      errors[EditPropertyField.areaSize] = areaError;
-    }
 
     if (!EditPropertyValidationRules.areaUnits.contains(state.areaUnit)) {
       errors[EditPropertyField.areaUnit] = 'اختر وحدة المساحة';
     }
 
-    final bedroomsError = FormValidators.validatePositiveInteger(
-      state.bedroomsCount?.toString(),
-    );
-    if (bedroomsError != null) {
-      errors[EditPropertyField.bedrooms] = bedroomsError;
-    }
-
-    final bathroomsError = FormValidators.validatePositiveInteger(
-      state.bathroomsCount?.toString(),
-    );
-    if (bathroomsError != null) {
-      errors[EditPropertyField.bathrooms] = bathroomsError;
+    if (state.allowsRooms) {
+      _addIfError(
+        errors,
+        EditPropertyField.bedrooms,
+        FormValidators.validatePositiveInteger(state.bedroomsCount?.toString()),
+      );
+      _addIfError(
+        errors,
+        EditPropertyField.bathrooms,
+        FormValidators.validatePositiveInteger(
+          state.bathroomsCount?.toString(),
+        ),
+      );
     }
 
     _validateRequired(
       errors,
       EditPropertyField.country,
-      EditPropertyValidationRules.countries.contains(state.country)
-          ? state.country
-          : null,
+      state.country,
       'اختر الدولة',
     );
     if (state.governorate == null) {
@@ -97,12 +94,12 @@ class EditPropertyValidator {
       state.address,
       'أدخل العنوان بالتفصيل',
     );
-
-    final postalCodeError = FormValidators.validateEgyptianPostalCode(
-      state.postalCode,
-    );
-    if (postalCodeError != null) {
-      errors[EditPropertyField.postalCode] = postalCodeError;
+    if (state.postalCode.trim().isNotEmpty) {
+      _addIfError(
+        errors,
+        EditPropertyField.postalCode,
+        FormValidators.validateEgyptianPostalCode(state.postalCode),
+      );
     }
 
     return errors;
@@ -126,6 +123,14 @@ class EditPropertyValidator {
     EditPropertyField.address ||
     EditPropertyField.postalCode => 3,
   };
+
+  static void _addIfError(
+    Map<EditPropertyField, String> errors,
+    EditPropertyField field,
+    String? error,
+  ) {
+    if (error != null) errors[field] = error;
+  }
 
   static void _validateRequired(
     Map<EditPropertyField, String> errors,
