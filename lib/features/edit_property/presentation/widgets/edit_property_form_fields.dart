@@ -194,7 +194,7 @@ class _BasicInformationFields extends StatelessWidget {
               error: validationErrors[EditPropertyField.propertyType],
               child: CustomSelectableChips<FilterOptionModel>(
                 label: 'نوع العقار',
-                options: AddPropertyMockData.options.propertyTypes,
+                options: state.propertyTypeOptions,
                 labelOf: (option) => option.name,
                 selected: state.propertyType,
                 columns: 3,
@@ -461,6 +461,12 @@ class _LocationFields extends StatelessWidget {
         final availableCities = state.governorate == null
             ? const <FilterOptionModel>[]
             : AddPropertyMockData.citiesOf(state.governorate!.id);
+        final availableGovernorates = [
+          ...AddPropertyMockData.governorates,
+          if (state.governorate != null &&
+              !AddPropertyMockData.governorates.contains(state.governorate))
+            state.governorate!,
+        ];
         final currentCity = state.city;
         final cities =
             currentCity != null && !availableCities.contains(currentCity)
@@ -490,7 +496,7 @@ class _LocationFields extends StatelessWidget {
               child: CustomDropdownField<FilterOptionModel>(
                 label: 'المحافظة',
                 hint: 'اختر المحافظة',
-                items: AddPropertyMockData.governorates,
+                items: availableGovernorates,
                 labelOf: (option) => option.name,
                 value: state.governorate,
                 fillColor: AppColors.lightGoldHover,

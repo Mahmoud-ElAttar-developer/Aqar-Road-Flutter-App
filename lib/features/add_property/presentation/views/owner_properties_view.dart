@@ -7,6 +7,8 @@ import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/core/widgets/app_messenger.dart';
 import 'package:real_estate_app/core/widgets/custom_dialogs.dart';
+import 'package:real_estate_app/features/edit_property/presentation/views/edit_property_view.dart';
+import 'package:real_estate_app/features/home/data/models/property_card_model.dart';
 
 import '../view_models/owner_properties/owner_properties_cubit.dart';
 import '../widgets/add_property_loading.dart';
@@ -26,6 +28,21 @@ class OwnerPropertiesView extends StatelessWidget {
     );
     if (confirmed == true && context.mounted) {
       context.read<OwnerPropertiesCubit>().deleteProperty(propertyId);
+    }
+  }
+
+  Future<void> _editProperty(
+    BuildContext context,
+    PropertyCardModel property,
+  ) async {
+    final didSave = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (_) =>
+            EditPropertyView(propertyId: property.id, property: property),
+      ),
+    );
+    if (didSave == true && context.mounted) {
+      await context.read<OwnerPropertiesCubit>().loadProperties();
     }
   }
 
@@ -66,17 +83,16 @@ class OwnerPropertiesView extends StatelessWidget {
                       children: [
                         Text(
                           'عقاراتي',
-                          style: AppTextStyles
-                              .cairoFont12DarkBlueHoverSemiBoldW600(
-                            fontSize: 18.sp,
-                            color: AppColors.colorTextPrimary,
-                          ),
+                          style:
+                              AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(
+                                fontSize: 18.sp,
+                                color: AppColors.colorTextPrimary,
+                              ),
                         ),
                         SizedBox(height: AppSpacing.v16),
                         Text(
                           'إدارة عقاراتك',
-                          style: AppTextStyles
-                              .cairoFont14PrimaryRegularW400(
+                          style: AppTextStyles.cairoFont14PrimaryRegularW400(
                             fontSize: 16.sp,
                             color: const Color(0xFF43474E),
                           ),
@@ -130,9 +146,8 @@ class OwnerPropertiesView extends StatelessWidget {
                           final property = state.items[index];
                           return OwnerPropertyCard(
                             property: property,
-                            isDeleting:
-                                state.deletingPropertyId == property.id,
-                            onEdit: () {},
+                            isDeleting: state.deletingPropertyId == property.id,
+                            onEdit: () => _editProperty(context, property),
                             onDelete: () =>
                                 _confirmDelete(context, property.id),
                           );

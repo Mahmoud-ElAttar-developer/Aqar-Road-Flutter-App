@@ -10,6 +10,9 @@ import 'package:real_estate_app/features/add_property/presentation/view_models/p
 import 'package:real_estate_app/features/add_property/presentation/view_models/property_pricing/property_pricing_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/add_property/add_property_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/property_location/property_location_cubit.dart';
+import 'package:real_estate_app/features/edit_property/data/datasources/edit_property_remote_data_source.dart';
+import 'package:real_estate_app/features/edit_property/data/repositories/edit_property_repository.dart';
+import 'package:real_estate_app/features/edit_property/data/repositories/edit_property_repository_impl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/favorites/data/datasources/favorites_remote_data_source.dart';
@@ -177,6 +180,15 @@ Future<void> setupDependencies() async {
 
   getIt.registerLazySingleton<AddPropertyRepository>(
     () => AddPropertyRepositoryImpl(getIt<AddPropertyRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<EditPropertyRemoteDataSource>(
+    () => EditPropertyRemoteDataSource(getIt<DioClient>()),
+  );
+  getIt.registerLazySingleton<EditPropertyRepository>(
+    () => EditPropertyRepositoryImpl(
+      remoteDataSource: getIt<EditPropertyRemoteDataSource>(),
+      addPropertyRepository: getIt<AddPropertyRepository>(),
+    ),
   );
   // Each add-property flow owns its form cubits.
   getIt.registerFactory<BasicInfoCubit>(

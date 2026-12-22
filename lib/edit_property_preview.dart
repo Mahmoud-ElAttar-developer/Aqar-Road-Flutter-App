@@ -21,6 +21,7 @@ class EditPropertyPreviewApp extends StatelessWidget {
         home: EditPropertyView(
           propertyId: 'preview-demo-not-saved',
           property: _previewDemoProperty,
+          isDemoPreview: true,
         ),
       ),
     );

@@ -21,7 +21,9 @@ enum EditPropertyField {
   postalCode,
 }
 
-enum EditPropertyStatus { initial, loading, loaded }
+enum EditPropertyStatus { initial, loading, loaded, loadFailure }
+
+enum EditPropertySaveStatus { idle, saving, succeeded, failed }
 
 class EditPropertyState {
   const EditPropertyState({
@@ -33,14 +35,14 @@ class EditPropertyState {
     this.purpose,
     this.rentPeriod,
     this.price,
-    this.currency = 'EGP',
+    this.currency = '',
     this.areaSize,
-    this.areaUnit = 'SquareMeter',
+    this.areaUnit = '',
     this.bedroomsCount,
     this.bathroomsCount,
     this.floor,
     this.finishing,
-    this.country = 'مصر',
+    this.country = '',
     this.governorate,
     this.city,
     this.neighborhood,
@@ -53,6 +55,10 @@ class EditPropertyState {
     this.videoLink = '',
     this.hasValidated = false,
     this.validationErrors = const {},
+    this.propertyTypeOptions = const [],
+    this.loadErrorMessage,
+    this.saveStatus = EditPropertySaveStatus.idle,
+    this.saveErrorMessage,
   });
 
   final EditPropertyStatus status;
@@ -83,6 +89,10 @@ class EditPropertyState {
   final String videoLink;
   final bool hasValidated;
   final Map<EditPropertyField, String> validationErrors;
+  final List<FilterOptionModel> propertyTypeOptions;
+  final String? loadErrorMessage;
+  final EditPropertySaveStatus saveStatus;
+  final String? saveErrorMessage;
 
   EditPropertyState copyWith({
     EditPropertyStatus? status,
@@ -127,6 +137,12 @@ class EditPropertyState {
     String? videoLink,
     bool? hasValidated,
     Map<EditPropertyField, String>? validationErrors,
+    List<FilterOptionModel>? propertyTypeOptions,
+    String? loadErrorMessage,
+    bool clearLoadError = false,
+    EditPropertySaveStatus? saveStatus,
+    String? saveErrorMessage,
+    bool clearSaveError = false,
   }) {
     return EditPropertyState(
       status: status ?? this.status,
@@ -165,6 +181,14 @@ class EditPropertyState {
       videoLink: videoLink ?? this.videoLink,
       hasValidated: hasValidated ?? this.hasValidated,
       validationErrors: validationErrors ?? this.validationErrors,
+      propertyTypeOptions: propertyTypeOptions ?? this.propertyTypeOptions,
+      loadErrorMessage: clearLoadError
+          ? null
+          : loadErrorMessage ?? this.loadErrorMessage,
+      saveStatus: saveStatus ?? this.saveStatus,
+      saveErrorMessage: clearSaveError
+          ? null
+          : saveErrorMessage ?? this.saveErrorMessage,
     );
   }
 }

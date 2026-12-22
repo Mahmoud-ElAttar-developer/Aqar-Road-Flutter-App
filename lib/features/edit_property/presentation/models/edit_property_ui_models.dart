@@ -1,4 +1,5 @@
 import 'package:real_estate_app/features/home/data/models/property_card_model.dart';
+import 'package:real_estate_app/features/edit_property/data/models/edit_property_details_model.dart';
 import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
 import 'package:real_estate_app/features/search/data/models/filter_option_model.dart';
 
@@ -9,12 +10,12 @@ class EditPropertySupportedFields {
     this.purpose,
     this.rentPeriod,
     this.price,
-    this.currency = 'EGP',
+    this.currency = '',
     this.areaSize,
-    this.areaUnit = 'SquareMeter',
+    this.areaUnit = '',
     this.bedroomsCount,
     this.bathroomsCount,
-    this.country = 'مصر',
+    this.country = '',
     this.governorate,
     this.city,
     this.address = '',
@@ -92,12 +93,6 @@ class EditPropertyInitialData {
   final EditPropertyBackendConfirmationFields backendConfirmationFields;
 
   factory EditPropertyInitialData.fromPropertyCard(PropertyCardModel property) {
-    final purpose = PropertyPurpose.fromJson(property.purpose);
-    final propertyType = FilterOptionModel(
-      id: property.propertyType,
-      name: property.propertyType,
-    );
-
     return EditPropertyInitialData(
       propertyId: property.id,
       title: property.title,
@@ -105,11 +100,13 @@ class EditPropertyInitialData {
       purpose: property.purpose,
       status: property.status,
       imageUrl: property.imageUrl,
-      isDemoData: false,
+      isDemoData: true,
       supportedFields: EditPropertySupportedFields(
-        description: '',
-        propertyType: propertyType,
-        purpose: purpose,
+        propertyType: FilterOptionModel(
+          id: 'demo-property-type',
+          name: property.propertyType,
+        ),
+        purpose: _purpose(property.purpose),
         rentPeriod: property.rentPeriod,
         price: property.price,
         currency: property.currency,
@@ -117,12 +114,72 @@ class EditPropertyInitialData {
         areaUnit: property.areaUnit,
         bedroomsCount: property.bedroomsCount,
         bathroomsCount: property.bathroomsCount,
-        country: 'مصر',
+        country: '',
         city: property.city.trim().isEmpty
             ? null
             : FilterOptionModel(id: property.city, name: property.city),
-        address: '',
       ),
     );
   }
+
+  factory EditPropertyInitialData.fromDetails({
+    required String propertyId,
+    required EditPropertyDetailsModel details,
+    required List<FilterOptionModel> propertyTypeOptions,
+  }) {
+    FilterOptionModel? matchedType;
+    final serverTypeId = details.propertyTypeId;
+    if (serverTypeId != null) {
+      for (final option in propertyTypeOptions) {
+        if (option.id == serverTypeId) {
+          matchedType = option;
+          break;
+        }
+      }
+    }
+
+    final governorate = _locationOption(details.state);
+    final city = _locationOption(details.city);
+    return EditPropertyInitialData(
+      propertyId: propertyId,
+      title: details.title ?? '',
+      propertyType: details.propertyTypeName ?? '',
+      purpose: details.purpose?.value ?? '',
+      status: details.status ?? '',
+      imageUrl: details.imageUrl ?? '',
+      isDemoData: false,
+      supportedFields: EditPropertySupportedFields(
+        description: details.description ?? '',
+        propertyType: matchedType,
+        purpose: details.purpose,
+        rentPeriod: details.rentPeriod,
+        price: details.price,
+        currency: details.currency ?? '',
+        areaSize: details.areaSize,
+        areaUnit: details.areaUnit ?? '',
+        bedroomsCount: details.bedroomsCount,
+        bathroomsCount: details.bathroomsCount,
+        country: details.country ?? '',
+        governorate: governorate,
+        city: city,
+        address: details.address ?? '',
+        postalCode: details.postalCode ?? '',
+        latitude: details.latitude,
+        longitude: details.longitude,
+      ),
+    );
+  }
+
+  static FilterOptionModel? _locationOption(String? value) {
+    if (value == null || value.isEmpty) return null;
+    return FilterOptionModel(id: value, name: value);
+  }
+
+  static PropertyPurpose? _purpose(String value) =>
+      switch (value.trim().toLowerCase()) {
+        'sale' => PropertyPurpose.sale,
+        'rent' => PropertyPurpose.rent,
+        'shared' => PropertyPurpose.shared,
+        _ => null,
+      };
 }

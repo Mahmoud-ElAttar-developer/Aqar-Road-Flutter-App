@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
+import 'package:real_estate_app/features/edit_property/data/repositories/edit_property_repository.dart';
 import 'package:real_estate_app/features/edit_property/presentation/models/edit_property_server_image.dart';
 import 'package:real_estate_app/features/edit_property/presentation/view_models/edit_property/edit_property_cubit.dart';
 import 'package:real_estate_app/features/edit_property/presentation/view_models/edit_property/edit_property_media_cubit.dart';
 import 'package:real_estate_app/features/edit_property/presentation/view_models/edit_property/edit_property_state.dart';
+import 'package:real_estate_app/features/edit_property/presentation/view_models/edit_property_demo_data.dart';
 import 'package:real_estate_app/features/edit_property/presentation/widgets/edit_property_form_fields.dart';
 import 'package:real_estate_app/features/edit_property/presentation/widgets/edit_property_section_card.dart';
 import 'package:real_estate_app/features/edit_property/presentation/widgets/edit_property_summary_header.dart';
@@ -19,25 +22,42 @@ class EditPropertyView extends StatelessWidget {
     this.propertyId = '',
     this.property,
     this.initialServerImages = const [],
+    this.repository,
+    this.mediaCubit,
+    this.isDemoPreview = false,
   });
 
   final String propertyId;
   final PropertyCardModel? property;
   final List<EditPropertyServerImage> initialServerImages;
+  final EditPropertyRepository? repository;
+  final EditPropertyMediaCubit? mediaCubit;
+  final bool isDemoPreview;
 
   @override
   Widget build(BuildContext context) {
+    final demoData = isDemoPreview
+        ? EditPropertyDemoData.forProperty(property)
+        : null;
+    final editRepository = isDemoPreview
+        ? null
+        : repository ?? getIt<EditPropertyRepository>();
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (_) =>
-              EditPropertyCubit(propertyId: propertyId, property: property)
-                ..loadProperty(),
+          create: (_) => EditPropertyCubit(
+            propertyId: propertyId,
+            repository: editRepository,
+            demoData: demoData,
+          )..loadProperty(),
         ),
-        BlocProvider(
-          create: (_) =>
-              EditPropertyMediaCubit(serverImages: initialServerImages),
-        ),
+        if (mediaCubit case final cubit?)
+          BlocProvider<EditPropertyMediaCubit>.value(value: cubit)
+        else
+          BlocProvider(
+            create: (_) =>
+                EditPropertyMediaCubit(serverImages: initialServerImages),
+          ),
       ],
       child: const _EditPropertyScreen(),
     );
@@ -117,31 +137,62 @@ class _EditPropertyScreenState extends State<_EditPropertyScreen> {
     super.dispose();
   }
 
-  void _validateForm() {
-    final mediaIsValid = context
-        .read<EditPropertyMediaCubit>()
-        .validateSelectedImageCount();
+  Future<void> _saveChanges() async {
     final firstInvalidField = context
         .read<EditPropertyCubit>()
         .validateFields();
-    if (firstInvalidField == null && mediaIsValid) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          const SnackBar(content: Text('البيانات المطلوبة مكتملة')),
-        );
+    if (firstInvalidField != null) {
+      _expandAndScrollTo(
+        EditPropertyValidator.sectionFor(firstInvalidField),
+        _fieldKeys[firstInvalidField]!,
+      );
       return;
     }
 
-    if (firstInvalidField == null) {
-      _expandAndScrollTo(4, _mediaSectionKey);
+    await context.read<EditPropertyCubit>().saveProperty();
+  }
+
+  void _syncControllers(EditPropertyState state) {
+    _titleController.text = state.title;
+    _descriptionController.text = state.description;
+    _priceController.text = state.price?.toString() ?? '';
+    _areaController.text = state.areaSize?.toString() ?? '';
+    _bedroomsController.text = state.bedroomsCount?.toString() ?? '';
+    _bathroomsController.text = state.bathroomsCount?.toString() ?? '';
+    _floorController.text = state.floor?.toString() ?? '';
+    _neighborhoodController.text = state.neighborhood ?? '';
+    _addressController.text = state.address;
+    _postalCodeController.text = state.postalCode;
+    _videoLinkController.text = state.videoLink;
+  }
+
+  void _showSaveFeedback(BuildContext context, EditPropertyState state) {
+    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+    if (state.saveStatus == EditPropertySaveStatus.failed) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(state.saveErrorMessage ?? 'تعذر حفظ التغييرات')),
+      );
+      return;
+    }
+    if (state.saveStatus != EditPropertySaveStatus.succeeded) return;
+
+    final mediaState = context.read<EditPropertyMediaCubit>().state;
+    final hasPendingMedia =
+        mediaState.localImages.isNotEmpty ||
+        mediaState.removedServerImageIds.isNotEmpty;
+    if (hasPendingMedia) {
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('تم حفظ بيانات العقار فقط، ولم يتم حفظ تغييرات الصور'),
+        ),
+      );
       return;
     }
 
-    _expandAndScrollTo(
-      EditPropertyValidator.sectionFor(firstInvalidField),
-      _fieldKeys[firstInvalidField]!,
+    messenger.showSnackBar(
+      const SnackBar(content: Text('تم حفظ التغييرات بنجاح')),
     );
+    Navigator.of(context).pop(true);
   }
 
   void _expandAndScrollTo(int section, GlobalKey targetKey) {
@@ -179,13 +230,46 @@ class _EditPropertyScreenState extends State<_EditPropertyScreen> {
       child: Scaffold(
         backgroundColor: AppColors.lightGold,
         appBar: const CustomAppBar(title: 'تعديل العقار', showBackButton: true),
-        body: BlocBuilder<EditPropertyCubit, EditPropertyState>(
+        body: BlocConsumer<EditPropertyCubit, EditPropertyState>(
+          listenWhen: (previous, current) =>
+              (current.status == EditPropertyStatus.loaded &&
+                  previous.status != EditPropertyStatus.loaded) ||
+              previous.saveStatus != current.saveStatus,
+          listener: (context, state) {
+            if (state.status == EditPropertyStatus.loaded) {
+              _syncControllers(state);
+            }
+            if (state.saveStatus == EditPropertySaveStatus.failed ||
+                state.saveStatus == EditPropertySaveStatus.succeeded) {
+              _showSaveFeedback(context, state);
+            }
+          },
           builder: (context, state) {
             if (state.status == EditPropertyStatus.loading ||
-                state.initialData == null) {
+                state.status == EditPropertyStatus.initial) {
               return const Center(
                 child: CircularProgressIndicator(color: AppColors.normalGold),
               );
+            }
+            if (state.status == EditPropertyStatus.loadFailure) {
+              return Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      state.loadErrorMessage ?? 'تعذر تحميل بيانات العقار',
+                      textAlign: TextAlign.center,
+                    ),
+                    TextButton(
+                      onPressed: context.read<EditPropertyCubit>().loadProperty,
+                      child: const Text('إعادة المحاولة'),
+                    ),
+                  ],
+                ),
+              );
+            }
+            if (state.initialData == null) {
+              return const Center(child: Text('تعذر تحميل بيانات العقار'));
             }
 
             final sections = <({String title, IconData icon})>[
@@ -237,9 +321,20 @@ class _EditPropertyScreenState extends State<_EditPropertyScreen> {
                     SizedBox(height: AppSpacing.v12),
                   ],
                   ElevatedButton.icon(
-                    onPressed: _validateForm,
-                    icon: const Icon(Icons.checklist_rtl),
-                    label: const Text('التحقق من البيانات'),
+                    onPressed: state.saveStatus == EditPropertySaveStatus.saving
+                        ? null
+                        : _saveChanges,
+                    icon: state.saveStatus == EditPropertySaveStatus.saving
+                        ? SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Icon(Icons.save_outlined),
+                    label: const Text('حفظ التغييرات'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.normalBlue,
                       foregroundColor: Colors.white,

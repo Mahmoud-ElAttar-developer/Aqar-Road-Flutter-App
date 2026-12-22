@@ -19,6 +19,11 @@ import 'package:real_estate_app/features/add_property/presentation/widgets/add_p
 import 'package:real_estate_app/features/add_property/presentation/widgets/owner_property_card.dart';
 import 'package:real_estate_app/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
+import 'package:real_estate_app/features/edit_property/data/models/edit_property_details_model.dart';
+import 'package:real_estate_app/features/edit_property/data/models/edit_property_update_request_model.dart';
+import 'package:real_estate_app/features/edit_property/data/repositories/edit_property_repository.dart';
+import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
+import 'package:real_estate_app/features/search/data/models/filter_option_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _FakeHttpClientAdapter implements HttpClientAdapter {
@@ -35,6 +40,48 @@ class _FakeHttpClientAdapter implements HttpClientAdapter {
 
   @override
   void close({bool force = false}) {}
+}
+
+class _FakeEditPropertyRepository implements EditPropertyRepository {
+  int updateCalls = 0;
+
+  @override
+  Future<EditPropertyDetailsModel> getPropertyDetails(String propertyId) async {
+    expect(propertyId, 'p1');
+    return const EditPropertyDetailsModel(
+      title: 'منزل للتعديل',
+      description: 'وصف العقار',
+      propertyTypeId: 'type-1',
+      propertyTypeName: 'فيلا',
+      purpose: PropertyPurpose.sale,
+      price: 2500000,
+      currency: 'EGP',
+      areaSize: 120,
+      areaUnit: 'SquareMeter',
+      bedroomsCount: 3,
+      bathroomsCount: 2,
+      address: 'شارع النيل',
+      city: 'الجيزة',
+      state: 'الجيزة',
+      country: 'مصر',
+      postalCode: '12345',
+    );
+  }
+
+  @override
+  Future<List<FilterOptionModel>> getActivePropertyTypes() async => const [
+    FilterOptionModel(id: 'type-1', name: 'فيلا'),
+  ];
+
+  @override
+  Future<void> updateProperty({
+    required String propertyId,
+    required EditPropertyUpdateRequestModel request,
+  }) async {
+    updateCalls++;
+    expect(propertyId, 'p1');
+    expect(request.propertyTypeId, 'type-1');
+  }
 }
 
 ResponseBody _jsonResponse(Map<String, dynamic> body, int statusCode) {
@@ -334,62 +381,110 @@ void main() {
       expect(find.text('لا توجد عقارات'), findsOneWidget);
       expect(find.text('تم حذف العقار بنجاح'), findsNothing);
     });
+
+    testWidgets(
+      'Edit returns to the list and refreshes only after save success',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 1100);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        var ownerListCalls = 0;
+        final deps = await _createDependencies(
+          handler: (options) async {
+            ownerListCalls++;
+            return _jsonResponse({
+              'items': [_sampleItem(id: 'p1', title: 'منزل للتعديل')],
+              'page': 1,
+              'pageSize': 20,
+              'totalCount': 1,
+              'totalPages': 1,
+            }, 200);
+          },
+        );
+        final editRepository = _FakeEditPropertyRepository();
+        _registerDependencies(deps.repository);
+        getIt.registerLazySingleton<EditPropertyRepository>(
+          () => editRepository,
+        );
+
+        await tester.pumpWidget(_wrapWithApp(const OwnerPropertiesView()));
+        await tester.pumpAndSettle();
+        expect(ownerListCalls, 1);
+
+        await tester.tap(find.text('تعديل'));
+        await tester.pumpAndSettle();
+        expect(find.text('منزل للتعديل'), findsWidgets);
+
+        await tester.ensureVisible(find.text('حفظ التغييرات'));
+        await tester.tap(find.text('حفظ التغييرات'));
+        await tester.pumpAndSettle();
+
+        expect(editRepository.updateCalls, 1);
+        expect(ownerListCalls, 2);
+        expect(find.byType(OwnerPropertyCard), findsOneWidget);
+      },
+    );
   });
 
   group('OwnerProperties delete flow', () {
-    test('prevents duplicate deletion requests while a delete is in flight', () async {
-      var deleteCalls = 0;
-      var getCalls = 0;
-      final deleteStarted = Completer<void>();
-      final deleteCompleter = Completer<ResponseBody>();
+    test(
+      'prevents duplicate deletion requests while a delete is in flight',
+      () async {
+        var deleteCalls = 0;
+        var getCalls = 0;
+        final deleteStarted = Completer<void>();
+        final deleteCompleter = Completer<ResponseBody>();
 
-      final deps = await _createDependencies(
-        handler: (options) async {
-          if (options.method == 'DELETE') {
-            deleteCalls++;
-            if (!deleteStarted.isCompleted) {
-              deleteStarted.complete();
+        final deps = await _createDependencies(
+          handler: (options) async {
+            if (options.method == 'DELETE') {
+              deleteCalls++;
+              if (!deleteStarted.isCompleted) {
+                deleteStarted.complete();
+              }
+              expect(options.path, endsWith('/api/Properties/p1'));
+              return deleteCompleter.future;
             }
-            expect(options.path, endsWith('/api/Properties/p1'));
-            return deleteCompleter.future;
-          }
-          getCalls++;
-          return _jsonResponse({
-            'items': [
-              _sampleItem(id: 'p1', title: 'عقار أول'),
-              _sampleItem(id: 'p2', title: 'عقار ثانٍ'),
-            ],
-            'page': 1,
-            'pageSize': 20,
-            'totalCount': 2,
-            'totalPages': 1,
-          }, 200);
-        },
-      );
+            getCalls++;
+            return _jsonResponse({
+              'items': [
+                _sampleItem(id: 'p1', title: 'عقار أول'),
+                _sampleItem(id: 'p2', title: 'عقار ثانٍ'),
+              ],
+              'page': 1,
+              'pageSize': 20,
+              'totalCount': 2,
+              'totalPages': 1,
+            }, 200);
+          },
+        );
 
-      final cubit = OwnerPropertiesCubit(deps.repository);
-      await cubit.loadProperties();
-      expect(getCalls, 1);
+        final cubit = OwnerPropertiesCubit(deps.repository);
+        await cubit.loadProperties();
+        expect(getCalls, 1);
 
-      final first = cubit.deleteProperty('p1');
-      await deleteStarted.future;
-      final second = cubit.deleteProperty('p1');
-      final third = cubit.deleteProperty('p2');
-      await second;
-      await third;
+        final first = cubit.deleteProperty('p1');
+        await deleteStarted.future;
+        final second = cubit.deleteProperty('p1');
+        final third = cubit.deleteProperty('p2');
+        await second;
+        await third;
 
-      expect(deleteCalls, 1);
-      expect(cubit.state.deletingPropertyId, 'p1');
+        expect(deleteCalls, 1);
+        expect(cubit.state.deletingPropertyId, 'p1');
 
-      deleteCompleter.complete(_jsonResponse({}, 204));
-      await first;
+        deleteCompleter.complete(_jsonResponse({}, 204));
+        await first;
 
-      expect(cubit.state.deletingPropertyId, isNull);
-      expect(cubit.state.status, OwnerPropertiesStatus.success);
-      expect(cubit.state.items.map((e) => e.id).toList(), ['p2']);
-      expect(getCalls, 1);
-      await cubit.close();
-    });
+        expect(cubit.state.deletingPropertyId, isNull);
+        expect(cubit.state.status, OwnerPropertiesStatus.success);
+        expect(cubit.state.items.map((e) => e.id).toList(), ['p2']);
+        expect(getCalls, 1);
+        await cubit.close();
+      },
+    );
 
     testWidgets(
       'cancel closes confirmation dialog without making a DELETE request',
