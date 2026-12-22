@@ -26,6 +26,7 @@ class FeaturedSection extends StatelessWidget {
 
   static const Color navyColor = Color(0xFF17243B);
   static const Color goldColor = Color(0xFFBDA75F);
+  static const int _maxPreviewItems = 2;
 
   @override
   Widget build(BuildContext context) {
@@ -129,43 +130,21 @@ class FeaturedSection extends StatelessWidget {
       );
     }
 
-    final visibleCount = state.visiblePropertiesCount.clamp(
+    final itemCount = state.filteredProperties.length.clamp(
       0,
-      state.filteredProperties.length,
+      _maxPreviewItems,
     );
-
-    final itemCount = visibleCount + (state.isLoadingMore ? 1 : 0);
 
     return SizedBox(
       height: 236.h,
-      child: NotificationListener<ScrollNotification>(
-        onNotification: (notification) {
-          if (notification.metrics.axis == Axis.horizontal &&
-              notification.metrics.extentAfter < 250) {
-            context.read<HomeCubit>().loadMoreProperties();
-          }
-
-          return false;
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        itemCount: itemCount,
+        separatorBuilder: (_, _) => SizedBox(width: 10.w),
+        itemBuilder: (context, index) {
+          return PropertyCard(property: state.filteredProperties[index]);
         },
-
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          itemCount: itemCount,
-          separatorBuilder: (_, _) => SizedBox(width: 10.w),
-          itemBuilder: (context, index) {
-            if (index >= visibleCount) {
-              return SizedBox(
-                width: 60.w,
-                child: const Center(
-                  child: CircularProgressIndicator(color: AppColors.normalGold),
-                ),
-              );
-            }
-
-            return PropertyCard(property: state.filteredProperties[index]);
-          },
-        ),
       ),
     );
   }

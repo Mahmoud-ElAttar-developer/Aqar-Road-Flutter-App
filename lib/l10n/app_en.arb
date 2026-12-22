@@ -360,5 +360,6 @@
   "logout": "Log out",
   "passwordResetSuccessMessage": "Your password has been reset successfully.",
   "currentPassword": "Current password",
-  "enterCurrentPassword": "Enter your current password"
+  "enterCurrentPassword": "Enter your current password",
+  "statusCancelled": "Cancelled"
 }

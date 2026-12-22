@@ -13,7 +13,11 @@ import 'package:real_estate_app/features/add_property/presentation/view_models/p
 import 'package:real_estate_app/features/edit_property/data/datasources/edit_property_remote_data_source.dart';
 import 'package:real_estate_app/features/edit_property/data/repositories/edit_property_repository.dart';
 import 'package:real_estate_app/features/edit_property/data/repositories/edit_property_repository_impl.dart';
+import 'package:real_estate_app/features/notifications/data/datasources/notifications_remote_data_source.dart';
+import 'package:real_estate_app/features/notifications/data/repositories/notifications_repository.dart';
+import 'package:real_estate_app/features/notifications/presentation/view_models/cubit/notifications_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:real_estate_app/core/services/auth_session_manager.dart';
 
 import '../../features/favorites/data/datasources/favorites_remote_data_source.dart';
 
@@ -61,9 +65,16 @@ Future<void> setupDependencies() async {
     () => TokenStorage(getIt<SharedPreferences>()),
   );
 
+  // Authentication Session
+  getIt.registerLazySingleton<AuthSessionManager>(() => AuthSessionManager());
+
   // Network Dependencies
   getIt.registerLazySingleton<AppInterceptors>(
-    () => AppInterceptors(getIt<TokenStorage>(), baseUrl: ApiConstants.baseUrl),
+    () => AppInterceptors(
+      getIt<TokenStorage>(),
+      getIt<AuthSessionManager>(),
+      baseUrl: ApiConstants.baseUrl,
+    ),
   );
 
   getIt.registerLazySingleton<DioClient>(
@@ -158,6 +169,19 @@ Future<void> setupDependencies() async {
 
   getIt.registerFactory<EditProfileCubit>(
     () => EditProfileCubit(repository: getIt<ProfileRepository>()),
+  );
+
+  // Notifications
+  getIt.registerLazySingleton<NotificationsRemoteDataSource>(
+    () => NotificationsRemoteDataSource(getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<NotificationsRepository>(
+    () => NotificationsRepository(getIt<NotificationsRemoteDataSource>()),
+  );
+
+  getIt.registerFactory<NotificationsCubit>(
+    () => NotificationsCubit(getIt<NotificationsRepository>()),
   );
 
   // Home

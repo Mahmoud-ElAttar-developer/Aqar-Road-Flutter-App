@@ -2,11 +2,14 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
 import '../constants/api_constants.dart';
+import '../services/auth_session_manager.dart';
 import '../services/token_storage.dart';
 
 class AppInterceptors extends Interceptor {
   final TokenStorage _tokenStorage;
+  final AuthSessionManager _sessionManager;
   final Dio _refreshDio;
+
   Dio? _clientDio;
 
   Future<String?>? _refreshFuture;
@@ -15,7 +18,8 @@ class AppInterceptors extends Interceptor {
   static const String _skipAuthExtraKey = 'skipAuth';
 
   AppInterceptors(
-    this._tokenStorage, {
+    this._tokenStorage,
+    this._sessionManager, {
     String baseUrl = ApiConstants.baseUrl,
     Dio? refreshDio,
   }) : _refreshDio =
@@ -34,7 +38,6 @@ class AppInterceptors extends Interceptor {
              ),
            );
 
-  /// Attaches the main Dio instance so retried requests pass through its pipeline.
   void attachDio(Dio dio) {
     _clientDio = dio;
   }
@@ -42,6 +45,10 @@ class AppInterceptors extends Interceptor {
   bool _isAuthEndpoint(String path) {
     return path.endsWith(ApiConstants.loginEndpoint) ||
         path.endsWith(ApiConstants.refreshTokenEndpoint);
+  }
+
+  void _endSession() {
+    _sessionManager.notifySessionExpired();
   }
 
   @override
@@ -69,26 +76,34 @@ class AppInterceptors extends Interceptor {
       debugPrint('Headers: $safeHeaders');
     }
 
-    super.onRequest(options, handler);
+    handler.next(options);
   }
 
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) {
     if (kDebugMode) {
       debugPrint(
-        '✅ RESPONSE[${response.statusCode}] => PATH: ${response.requestOptions.uri}',
+        'RESPONSE[${response.statusCode}] => PATH: ${response.requestOptions.uri}',
       );
       debugPrint('Data: ${response.data}');
     }
 
-    super.onResponse(response, handler);
+    // A successful login starts a new active session.
+    if (response.requestOptions.path.endsWith(ApiConstants.loginEndpoint)) {
+      _sessionManager.markSessionActive();
+    }
+
+    handler.next(response);
   }
 
   @override
-  void onError(DioException err, ErrorInterceptorHandler handler) async {
+  Future<void> onError(
+    DioException err,
+    ErrorInterceptorHandler handler,
+  ) async {
     if (kDebugMode) {
       debugPrint(
-        '❌ ERROR[${err.response?.statusCode}] => PATH: ${err.requestOptions.uri}',
+        'ERROR[${err.response?.statusCode}] => PATH: ${err.requestOptions.uri}',
       );
       debugPrint('Message: ${err.message}');
 
@@ -97,51 +112,80 @@ class AppInterceptors extends Interceptor {
       }
     }
 
-    final statusCode = err.response?.statusCode;
     final requestOptions = err.requestOptions;
+    final statusCode = err.response?.statusCode;
+
     final alreadyRetried = requestOptions.extra[_retriedExtraKey] == true;
+
     final skipAuth =
         requestOptions.extra[_skipAuthExtraKey] == true ||
         _isAuthEndpoint(requestOptions.path);
 
-    if (statusCode == 401 && !skipAuth && !alreadyRetried) {
-      final refreshToken = _tokenStorage.getRefreshToken();
-      if (refreshToken == null || refreshToken.isEmpty) {
-        await _tokenStorage.clearTokens();
-        super.onError(err, handler);
-        return;
-      }
-
-      try {
-        final newToken = await _getOrRefreshAccessToken();
-        if (newToken == null || newToken.isEmpty) {
-          super.onError(err, handler);
-          return;
-        }
-
-        requestOptions.headers['Authorization'] = 'Bearer $newToken';
-        requestOptions.extra[_retriedExtraKey] = true;
-
-        final retryDio = _clientDio ?? _refreshDio;
-        final retryResponse = await retryDio.fetch<dynamic>(requestOptions);
-        handler.resolve(retryResponse);
-        return;
-      } on DioException catch (retryError) {
-        handler.next(retryError);
-        return;
-      } catch (_) {
-        super.onError(err, handler);
-        return;
-      }
+    if (statusCode != 401 || skipAuth || alreadyRetried) {
+      handler.next(err);
+      return;
     }
 
-    super.onError(err, handler);
+    if (!_tokenStorage.hasRefreshToken() ||
+        _tokenStorage.isRefreshTokenExpired()) {
+      await _tokenStorage.clearTokens();
+      _endSession();
+      handler.next(err);
+      return;
+    }
+
+    final currentToken = _tokenStorage.getToken();
+    final failedAuthorization = requestOptions.headers['Authorization'];
+
+    String? newToken;
+
+    try {
+      // Reuse a token refreshed by another request.
+      if (currentToken != null &&
+          currentToken.isNotEmpty &&
+          failedAuthorization != 'Bearer $currentToken') {
+        newToken = currentToken;
+      } else {
+        newToken = await _getOrRefreshAccessToken();
+      }
+    } on DioException {
+      // Keep the session when the refresh request fails temporarily.
+      handler.next(err);
+      return;
+    } catch (_) {
+      handler.next(err);
+      return;
+    }
+
+    if (newToken == null || newToken.isEmpty) {
+      handler.next(err);
+      return;
+    }
+
+    final retryDio = _clientDio;
+
+    if (retryDio == null) {
+      handler.next(err);
+      return;
+    }
+
+    requestOptions.headers['Authorization'] = 'Bearer $newToken';
+    requestOptions.extra[_retriedExtraKey] = true;
+
+    try {
+      final retryResponse = await retryDio.fetch<dynamic>(requestOptions);
+      handler.resolve(retryResponse);
+    } on DioException catch (retryError) {
+      handler.next(retryError);
+    } catch (_) {
+      handler.next(err);
+    }
   }
 
-  /// Coalesces concurrent 401 refresh attempts into a single network request.
+  // Coalesces concurrent refresh requests.
   Future<String?> _getOrRefreshAccessToken() async {
     if (_refreshFuture != null) {
-      return _refreshFuture;
+      return _refreshFuture!;
     }
 
     final future = _performRefresh();
@@ -150,14 +194,24 @@ class AppInterceptors extends Interceptor {
     try {
       return await future;
     } finally {
-      _refreshFuture = null;
+      if (identical(_refreshFuture, future)) {
+        _refreshFuture = null;
+      }
     }
   }
 
   Future<String?> _performRefresh() async {
     final refreshToken = _tokenStorage.getRefreshToken();
+
     if (refreshToken == null || refreshToken.isEmpty) {
       await _tokenStorage.clearTokens();
+      _endSession();
+      return null;
+    }
+
+    if (_tokenStorage.isRefreshTokenExpired()) {
+      await _tokenStorage.clearTokens();
+      _endSession();
       return null;
     }
 
@@ -168,14 +222,18 @@ class AppInterceptors extends Interceptor {
       );
 
       final data = response.data;
+
       if (data is! Map) {
         return null;
       }
 
       final json = Map<String, dynamic>.from(data);
+
       final newToken = json['token'] as String?;
       final newRefreshToken = json['refreshToken'] as String?;
+
       final expiresInMinutes = (json['expiresInMinutes'] as num?)?.toInt();
+
       final refreshExpiresInDays = (json['refreshTokenExpiresInDays'] as num?)
           ?.toInt();
 
@@ -193,12 +251,17 @@ class AppInterceptors extends Interceptor {
         refreshTokenExpiresInDays: refreshExpiresInDays,
       );
 
+      _sessionManager.markSessionActive();
+
       return newToken;
     } on DioException catch (error) {
       final status = error.response?.statusCode;
+
       if (status == 400 || status == 401) {
         await _tokenStorage.clearTokens();
+        _endSession();
       }
+
       rethrow;
     }
   }
