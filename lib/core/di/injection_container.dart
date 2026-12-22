@@ -8,22 +8,12 @@ import 'package:real_estate_app/features/add_property/presentation/view_models/p
 import 'package:real_estate_app/features/add_property/presentation/view_models/property_pricing/property_pricing_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/add_property/add_property_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/property_location/property_location_cubit.dart';
-import 'package:real_estate_app/features/appointments/data/datasources/appointment_remote_data_source.dart';
-import 'package:real_estate_app/features/appointments/data/models/appointment_model.dart';
-import 'package:real_estate_app/features/appointments/data/repositories/appointment_repository.dart';
-import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_cubit.dart';
 import 'package:real_estate_app/features/notifications/data/datasources/notifications_remote_data_source.dart';
 import 'package:real_estate_app/features/notifications/data/repositories/notifications_repository.dart';
 import 'package:real_estate_app/features/notifications/presentation/view_models/cubit/notifications_cubit.dart';
-import 'package:real_estate_app/features/property/data/datasources/property_remote_data_source.dart';
-import 'package:real_estate_app/features/property/data/repositories/property_repository.dart';
-import 'package:real_estate_app/features/property/presentation/view_models/property_details_cubit.dart' hide PropertyDetailsCubit;
-import 'package:real_estate_app/features/search/data/datasources/search_remote_data_source.dart';
-import 'package:real_estate_app/features/search/data/repositories/search_repository.dart';
-import 'package:real_estate_app/features/search/presentation/view_models/search_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:real_estate_app/core/services/auth_session_manager.dart';
 
-import '../../features/appointments/presentation/view_models/appointment_details_cubit.dart';
 import '../../features/favorites/data/datasources/favorites_remote_data_source.dart';
 
 import 'package:real_estate_app/core/constants/api_constants.dart';
@@ -70,9 +60,16 @@ Future<void> setupDependencies() async {
     () => TokenStorage(getIt<SharedPreferences>()),
   );
 
+  // Authentication Session
+  getIt.registerLazySingleton<AuthSessionManager>(() => AuthSessionManager());
+
   // Network Dependencies
   getIt.registerLazySingleton<AppInterceptors>(
-    () => AppInterceptors(getIt<TokenStorage>(), baseUrl: ApiConstants.baseUrl),
+    () => AppInterceptors(
+      getIt<TokenStorage>(),
+      getIt<AuthSessionManager>(),
+      baseUrl: ApiConstants.baseUrl,
+    ),
   );
 
   getIt.registerLazySingleton<DioClient>(
@@ -167,6 +164,19 @@ Future<void> setupDependencies() async {
 
   getIt.registerFactory<EditProfileCubit>(
     () => EditProfileCubit(repository: getIt<ProfileRepository>()),
+  );
+
+  // Notifications
+  getIt.registerLazySingleton<NotificationsRemoteDataSource>(
+    () => NotificationsRemoteDataSource(getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<NotificationsRepository>(
+    () => NotificationsRepository(getIt<NotificationsRemoteDataSource>()),
+  );
+
+  getIt.registerFactory<NotificationsCubit>(
+    () => NotificationsCubit(getIt<NotificationsRepository>()),
   );
 
   // Home

@@ -41,6 +41,11 @@ class AuthRepository {
       throw StateError('No refresh token available.');
     }
 
+    if (tokenStorage.isRefreshTokenExpired()) {
+      await tokenStorage.clearTokens();
+      throw StateError('Refresh token has expired.');
+    }
+
     try {
       final response = await remoteDataSource.refreshToken(
         RefreshTokenRequestModel(refreshToken: storedRefreshToken),
@@ -57,6 +62,48 @@ class AuthRepository {
       }
 
       rethrow;
+    }
+  }
+
+  // Restore Authentication Session
+  Future<bool> restoreSession() async {
+    if (!tokenStorage.hasToken()) {
+      if (!tokenStorage.hasRefreshToken()) {
+        return false;
+      }
+
+      if (tokenStorage.isRefreshTokenExpired()) {
+        await tokenStorage.clearTokens();
+        return false;
+      }
+
+      try {
+        await refreshToken();
+        return tokenStorage.hasToken();
+      } on DioException {
+        return tokenStorage.hasToken() && tokenStorage.hasRefreshToken();
+      } catch (_) {
+        return tokenStorage.hasToken() && tokenStorage.hasRefreshToken();
+      }
+    }
+
+    if (!tokenStorage.isTokenExpired()) {
+      return true;
+    }
+
+    if (!tokenStorage.hasRefreshToken() ||
+        tokenStorage.isRefreshTokenExpired()) {
+      await tokenStorage.clearTokens();
+      return false;
+    }
+
+    try {
+      await refreshToken();
+      return tokenStorage.hasToken();
+    } on DioException {
+      return tokenStorage.hasToken() && tokenStorage.hasRefreshToken();
+    } catch (_) {
+      return tokenStorage.hasToken() && tokenStorage.hasRefreshToken();
     }
   }
 
@@ -95,7 +142,14 @@ class AuthRepository {
   }
 
   // Authentication Status
-  bool isLoggedIn() => tokenStorage.hasToken();
+  bool isLoggedIn() {
+    if (!tokenStorage.hasToken()) return false;
+
+    if (!tokenStorage.isTokenExpired()) return true;
+
+    return tokenStorage.hasRefreshToken() &&
+        !tokenStorage.isRefreshTokenExpired();
+  }
 
   // Save Authentication Tokens
   Future<void> _cacheAuthResponse(AuthResponseModel response) async {

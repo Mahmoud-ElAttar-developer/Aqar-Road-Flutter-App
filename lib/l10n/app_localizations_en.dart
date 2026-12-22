@@ -286,91 +286,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The selected account type is not available for registration';
 
   @override
-  String get statusCancelled => 'ملغي';
-
-  @override
-  String get statusRejected => 'Rejected';
-
-  @override
-  String get statusNoShow => 'No-show';
-
-  @override
-  String get methodInPerson => 'In person';
-
-  @override
-  String get methodVideoCall => 'Video call';
-
-  @override
-  String get appointmentDateLabel => 'Date';
-
-  @override
-  String get appointmentTimeLabel => 'Time';
-
-  @override
-  String get appointmentMethodLabel => 'Meeting method';
-
-  @override
-  String get cancelAppointment => 'Cancel appointment';
-
-  @override
-  String get cancelAppointmentQuestion => 'Cancel this appointment?';
-
-  @override
-  String get cancelAppointmentWarning => 'This action cannot be undone.';
-
-  @override
-  String get keepAppointment => 'Keep appointment';
-
-  @override
-  String get rescheduleAppointment => 'Reschedule appointment';
-
-  @override
-  String get chooseNewAppointmentTime => 'Choose the new date and time';
-
-  @override
-  String get confirmNewTime => 'Confirm new time';
-
-  @override
-  String get rejectAppointment => 'Reject appointment';
-
-  @override
-  String get rejectAppointmentQuestion => 'Reject this appointment?';
-
-  @override
-  String get markAppointmentCompleted => 'Mark as completed';
-
-  @override
-  String get markAppointmentNoShow => 'Mark as no-show';
-
-  @override
-  String get markNoShowQuestion => 'Mark the visitor as a no-show?';
-
-  @override
-  String get appointmentCancelledMessage => 'Appointment cancelled';
-
-  @override
-  String get appointmentRescheduledMessage => 'Appointment rescheduled';
-
-  @override
-  String get appointmentUpdatedMessage => 'Appointment status updated';
-
-  @override
-  String get actionFailed => 'Couldn\'t complete the action';
-
-  @override
-  String get noPermissionForAction => 'You don\'t have permission to do this';
-
-  @override
-  String get appointmentNotFound => 'Appointment not found';
-
-  @override
-  String get appointmentStateConflict =>
-      'This action isn\'t possible for the appointment\'s current time or status';
-
-  @override
-  String get associatedEstate => 'Associated Estate';
-
-  @override
   String get ok => 'OK';
 
   @override
@@ -1146,4 +1061,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enterCurrentPassword => 'Enter your current password';
+
+  @override
+  String get allPropertyTypes => 'كل أنواع العقارات';
+
+  @override
+  String get minimumPrice => 'الحد الأدنى';
+
+  @override
+  String get maximumPrice => 'الحد الأقصى';
+
+  @override
+  String get leaveBlankForAnyPrice => 'اترك الحقل فارغًا لاختيار أي سعر';
+
+  @override
+  String get invalidMinimumPrice => 'أدخل قيمة صحيحة للحد الأدنى للسعر';
+
+  @override
+  String get invalidMaximumPrice => 'أدخل قيمة صحيحة للحد الأقصى للسعر';
+
+  @override
+  String get minimumPriceExceedsMaximum =>
+      'الحد الأدنى للسعر لا يمكن أن يكون أكبر من الحد الأقصى';
+
+  @override
+  String get propertyTypesLoadFailed => 'تعذر تحميل أنواع العقارات';
+
+  @override
+  String get cityArea => 'المدينة / المنطقة';
+
+  @override
+  String get administrativeCapital => 'العاصمة الإدارية';
+
+  @override
+  String get readyToMoveIn => 'جاهز للاستلام';
+
+  @override
+  String get underConstruction => 'تحت الإنشاء';
+
+  @override
+  String get noPermissionForAction => 'You don\'t have permission to do this';
+
+  @override
+  String get appointmentNotFound => 'Appointment not found';
+
+  @override
+  String get appointmentStateConflict =>
+      'This action isn\'t possible for the appointment\'s current time or status';
+
+  @override
+  String get appointmentRescheduledMessage => 'Appointment rescheduled';
+
+  @override
+  String get appointmentCancelledMessage => 'Appointment cancelled';
+
+  @override
+  String get appointmentUpdatedMessage => 'Appointment status updated';
+
+  @override
+  String get cancelAppointment => 'Cancel appointment';
+
+  @override
+  String get cancelAppointmentQuestion => 'Cancel this appointment?';
+
+  @override
+  String get cancelAppointmentWarning => 'This action cannot be undone.';
+
+  @override
+  String get keepAppointment => 'Keep appointment';
+
+  @override
+  String get rejectAppointment => 'Reject appointment';
+
+  @override
+  String get rejectAppointmentQuestion => 'Reject this appointment?';
+
+  @override
+  String get markAppointmentCompleted => 'Mark as completed';
+
+  @override
+  String get markAppointmentNoShow => 'Mark as no-show';
+
+  @override
+  String get markNoShowQuestion => 'Mark the visitor as a no-show?';
+
+  @override
+  String get actionFailed => 'Couldn\'t complete the action';
+
+  @override
+  String get rescheduleAppointment => 'Reschedule appointment';
+
+  @override
+  String get chooseNewAppointmentTime => 'Choose the new date and time';
+
+  @override
+  String get confirmNewTime => 'Confirm new time';
+
+  @override
+  String get associatedEstate => 'Associated Estate';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get statusRejected => 'Rejected';
+
+  @override
+  String get statusNoShow => 'No-show';
+
+  @override
+  String get methodInPerson => 'In person';
+
+  @override
+  String get methodVideoCall => 'Video call';
+
+  @override
+  String get appointmentDateLabel => 'Date';
+
+  @override
+  String get appointmentTimeLabel => 'Time';
+
+  @override
+  String get appointmentMethodLabel => 'Meeting method';
 }
