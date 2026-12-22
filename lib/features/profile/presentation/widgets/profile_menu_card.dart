@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
-
 class ProfileMenuCard extends StatelessWidget {
   const ProfileMenuCard({super.key, required this.children});
 

@@ -16,11 +16,7 @@ class CustomPropertyFeature extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SvgPicture.asset(
-          iconPath,
-          width: 20,
-          height: 20,
-        ),
+        SvgPicture.asset(iconPath, width: 20, height: 20),
         const SizedBox(width: 4),
         Text(
           text,

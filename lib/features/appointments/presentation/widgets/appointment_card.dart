@@ -6,7 +6,6 @@ import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_status.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
-
 class AppointmentCard extends StatelessWidget {
   const AppointmentCard({
     super.key,
@@ -79,7 +78,7 @@ class AppointmentCard extends StatelessWidget {
         return l10n.statusRejected;
       case AppointmentStatus.noShow:
         return l10n.statusNoShow;
-      }
+    }
   }
 
   @override

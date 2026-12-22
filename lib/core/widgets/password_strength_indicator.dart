@@ -51,7 +51,9 @@ class PasswordStrengthIndicator extends StatelessWidget {
                     duration: const Duration(milliseconds: 200),
                     height: 4.h,
                     decoration: BoxDecoration(
-                      color: isActive ? _activeColor : AppColors.lightGoldActive,
+                      color: isActive
+                          ? _activeColor
+                          : AppColors.lightGoldActive,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),

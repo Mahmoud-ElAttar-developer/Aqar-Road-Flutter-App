@@ -1,20 +1,15 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 
 class TimeSelectionWidget extends StatefulWidget {
-  const TimeSelectionWidget({
-    super.key,
-    this.onChanged,
-  });
+  const TimeSelectionWidget({super.key, this.onChanged});
 
   final ValueChanged<TimeOfDay>? onChanged;
 
   @override
-  State<TimeSelectionWidget> createState() =>
-      _TimeSelectionWidgetState();
+  State<TimeSelectionWidget> createState() => _TimeSelectionWidgetState();
 }
 
 class _TimeSelectionWidgetState extends State<TimeSelectionWidget> {
@@ -36,10 +31,7 @@ class _TimeSelectionWidgetState extends State<TimeSelectionWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'حدد الوقت',
-          style: AppTextStyles.cairoFont14PrimaryRegularW400(),
-        ),
+        Text('حدد الوقت', style: AppTextStyles.cairoFont14PrimaryRegularW400()),
         SizedBox(height: 12.h),
         GridView.builder(
           shrinkWrap: true,
@@ -72,9 +64,7 @@ class _TimeSelectionWidgetState extends State<TimeSelectionWidget> {
               child: Container(
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: isSelected
-                      ? AppColors.normalGold
-                      : Colors.transparent,
+                  color: isSelected ? AppColors.normalGold : Colors.transparent,
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 width: 83.w,

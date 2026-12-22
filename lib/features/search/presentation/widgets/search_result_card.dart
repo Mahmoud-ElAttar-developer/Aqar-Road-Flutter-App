@@ -47,9 +47,10 @@ class SearchResultCard extends StatelessWidget {
     }
   }
 
-    @override
+  @override
   Widget build(BuildContext context) {
-    final favoritesCubit = _maybeFavoritesCubit(context) ?? getIt<FavoritesCubit>();
+    final favoritesCubit =
+        _maybeFavoritesCubit(context) ?? getIt<FavoritesCubit>();
     final propertyId = property['id']?.toString() ?? '';
 
     return BlocBuilder<FavoritesCubit, FavoritesState>(
@@ -60,7 +61,6 @@ class SearchResultCard extends StatelessWidget {
       },
     );
   }
-
 
   Widget _buildCard(
     BuildContext context,

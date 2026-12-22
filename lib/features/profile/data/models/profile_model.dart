@@ -22,11 +22,12 @@ class ProfileModel {
     required this.phone,
     this.nationalId,
     this.imageUrl,
-  })  : firstName = firstName ?? (name?.trim().split(' ').first ?? ''),
-        lastName = lastName ??
-            ((name != null && name.trim().split(' ').length > 1)
-                ? name.trim().split(' ').sublist(1).join(' ')
-                : '');
+  }) : firstName = firstName ?? (name?.trim().split(' ').first ?? ''),
+       lastName =
+           lastName ??
+           ((name != null && name.trim().split(' ').length > 1)
+               ? name.trim().split(' ').sublist(1).join(' ')
+               : '');
 
   factory ProfileModel.fromJson(Map<String, dynamic> json) {
     final rawPhone = (json['phoneNumber'] ?? '').toString();

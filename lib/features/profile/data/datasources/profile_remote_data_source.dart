@@ -1,5 +1,7 @@
 import 'dart:io';
+
 import 'package:dio/dio.dart';
+
 import '../../../../core/network/dio_client.dart';
 import '../../../../core/services/token_storage.dart';
 import '../models/profile_model.dart';
@@ -30,10 +32,7 @@ class ProfileRemoteDataSource {
   Future<ProfileModel> uploadProfileImage(File imageFile) async {
     final fileName = imageFile.path.split('/').last;
     final formData = FormData.fromMap({
-      'file': await MultipartFile.fromFile(
-        imageFile.path,
-        filename: fileName,
-      ),
+      'file': await MultipartFile.fromFile(imageFile.path, filename: fileName),
     });
 
     final response = await dioClient.post(

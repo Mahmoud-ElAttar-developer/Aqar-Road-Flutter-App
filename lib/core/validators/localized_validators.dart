@@ -33,7 +33,8 @@ class LocalizedValidators {
   String? nationalId(String? value) {
     if (_isEmpty(value)) return appLocalization.requiredField;
 
-    final isValid = FormValidators.validateIdentityNumber(
+    final isValid =
+        FormValidators.validateIdentityNumber(
               value,
               minLength: 14,
               maxLength: 14,

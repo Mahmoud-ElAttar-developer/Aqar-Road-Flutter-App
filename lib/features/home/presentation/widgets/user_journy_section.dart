@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
@@ -104,9 +103,7 @@ class JourneyMiniCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: BoxConstraints(
-        minHeight: 145.h,
-      ),
+      constraints: BoxConstraints(minHeight: 145.h),
       padding: EdgeInsets.all(12.w),
       decoration: BoxDecoration(
         color: const Color(0xFFF1F0EC),
@@ -132,11 +129,7 @@ class JourneyMiniCard extends StatelessWidget {
           Text(
             description,
             textAlign: TextAlign.start,
-            style: TextStyle(
-              color: muted,
-              fontSize: 11.sp,
-              height: 1.5,
-            ),
+            style: TextStyle(color: muted, fontSize: 11.sp, height: 1.5),
           ),
         ],
       ),
@@ -165,20 +158,13 @@ class JourneyStep extends StatelessWidget {
     return Container(
       width: double.infinity,
       margin: EdgeInsets.only(bottom: 22.h),
-      padding: EdgeInsets.symmetric(
-        horizontal: 14.w,
-        vertical: 15.h,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 15.h),
       color: AppColors.e2White,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Icon
-          Icon(
-            icon,
-            color: AppColors.normalGold,
-            size: 30.sp,
-          ),
+          Icon(icon, color: AppColors.normalGold, size: 30.sp),
 
           SizedBox(width: 12.w),
 

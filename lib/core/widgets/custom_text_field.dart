@@ -142,8 +142,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
   @override
   Widget build(BuildContext context) {
-    final Widget? suffix =
-        _isPassword ? _buildPasswordToggle() : widget.suffixIcon;
+    final Widget? suffix = _isPassword
+        ? _buildPasswordToggle()
+        : widget.suffixIcon;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,8 +198,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
             prefixIcon: widget.prefixIcon,
             suffixIcon: suffix,
             filled: true,
-            fillColor:
-                widget.enabled ? widget.fillColor : widget.disabledFillColor,
+            fillColor: widget.enabled
+                ? widget.fillColor
+                : widget.disabledFillColor,
             contentPadding: EdgeInsets.symmetric(
               horizontal: AppSpacing.s16,
               vertical: 14,

@@ -225,8 +225,7 @@ class _RegisterViewState extends State<_RegisterView> {
                   hint: l10n.selectAccountType,
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   onChanged: cubit.changeRole,
-                  validator: (role) =>
-                      role == null ? l10n.requiredField : null,
+                  validator: (role) => role == null ? l10n.requiredField : null,
                   items: [
                     DropdownMenuItem(
                       value: UserRole.buyer,

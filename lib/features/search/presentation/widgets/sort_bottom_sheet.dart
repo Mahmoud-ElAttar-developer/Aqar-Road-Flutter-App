@@ -24,7 +24,10 @@ class SortBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: AppSpacing.s24, vertical: AppSpacing.v16),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.s24,
+        vertical: AppSpacing.v16,
+      ),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
@@ -54,14 +57,18 @@ class SortBottomSheet extends StatelessWidget {
             return ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(
-                isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
+                isSelected
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_off,
                 color: isSelected ? AppColors.normalGold : AppColors.darkGrey,
               ),
               title: Text(
                 option,
                 textAlign: TextAlign.right,
                 style: isSelected
-                    ? AppTextStyles.cairoFont12DarkGoldHoverSemiBoldW600(fontSize: 14)
+                    ? AppTextStyles.cairoFont12DarkGoldHoverSemiBoldW600(
+                        fontSize: 14,
+                      )
                     : AppTextStyles.cairoFont14PrimaryRegularW400(),
               ),
               onTap: () {

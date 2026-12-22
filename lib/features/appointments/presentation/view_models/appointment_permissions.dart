@@ -4,7 +4,6 @@ import 'package:real_estate_app/features/appointments/data/models/appointment_st
 enum AppointmentAction { reschedule, cancel, confirm, reject, complete, noShow }
 
 class AppointmentPermissions {
-
   static bool isBuyer(AppointmentModel appointment, String? userId) {
     return userId != null && userId == appointment.inquirerId;
   }

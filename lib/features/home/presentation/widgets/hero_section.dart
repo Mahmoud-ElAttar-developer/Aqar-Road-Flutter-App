@@ -37,10 +37,7 @@ class HeroSection extends StatelessWidget {
           Positioned(
             right: 16.w,
             top: 24.h,
-            width: textWidth.clamp(
-              120.w,
-              screenWidth * 0.52,
-            ),
+            width: textWidth.clamp(120.w, screenWidth * 0.52),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [

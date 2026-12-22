@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -21,10 +20,7 @@ import 'package:real_estate_app/features/profile/presentation/widgets/edit_profi
 class EditProfileView extends StatefulWidget {
   final ProfileModel profile;
 
-  const EditProfileView({
-    super.key,
-    required this.profile,
-  });
+  const EditProfileView({super.key, required this.profile});
 
   @override
   State<EditProfileView> createState() => _EditProfileViewState();
@@ -41,17 +37,11 @@ class _EditProfileViewState extends State<EditProfileView> {
   void initState() {
     super.initState();
 
-    _nameController = TextEditingController(
-      text: widget.profile.name,
-    );
+    _nameController = TextEditingController(text: widget.profile.name);
 
-    _emailController = TextEditingController(
-      text: widget.profile.email,
-    );
+    _emailController = TextEditingController(text: widget.profile.email);
 
-    _phoneController = TextEditingController(
-      text: widget.profile.phone,
-    );
+    _phoneController = TextEditingController(text: widget.profile.phone);
   }
 
   @override
@@ -110,9 +100,7 @@ class _EditProfileViewState extends State<EditProfileView> {
                     phoneController: _phoneController,
                     selectedCountryCode: state.countryCode,
                     onCountryCodeChanged: (code) {
-                      context
-                          .read<EditProfileCubit>()
-                          .updateCountryCode(code);
+                      context.read<EditProfileCubit>().updateCountryCode(code);
                     },
                   );
                 },

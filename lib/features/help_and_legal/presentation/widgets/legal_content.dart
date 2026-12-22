@@ -6,11 +6,7 @@ import '../../../../core/theme/app_font_family.dart';
 import '../../../../core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
 
 class LegalContent extends StatelessWidget {
-  const LegalContent({
-    super.key,
-    required this.title,
-    required this.content,
-  });
+  const LegalContent({super.key, required this.title, required this.content});
 
   final String title;
   final String content;
@@ -19,10 +15,7 @@ class LegalContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.lightGold,
-      appBar: CustomAppBar(
-        title: title,
-        showBackButton: true,
-      ),
+      appBar: CustomAppBar(title: title, showBackButton: true),
       body: Directionality(
         textDirection: TextDirection.rtl,
         child: SafeArea(
@@ -39,9 +32,7 @@ class LegalContent extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(
-                    color: const Color(0xffc4c7c7),
-                  ),
+                  border: Border.all(color: const Color(0xffc4c7c7)),
                 ),
                 child: Text(
                   content,

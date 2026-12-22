@@ -64,17 +64,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _navigateToLogin() {
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const LoginPage()),
-    );
+    Navigator.of(context)
+        .pushReplacement(MaterialPageRoute(builder: (_) => const LoginPage()));
   }
 
   void _navigateToHome() {
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const MainLayout()),
-    );
+    Navigator.of(context)
+        .pushReplacement(MaterialPageRoute(builder: (_) => const MainLayout()));
   }
-  
+
   @override
   void dispose() {
     _pageController.dispose();
@@ -153,8 +151,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ),
                           _TopActionButton(
                             text: localizations.guestBrowse,
-                            onPressed:
-                                widget.onGuestPressed ?? _navigateToHome,
+                            onPressed: widget.onGuestPressed ?? _navigateToHome,
                           ),
                         ],
                       ),

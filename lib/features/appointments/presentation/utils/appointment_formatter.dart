@@ -1,5 +1,4 @@
 class AppointmentFormatter {
-
   static const List<String> _monthsAr = [
     'يناير',
     'فبراير',
@@ -49,7 +48,6 @@ class AppointmentFormatter {
 
     return time(local.hour, local.minute, languageCode);
   }
-
 
   static String timeRange(DateTime start, DateTime end, String languageCode) {
     return '${timeOf(start, languageCode)} - ${timeOf(end, languageCode)}';

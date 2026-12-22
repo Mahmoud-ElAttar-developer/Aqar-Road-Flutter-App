@@ -1,9 +1,7 @@
-
 class ApiConstants {
   ApiConstants._();
 
-  static const String baseUrl =
-      'https://afaqrealestate-api.runasp.net';
+  static const String baseUrl = 'https://afaqrealestate-api.runasp.net';
 
   // Authentication Endpoints
   static const String loginEndpoint = '/api/Auth/login';
@@ -18,20 +16,18 @@ class ApiConstants {
       '/api/Notifications/unread-count';
   // Properties Endpoints
   static const String propertiesEndpoint = '/api/Properties';
-  static const String activePropertyTypesEndpoint =
-      '/api/PropertyTypes/active';
+  static const String activePropertyTypesEndpoint = '/api/PropertyTypes/active';
 
   // Appointments Endpoints
   static const String getAppointments = '/api/appointments';
   static String getAppoProp(String propId) => '/api/Properties/$propId';
   static String createInquiry = '/api/PropertyInquiries';
-  static String createAppointment(String inquiryId) => '/api/inquiries/$inquiryId/appointments';
-  
+  static String createAppointment(String inquiryId) =>
+      '/api/inquiries/$inquiryId/appointments';
+
   static String getAppointment(String appointmentId) =>
       '/api/appointments/$appointmentId';
   // Actions on an appointment (reschedule, cancel, status).
-  static String inquiryAppointment(
-      String inquiryId,
-      String appointmentId,
-      ) => '/api/inquiries/$inquiryId/appointments/$appointmentId';
+  static String inquiryAppointment(String inquiryId, String appointmentId) =>
+      '/api/inquiries/$inquiryId/appointments/$appointmentId';
 }

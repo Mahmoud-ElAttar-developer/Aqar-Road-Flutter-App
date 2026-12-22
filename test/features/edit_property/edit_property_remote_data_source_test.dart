@@ -11,6 +11,7 @@ import 'package:real_estate_app/features/edit_property/data/datasources/edit_pro
 import 'package:real_estate_app/features/edit_property/data/models/edit_property_update_request_model.dart';
 import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:real_estate_app/core/services/auth_session_manager.dart';
 
 class _FakeHttpClientAdapter implements HttpClientAdapter {
   _FakeHttpClientAdapter(this.handler);
@@ -34,7 +35,11 @@ Future<DioClient> _createClient(
   SharedPreferences.setMockInitialValues({});
   final preferences = await SharedPreferences.getInstance();
   final client = DioClient(
-    AppInterceptors(TokenStorage(preferences), baseUrl: ApiConstants.baseUrl),
+    AppInterceptors(
+      TokenStorage(preferences),
+      AuthSessionManager(),
+      baseUrl: ApiConstants.baseUrl,
+    ),
     baseUrl: ApiConstants.baseUrl,
   );
   client.dio.httpClientAdapter = _FakeHttpClientAdapter(handler);

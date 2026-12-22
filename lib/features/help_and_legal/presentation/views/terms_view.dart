@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../widgets/legal_content.dart';
 
 class TermsView extends StatelessWidget {
@@ -9,7 +10,7 @@ class TermsView extends StatelessWidget {
     return const LegalContent(
       title: 'الشروط والأحكام',
       content:
-      'مرحبًا بكم في منصتنا العقارية. باستخدامكم لهذا التطبيق، فإنكم '
+          'مرحبًا بكم في منصتنا العقارية. باستخدامكم لهذا التطبيق، فإنكم '
           'توافقون على الالتزام بالشروط والأحكام التالية. يرجى قراءتها بعناية '
           'قبل استخدام خدماتنا.\n\n'
           '1. استخدام الخدمة\n'

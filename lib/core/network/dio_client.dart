@@ -5,7 +5,7 @@ import 'app_interceptors.dart';
 class DioClient {
   late final Dio _dio;
 
-  DioClient(AppInterceptors appInterceptors, { required String baseUrl}) {
+  DioClient(AppInterceptors appInterceptors, {required String baseUrl}) {
     _dio = Dio(
       BaseOptions(
         baseUrl: baseUrl,

@@ -9,10 +9,12 @@ class HelpAndLegalCubit extends Cubit<HelpAndLegalState> {
   String privacyPolicyContent = '';
 
   void loadSupportData() {
-    emit(HelpAndLegalLoaded(
-      faqs: faqs,
-      termsContent: termsContent,
-      privacyPolicyContent: privacyPolicyContent,
-    ));
+    emit(
+      HelpAndLegalLoaded(
+        faqs: faqs,
+        termsContent: termsContent,
+        privacyPolicyContent: privacyPolicyContent,
+      ),
+    );
   }
 }

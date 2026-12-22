@@ -25,6 +25,7 @@ import 'package:real_estate_app/features/edit_property/data/repositories/edit_pr
 import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
 import 'package:real_estate_app/features/search/data/models/filter_option_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:real_estate_app/core/services/auth_session_manager.dart';
 
 class _FakeHttpClientAdapter implements HttpClientAdapter {
   _FakeHttpClientAdapter(this.handler);
@@ -129,6 +130,7 @@ _createDependencies({
   final tokenStorage = TokenStorage(prefs);
   final interceptors = AppInterceptors(
     tokenStorage,
+    AuthSessionManager(),
     baseUrl: ApiConstants.baseUrl,
   );
   final dioClient = DioClient(interceptors, baseUrl: ApiConstants.baseUrl);

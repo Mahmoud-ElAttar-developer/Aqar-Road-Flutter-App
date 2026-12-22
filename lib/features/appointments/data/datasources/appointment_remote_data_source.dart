@@ -48,6 +48,7 @@ class AppointmentRemoteDataSource {
       );
     }
   }
+
   Future<AppointmentModel> getAppointment(String appointmentId) async {
     final response = await dio.get(ApiConstants.getAppointment(appointmentId));
 
@@ -94,9 +95,9 @@ class AppointmentRemoteDataSource {
   // The spec does not describe the body of every PATCH response. When the
   // server returns the appointment we use it, otherwise we load it again.
   Future<AppointmentModel> _parseOrReload(
-      Response response,
-      String appointmentId,
-      ) async {
+    Response response,
+    String appointmentId,
+  ) async {
     final data = response.data;
 
     if (data is Map<String, dynamic> && data['id'] != null) {

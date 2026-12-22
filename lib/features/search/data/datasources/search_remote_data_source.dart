@@ -46,27 +46,30 @@ class SearchRemoteDataSource {
       throw const FormatException('Unexpected search response format.');
     }
 
-    final rawList = (data['items'] ?? data['properties'] ?? data['data'] ?? [])
-        as List<dynamic>;
+    final rawList =
+        (data['items'] ?? data['properties'] ?? data['data'] ?? [])
+            as List<dynamic>;
 
     return rawList
         .whereType<Map<String, dynamic>>()
         .map((json) => PropertyCardModel.fromJson(json))
         .toList();
   }
-    Future<List<Map<String, String>>> getActivePropertyTypes() async {
+
+  Future<List<Map<String, String>>> getActivePropertyTypes() async {
     final response = await _dioClient.get('/api/PropertyTypes/active');
     final data = response.data;
     if (data is! List) return [];
 
     return data
         .whereType<Map<String, dynamic>>()
-        .map((item) => {
-              'id': item['id']?.toString() ?? '',
-              'name': item['name']?.toString() ?? '',
-            })
+        .map(
+          (item) => {
+            'id': item['id']?.toString() ?? '',
+            'name': item['name']?.toString() ?? '',
+          },
+        )
         .where((e) => e['id']!.isNotEmpty && e['name']!.isNotEmpty)
         .toList();
   }
-
 }

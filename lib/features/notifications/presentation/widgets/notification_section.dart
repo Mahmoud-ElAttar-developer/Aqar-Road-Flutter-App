@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../core/theme/app_font_family.dart';
 
-
 class NotificationSection extends StatelessWidget {
   const NotificationSection({
     super.key,

@@ -36,9 +36,7 @@ class CategoryPropertiesView extends StatelessWidget {
           appBar: CustomAppBar(showBackButton: true, title: title),
           body: Column(
             children: [
-              CategoriesSection(
-                padding: EdgeInsets.symmetric(vertical: 10.h),
-              ),
+              CategoriesSection(padding: EdgeInsets.symmetric(vertical: 10.h)),
               Expanded(
                 child: RefreshIndicator(
                   color: AppColors.normalGold,

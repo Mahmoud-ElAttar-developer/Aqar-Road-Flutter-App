@@ -58,7 +58,9 @@ class TimeSlotGrid extends StatelessWidget {
                     ? Colors.white
                     : (enabled
                           ? AppColors.colorTextSecondary
-                          : AppColors.colorTextSecondary.withValues(alpha: 0.35)),
+                          : AppColors.colorTextSecondary.withValues(
+                              alpha: 0.35,
+                            )),
               ),
             ),
           ),

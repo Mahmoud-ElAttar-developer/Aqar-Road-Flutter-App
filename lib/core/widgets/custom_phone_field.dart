@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:real_estate_app/core/theme/app_colors.dart';
@@ -56,17 +55,17 @@ class CustomPhoneField extends StatefulWidget {
 class _CustomPhoneFieldState extends State<CustomPhoneField> {
   late String _selectedCode = widget.initialCountryCode;
 
-  String get _currentCode =>
-      widget.selectedCountryCode ?? _selectedCode;
+  String get _currentCode => widget.selectedCountryCode ?? _selectedCode;
 
   String? _detectCountryCode(String phone) {
     final normalizedPhone = phone.trim();
 
     if (normalizedPhone.startsWith('+')) {
-      final matchingCodes = widget.countryCodes
-          .where((code) => normalizedPhone.startsWith(code))
-          .toList()
-        ..sort((a, b) => b.length.compareTo(a.length));
+      final matchingCodes =
+          widget.countryCodes
+              .where((code) => normalizedPhone.startsWith(code))
+              .toList()
+            ..sort((a, b) => b.length.compareTo(a.length));
 
       if (matchingCodes.isNotEmpty) {
         return matchingCodes.first;
@@ -167,10 +166,7 @@ class _CustomPhoneFieldState extends State<CustomPhoneField> {
                 hint: widget.hint,
                 type: CustomTextFieldType.phone,
                 validator: (value) {
-                  return widget.validator?.call(
-                    value,
-                    _currentCode,
-                  );
+                  return widget.validator?.call(value, _currentCode);
                 },
                 onChanged: _handlePhoneChanged,
                 fillColor: widget.fillColor,

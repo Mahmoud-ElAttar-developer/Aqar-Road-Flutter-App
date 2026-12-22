@@ -37,7 +37,7 @@ class AppointmentDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) =>
-      getIt<AppointmentDetailsCubit>(param1: appointment)..init(),
+          getIt<AppointmentDetailsCubit>(param1: appointment)..init(),
       child: _AppointmentDetailsBody(),
     );
   }
@@ -60,9 +60,9 @@ class _AppointmentDetailsBody extends StatelessWidget {
   }
 
   Future<void> _handleAction(
-      BuildContext context,
-      AppointmentAction action,
-      ) async {
+    BuildContext context,
+    AppointmentAction action,
+  ) async {
     final cubit = context.read<AppointmentDetailsCubit>();
     final l10n = AppLocalizations.of(context)!;
 
@@ -70,12 +70,12 @@ class _AppointmentDetailsBody extends StatelessWidget {
       case AppointmentAction.reschedule:
         final DateTimeRange? range = await Navigator.of(context)
             .push<DateTimeRange>(
-          MaterialPageRoute<DateTimeRange>(
-            builder: (_) => RescheduleAppointmentView(
-              appointment: cubit.state.appointment,
-            ),
-          ),
-        );
+              MaterialPageRoute<DateTimeRange>(
+                builder: (_) => RescheduleAppointmentView(
+                  appointment: cubit.state.appointment,
+                ),
+              ),
+            );
 
         if (range != null) {
           cubit.reschedule(startsAt: range.start, endsAt: range.end);
@@ -141,18 +141,18 @@ class _AppointmentDetailsBody extends StatelessWidget {
       SizedBox(height: AppSpacing.v4),
       imageUrl == null
           ? Container(
-        width: double.infinity,
-        height: 200.h,
-        alignment: Alignment.center,
-        color: Colors.grey,
-        child: Icon(Icons.broken_image, size: 24.sp),
-      )
+              width: double.infinity,
+              height: 200.h,
+              alignment: Alignment.center,
+              color: Colors.grey,
+              child: Icon(Icons.broken_image, size: 24.sp),
+            )
           : Image.network(
-        imageUrl,
-        width: double.infinity,
-        height: 200.h,
-        fit: BoxFit.cover,
-      ),
+              imageUrl,
+              width: double.infinity,
+              height: 200.h,
+              fit: BoxFit.cover,
+            ),
       SizedBox(height: AppSpacing.v32),
       PropertyTitleWidget(title: property.title),
       SizedBox(height: AppSpacing.v16),
@@ -177,7 +177,7 @@ class _AppointmentDetailsBody extends StatelessWidget {
 
     return BlocListener<AppointmentDetailsCubit, AppointmentDetailsState>(
       listenWhen: (previous, current) =>
-      previous.actionStatus != current.actionStatus &&
+          previous.actionStatus != current.actionStatus &&
           (current.actionStatus == AppointmentActionStatus.success ||
               current.actionStatus == AppointmentActionStatus.failure),
       listener: (context, state) {
@@ -190,14 +190,17 @@ class _AppointmentDetailsBody extends StatelessWidget {
           context: context,
           title: l10n.actionFailed,
           message:
-          state.actionFailure?.appointmentMessage(l10n) ??
+              state.actionFailure?.appointmentMessage(l10n) ??
               l10n.unknownError,
           buttonLabel: l10n.ok,
         );
       },
       child: Scaffold(
         backgroundColor: const Color(0xffF8F6F0),
-        appBar: CustomAppBar(title: l10n.appointmentDetails, showBackButton: true),
+        appBar: CustomAppBar(
+          title: l10n.appointmentDetails,
+          showBackButton: true,
+        ),
         body: SafeArea(
           child: BlocBuilder<AppointmentDetailsCubit, AppointmentDetailsState>(
             builder: (context, state) {

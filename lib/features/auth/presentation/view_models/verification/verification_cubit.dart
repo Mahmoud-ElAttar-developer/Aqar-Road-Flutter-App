@@ -30,7 +30,9 @@ class VerificationCubit extends Cubit<VerificationState> {
   Future<void> verify() async {
     if (state.isLoading || !state.isCodeComplete) return;
 
-    emit(state.copyWith(status: VerificationStatus.loading, clearFailure: true));
+    emit(
+      state.copyWith(status: VerificationStatus.loading, clearFailure: true),
+    );
 
     try {
       await _repository.confirmEmail(
@@ -46,7 +48,9 @@ class VerificationCubit extends Cubit<VerificationState> {
           ? error
           : ErrorHandler.handle(error);
 
-      emit(state.copyWith(status: VerificationStatus.failure, failure: failure));
+      emit(
+        state.copyWith(status: VerificationStatus.failure, failure: failure),
+      );
     }
   }
 

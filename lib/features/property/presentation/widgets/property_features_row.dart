@@ -16,9 +16,9 @@ class PropertyFeaturesRow extends StatelessWidget {
       (Icons.bed_outlined, property.bedrooms?.toString() ?? '—', 'غرفة نوم'),
       (Icons.bathtub_outlined, property.bathrooms?.toString() ?? '—', 'حمام'),
       (
-      Icons.directions_car_outlined,
-      property.garages?.toString() ?? '—',
-      'جراج',
+        Icons.directions_car_outlined,
+        property.garages?.toString() ?? '—',
+        'جراج',
       ),
       (Icons.square_foot, property.areaSize.toStringAsFixed(0), 'المساحة'),
     ];

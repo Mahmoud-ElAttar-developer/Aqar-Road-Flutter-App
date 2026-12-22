@@ -78,8 +78,9 @@ class _CustomOtpFieldState extends State<CustomOtpField> {
     final String text = _controller.text;
     final bool hasDigit = index < text.length;
 
-    final int activeIndex =
-        text.length < widget.length ? text.length : widget.length - 1;
+    final int activeIndex = text.length < widget.length
+        ? text.length
+        : widget.length - 1;
     final bool isActive = _focusNode.hasFocus && index == activeIndex;
 
     return Container(

@@ -76,9 +76,7 @@ class AppointmentActionsSection extends StatelessWidget {
                       ? AppColors.redColor
                       : AppColors.normalGold),
             hoverColor: _isFilled(action) ? AppColors.normalGoldHover : null,
-            pressedColor: _isFilled(action)
-                ? AppColors.normalGoldActive
-                : null,
+            pressedColor: _isFilled(action) ? AppColors.normalGoldActive : null,
           ),
           SizedBox(height: AppSpacing.v12),
         ],

@@ -75,6 +75,7 @@ class AppointmentRepository {
       );
     }
   }
+
   Future<AppointmentModel> getAppointment(String appointmentId) async {
     try {
       return await remoteDataSource.getAppointment(appointmentId);
@@ -85,10 +86,10 @@ class AppointmentRepository {
 
   // The inquiry id needed by the endpoint comes from the appointment itself.
   Future<AppointmentModel> rescheduleAppointment(
-      AppointmentModel appointment, {
-        required DateTime startsAt,
-        required DateTime endsAt,
-      }) async {
+    AppointmentModel appointment, {
+    required DateTime startsAt,
+    required DateTime endsAt,
+  }) async {
     try {
       return await remoteDataSource.rescheduleAppointment(
         inquiryId: appointment.propertyInquiryId,
@@ -104,8 +105,8 @@ class AppointmentRepository {
   }
 
   Future<AppointmentModel> cancelAppointment(
-      AppointmentModel appointment,
-      ) async {
+    AppointmentModel appointment,
+  ) async {
     try {
       return await remoteDataSource.cancelAppointment(
         inquiryId: appointment.propertyInquiryId,
@@ -117,9 +118,9 @@ class AppointmentRepository {
   }
 
   Future<AppointmentModel> changeStatus(
-      AppointmentModel appointment,
-      AppointmentStatus status,
-      ) async {
+    AppointmentModel appointment,
+    AppointmentStatus status,
+  ) async {
     try {
       return await remoteDataSource.changeStatus(
         inquiryId: appointment.propertyInquiryId,

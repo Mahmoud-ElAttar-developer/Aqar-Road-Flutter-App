@@ -79,8 +79,8 @@ class _RescheduleAppointmentViewState extends State<RescheduleAppointmentView> {
         ? original
         : const Duration(hours: 1);
 
-    Navigator.of(context,).pop(
-        DateTimeRange(start: start, end: start.add(duration)));
+    Navigator.of(context)
+        .pop(DateTimeRange(start: start, end: start.add(duration)));
   }
 
   @override

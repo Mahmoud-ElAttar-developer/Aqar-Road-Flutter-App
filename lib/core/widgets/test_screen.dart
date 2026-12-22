@@ -18,7 +18,7 @@ class TestScreen extends StatelessWidget {
           itemCount: 3,
           itemBuilder: (context, index) {
             return CustomCardShared(
-              images:  [
+              images: [
                 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800',
                 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800',
                 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800',

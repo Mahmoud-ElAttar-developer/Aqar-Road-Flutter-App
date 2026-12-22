@@ -1,4 +1,3 @@
-
 class FakeMessageModel {
   final String name;
   final String property;

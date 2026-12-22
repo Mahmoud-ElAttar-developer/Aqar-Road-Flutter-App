@@ -53,12 +53,12 @@ class PropertyOwnerCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12.r),
                 child: property.ownerAvatarUrl != null
                     ? CachedNetworkImage(
-                  imageUrl: property.ownerAvatarUrl!,
-                  width: 72.w,
-                  height: 72.h,
-                  fit: BoxFit.cover,
-                  errorWidget: (_, _, _) => avatarPlaceholder,
-                )
+                        imageUrl: property.ownerAvatarUrl!,
+                        width: 72.w,
+                        height: 72.h,
+                        fit: BoxFit.cover,
+                        errorWidget: (_, _, _) => avatarPlaceholder,
+                      )
                     : avatarPlaceholder,
               ),
               SizedBox(width: AppSpacing.s12),

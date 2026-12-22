@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_font_family.dart';
-
 
 class SupportContactCard extends StatelessWidget {
   const SupportContactCard({
@@ -35,15 +35,9 @@ class SupportContactCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   shape: BoxShape.circle,
-                  border: Border.all(
-                    color: const Color(0xffc4c7c7),
-                  ),
+                  border: Border.all(color: const Color(0xffc4c7c7)),
                 ),
-                child: Icon(
-                  icon,
-                  size: 24.sp,
-                  color: Colors.black,
-                ),
+                child: Icon(icon, size: 24.sp, color: Colors.black),
               ),
               SizedBox(width: 16.w),
               Expanded(

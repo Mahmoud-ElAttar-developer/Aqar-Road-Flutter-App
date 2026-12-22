@@ -16,9 +16,7 @@ class ProfileAvatar extends StatelessWidget {
       if (!context.mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('حدث خطأ أثناء اختيار الصورة'),
-        ),
+        const SnackBar(content: Text('حدث خطأ أثناء اختيار الصورة')),
       );
     }
   }
@@ -52,10 +50,7 @@ class ProfileAvatar extends StatelessWidget {
                 child: Material(
                   color: AppColors.normalBlue,
                   shape: CircleBorder(
-                    side: BorderSide(
-                      color: AppColors.lightGold,
-                      width: 2.w,
-                    ),
+                    side: BorderSide(color: AppColors.lightGold, width: 2.w),
                   ),
                   child: InkWell(
                     onTap: () => _pickImage(context),

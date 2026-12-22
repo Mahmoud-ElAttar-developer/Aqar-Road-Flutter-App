@@ -89,8 +89,7 @@ class UserProfileCard extends StatelessWidget {
 
               ElevatedButton(
                 onPressed: () {
-                  final editProfileCubit =
-                  context.read<EditProfileCubit>();
+                  final editProfileCubit = context.read<EditProfileCubit>();
 
                   Navigator.push(
                     context,

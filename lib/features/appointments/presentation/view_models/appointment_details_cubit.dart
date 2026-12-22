@@ -34,8 +34,7 @@ class AppointmentDetailsCubit extends Cubit<AppointmentDetailsState> {
       if (isClosed) return;
 
       emit(state.copyWith(appointment: latest));
-    } catch (_) {
-    }
+    } catch (_) {}
   }
 
   Future<void> loadCurrentUserId() async {
@@ -44,15 +43,16 @@ class AppointmentDetailsCubit extends Cubit<AppointmentDetailsState> {
       if (isClosed || profile.id.isEmpty) return;
 
       emit(state.copyWith(currentUserId: profile.id));
-    } catch (_) {
-    }
+    } catch (_) {}
   }
 
   Future<void> loadProperty() async {
     emit(state.copyWith(propertyStatus: PropertyLoadStatus.loading));
 
     try {
-      final property = await repository.getAppoProp(state.appointment.propertyId);
+      final property = await repository.getAppoProp(
+        state.appointment.propertyId,
+      );
       if (isClosed) return;
 
       emit(

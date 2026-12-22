@@ -18,9 +18,8 @@ class FilterOptionsResponseModel {
   });
 
   factory FilterOptionsResponseModel.fromJson(Map<String, dynamic> json) {
-    List<FilterOptionModel> parse(String key) => (json[key] as List)
-        .map((e) => FilterOptionModel.fromJson(e))
-        .toList();
+    List<FilterOptionModel> parse(String key) =>
+        (json[key] as List).map((e) => FilterOptionModel.fromJson(e)).toList();
 
     return FilterOptionsResponseModel(
       propertyTypes: parse('property_types'),

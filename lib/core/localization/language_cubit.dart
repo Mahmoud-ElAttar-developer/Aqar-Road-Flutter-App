@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
@@ -16,11 +15,7 @@ class LanguageCubit extends HydratedCubit<LanguageState> {
       return;
     }
 
-    emit(
-      state.copyWith(
-        locale: Locale(languageCode),
-      ),
-    );
+    emit(state.copyWith(locale: Locale(languageCode)));
   }
 
   @override
@@ -31,15 +26,11 @@ class LanguageCubit extends HydratedCubit<LanguageState> {
       return LanguageState.initial();
     }
 
-    return LanguageState(
-      locale: Locale(languageCode as String),
-    );
+    return LanguageState(locale: Locale(languageCode as String));
   }
 
   @override
   Map<String, dynamic>? toJson(LanguageState state) {
-    return {
-      'languageCode': state.locale.languageCode,
-    };
+    return {'languageCode': state.locale.languageCode};
   }
 }

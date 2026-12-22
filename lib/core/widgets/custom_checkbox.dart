@@ -18,7 +18,6 @@ class CustomCheckbox extends StatelessWidget {
   final ValueChanged<bool> onChanged;
   final String label;
 
-
   final String? errorText;
 
   @override
@@ -46,7 +45,9 @@ class CustomCheckbox extends StatelessWidget {
                     activeColor: AppColors.normalGold,
                     checkColor: Colors.white,
                     side: BorderSide(
-                      color: hasError ? AppColors.redColor : AppColors.normalGold,
+                      color: hasError
+                          ? AppColors.redColor
+                          : AppColors.normalGold,
                       width: 1,
                     ),
                     shape: RoundedRectangleBorder(

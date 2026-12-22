@@ -7,11 +7,7 @@ class FaqItem extends StatelessWidget {
   final String question;
   final String answer;
 
-  const FaqItem({
-    super.key,
-    required this.question,
-    required this.answer,
-  });
+  const FaqItem({super.key, required this.question, required this.answer});
 
   @override
   Widget build(BuildContext context) {
@@ -19,20 +15,14 @@ class FaqItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.lightGrey.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(
-          color: const Color(0xffc4c7c7),
-        ),
+        border: Border.all(color: const Color(0xffc4c7c7)),
       ),
       child: ExpansionTile(
         minTileHeight: 0,
         dense: true,
         visualDensity: VisualDensity.standard,
         tilePadding: EdgeInsets.all(12.r),
-        childrenPadding: EdgeInsets.only(
-          right: 16.w,
-          left: 16.w,
-          bottom: 16.h,
-        ),
+        childrenPadding: EdgeInsets.only(right: 16.w, left: 16.w, bottom: 16.h),
         shape: const Border(),
         iconColor: AppColors.colorTextPrimary,
         collapsedIconColor: AppColors.colorTextPrimary,

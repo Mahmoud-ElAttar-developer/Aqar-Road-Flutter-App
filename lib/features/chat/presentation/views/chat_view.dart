@@ -17,7 +17,6 @@ class _ChatViewState extends State<ChatView> {
 
   final List<FakeMessageModel> messages = [];
 
-
   List<FakeMessageModel> get filteredMessages {
     return messages.where((message) {
       final matchesSearch = message.name.contains(searchQuery.trim());
