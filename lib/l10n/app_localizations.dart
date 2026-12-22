@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -601,174 +598,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'نوع الحساب المحدد غير متاح للتسجيل'**
   String get roleNotAllowed;
-
-  /// No description provided for @statusCancelled.
-  ///
-  /// In ar, this message translates to:
-  /// **'ملغي'**
-  String get statusCancelled;
-
-  /// No description provided for @statusRejected.
-  ///
-  /// In ar, this message translates to:
-  /// **'مرفوض'**
-  String get statusRejected;
-
-  /// No description provided for @statusNoShow.
-  ///
-  /// In ar, this message translates to:
-  /// **'لم يحضر'**
-  String get statusNoShow;
-
-  /// No description provided for @methodInPerson.
-  ///
-  /// In ar, this message translates to:
-  /// **'لقاء شخصي'**
-  String get methodInPerson;
-
-  /// No description provided for @methodVideoCall.
-  ///
-  /// In ar, this message translates to:
-  /// **'مكالمة فيديو'**
-  String get methodVideoCall;
-
-  /// No description provided for @appointmentDateLabel.
-  ///
-  /// In ar, this message translates to:
-  /// **'التاريخ'**
-  String get appointmentDateLabel;
-
-  /// No description provided for @appointmentTimeLabel.
-  ///
-  /// In ar, this message translates to:
-  /// **'الوقت'**
-  String get appointmentTimeLabel;
-
-  /// No description provided for @appointmentMethodLabel.
-  ///
-  /// In ar, this message translates to:
-  /// **'طريقة اللقاء'**
-  String get appointmentMethodLabel;
-
-  /// No description provided for @cancelAppointment.
-  ///
-  /// In ar, this message translates to:
-  /// **'إلغاء الموعد'**
-  String get cancelAppointment;
-
-  /// No description provided for @cancelAppointmentQuestion.
-  ///
-  /// In ar, this message translates to:
-  /// **'هل تريد إلغاء هذا الموعد؟'**
-  String get cancelAppointmentQuestion;
-
-  /// No description provided for @cancelAppointmentWarning.
-  ///
-  /// In ar, this message translates to:
-  /// **'لن تتمكن من التراجع عن هذا الإجراء.'**
-  String get cancelAppointmentWarning;
-
-  /// No description provided for @keepAppointment.
-  ///
-  /// In ar, this message translates to:
-  /// **'الإبقاء على الموعد'**
-  String get keepAppointment;
-
-  /// No description provided for @rescheduleAppointment.
-  ///
-  /// In ar, this message translates to:
-  /// **'إعادة جدولة الموعد'**
-  String get rescheduleAppointment;
-
-  /// No description provided for @chooseNewAppointmentTime.
-  ///
-  /// In ar, this message translates to:
-  /// **'اختر التاريخ والوقت الجديدين'**
-  String get chooseNewAppointmentTime;
-
-  /// No description provided for @confirmNewTime.
-  ///
-  /// In ar, this message translates to:
-  /// **'تأكيد الموعد الجديد'**
-  String get confirmNewTime;
-
-  /// No description provided for @rejectAppointment.
-  ///
-  /// In ar, this message translates to:
-  /// **'رفض الموعد'**
-  String get rejectAppointment;
-
-  /// No description provided for @rejectAppointmentQuestion.
-  ///
-  /// In ar, this message translates to:
-  /// **'هل تريد رفض هذا الموعد؟'**
-  String get rejectAppointmentQuestion;
-
-  /// No description provided for @markAppointmentCompleted.
-  ///
-  /// In ar, this message translates to:
-  /// **'تم إتمام الموعد'**
-  String get markAppointmentCompleted;
-
-  /// No description provided for @markAppointmentNoShow.
-  ///
-  /// In ar, this message translates to:
-  /// **'لم يحضر العميل'**
-  String get markAppointmentNoShow;
-
-  /// No description provided for @markNoShowQuestion.
-  ///
-  /// In ar, this message translates to:
-  /// **'هل تريد تسجيل أن العميل لم يحضر؟'**
-  String get markNoShowQuestion;
-
-  /// No description provided for @appointmentCancelledMessage.
-  ///
-  /// In ar, this message translates to:
-  /// **'تم إلغاء الموعد'**
-  String get appointmentCancelledMessage;
-
-  /// No description provided for @appointmentRescheduledMessage.
-  ///
-  /// In ar, this message translates to:
-  /// **'تمت إعادة جدولة الموعد'**
-  String get appointmentRescheduledMessage;
-
-  /// No description provided for @appointmentUpdatedMessage.
-  ///
-  /// In ar, this message translates to:
-  /// **'تم تحديث حالة الموعد'**
-  String get appointmentUpdatedMessage;
-
-  /// No description provided for @actionFailed.
-  ///
-  /// In ar, this message translates to:
-  /// **'تعذر تنفيذ الإجراء'**
-  String get actionFailed;
-
-  /// No description provided for @noPermissionForAction.
-  ///
-  /// In ar, this message translates to:
-  /// **'ليس لديك صلاحية لتنفيذ هذا الإجراء'**
-  String get noPermissionForAction;
-
-  /// No description provided for @appointmentNotFound.
-  ///
-  /// In ar, this message translates to:
-  /// **'لم يتم العثور على الموعد'**
-  String get appointmentNotFound;
-
-  /// No description provided for @appointmentStateConflict.
-  ///
-  /// In ar, this message translates to:
-  /// **'لا يمكن تنفيذ هذا الإجراء في الوقت أو الحالة الحالية للموعد'**
-  String get appointmentStateConflict;
-
-  /// No description provided for @associatedEstate.
-  ///
-  /// In ar, this message translates to:
-  /// **'العقار المرتبط'**
-  String get associatedEstate;
 
   /// No description provided for @ok.
   ///
@@ -2245,6 +2074,246 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أدخل كلمة المرور الحالية'**
   String get enterCurrentPassword;
+
+  /// No description provided for @allPropertyTypes.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل أنواع العقارات'**
+  String get allPropertyTypes;
+
+  /// No description provided for @minimumPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد الأدنى'**
+  String get minimumPrice;
+
+  /// No description provided for @maximumPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد الأقصى'**
+  String get maximumPrice;
+
+  /// No description provided for @leaveBlankForAnyPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'اترك الحقل فارغًا لاختيار أي سعر'**
+  String get leaveBlankForAnyPrice;
+
+  /// No description provided for @invalidMinimumPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل قيمة صحيحة للحد الأدنى للسعر'**
+  String get invalidMinimumPrice;
+
+  /// No description provided for @invalidMaximumPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل قيمة صحيحة للحد الأقصى للسعر'**
+  String get invalidMaximumPrice;
+
+  /// No description provided for @minimumPriceExceedsMaximum.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد الأدنى للسعر لا يمكن أن يكون أكبر من الحد الأقصى'**
+  String get minimumPriceExceedsMaximum;
+
+  /// No description provided for @propertyTypesLoadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تحميل أنواع العقارات'**
+  String get propertyTypesLoadFailed;
+
+  /// No description provided for @cityArea.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدينة / المنطقة'**
+  String get cityArea;
+
+  /// No description provided for @administrativeCapital.
+  ///
+  /// In ar, this message translates to:
+  /// **'العاصمة الإدارية'**
+  String get administrativeCapital;
+
+  /// No description provided for @readyToMoveIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز للاستلام'**
+  String get readyToMoveIn;
+
+  /// No description provided for @underConstruction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحت الإنشاء'**
+  String get underConstruction;
+
+  /// No description provided for @noPermissionForAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس لديك صلاحية لتنفيذ هذا الإجراء'**
+  String get noPermissionForAction;
+
+  /// No description provided for @appointmentNotFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد غير موجود'**
+  String get appointmentNotFound;
+
+  /// No description provided for @appointmentStateConflict.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن تنفيذ هذا الإجراء بسبب حالة الموعد أو توقيته الحالي'**
+  String get appointmentStateConflict;
+
+  /// No description provided for @appointmentRescheduledMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تغيير موعد الحجز بنجاح'**
+  String get appointmentRescheduledMessage;
+
+  /// No description provided for @appointmentCancelledMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء الموعد'**
+  String get appointmentCancelledMessage;
+
+  /// No description provided for @appointmentUpdatedMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث حالة الموعد'**
+  String get appointmentUpdatedMessage;
+
+  /// No description provided for @cancelAppointment.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الموعد'**
+  String get cancelAppointment;
+
+  /// No description provided for @cancelAppointmentQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تريد إلغاء هذا الموعد؟'**
+  String get cancelAppointmentQuestion;
+
+  /// No description provided for @cancelAppointmentWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن التراجع عن هذا الإجراء.'**
+  String get cancelAppointmentWarning;
+
+  /// No description provided for @keepAppointment.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاحتفاظ بالموعد'**
+  String get keepAppointment;
+
+  /// No description provided for @rejectAppointment.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض الموعد'**
+  String get rejectAppointment;
+
+  /// No description provided for @rejectAppointmentQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تريد رفض هذا الموعد؟'**
+  String get rejectAppointmentQuestion;
+
+  /// No description provided for @markAppointmentCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الموعد كمكتمل'**
+  String get markAppointmentCompleted;
+
+  /// No description provided for @markAppointmentNoShow.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل عدم حضور الزائر'**
+  String get markAppointmentNoShow;
+
+  /// No description provided for @markNoShowQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تريد تسجيل عدم حضور الزائر؟'**
+  String get markNoShowQuestion;
+
+  /// No description provided for @actionFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر إتمام الإجراء'**
+  String get actionFailed;
+
+  /// No description provided for @rescheduleAppointment.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة جدولة الموعد'**
+  String get rescheduleAppointment;
+
+  /// No description provided for @chooseNewAppointmentTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر التاريخ والوقت الجديدين'**
+  String get chooseNewAppointmentTime;
+
+  /// No description provided for @confirmNewTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الموعد الجديد'**
+  String get confirmNewTime;
+
+  /// No description provided for @associatedEstate.
+  ///
+  /// In ar, this message translates to:
+  /// **'العقار المرتبط'**
+  String get associatedEstate;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغي'**
+  String get statusCancelled;
+
+  /// No description provided for @statusRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرفوض'**
+  String get statusRejected;
+
+  /// No description provided for @statusNoShow.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يحضر'**
+  String get statusNoShow;
+
+  /// No description provided for @methodInPerson.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقابلة شخصية'**
+  String get methodInPerson;
+
+  /// No description provided for @methodVideoCall.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكالمة فيديو'**
+  String get methodVideoCall;
+
+  /// No description provided for @appointmentDateLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ'**
+  String get appointmentDateLabel;
+
+  /// No description provided for @appointmentTimeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت'**
+  String get appointmentTimeLabel;
+
+  /// No description provided for @appointmentMethodLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة الاجتماع'**
+  String get appointmentMethodLabel;
 }
 
 class _AppLocalizationsDelegate
