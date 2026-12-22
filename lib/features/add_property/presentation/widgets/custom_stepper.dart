@@ -68,7 +68,9 @@ class CustomStepper extends StatelessWidget {
           style: AppTextStyles.cairoFont14SecondaryMediumW500(
             fontSize: 12,
             height: 1.3,
-            color: isCurrent ? AppColors.darkGold : AppColors.colorTextSecondary,
+            color: isCurrent
+                ? AppColors.darkGold
+                : AppColors.colorTextSecondary,
           ),
         ),
       ],

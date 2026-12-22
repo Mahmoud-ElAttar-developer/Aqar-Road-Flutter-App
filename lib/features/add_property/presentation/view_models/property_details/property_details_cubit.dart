@@ -10,7 +10,9 @@ class PropertyDetailsCubit extends Cubit<PropertyDetailsState> {
   // Temporary mock governorates list.
   List<FilterOptionModel> get governorates => AddPropertyMockData.governorates;
 
-  // City and district.
+  // Cities are filtered according to the selected governorate.
+  List<FilterOptionModel> get cities => state.cities;
+
   // Districts remain mock data until the API supports them.
   void selectCity(FilterOptionModel city) {
     emit(
@@ -28,11 +30,27 @@ class PropertyDetailsCubit extends Cubit<PropertyDetailsState> {
 
   // Country and governorate.
   void selectCountry(String country) {
-    emit(state.copyWith(country: country, clearGovernorate: true));
+    emit(
+      state.copyWith(
+        country: country,
+        clearGovernorate: true,
+        clearCity: true,
+        clearDistrict: true,
+        districts: const [],
+      ),
+    );
   }
 
+  // When governorate changes, clear the old city and district.
   void selectGovernorate(FilterOptionModel governorate) {
-    emit(state.copyWith(governorate: governorate));
+    emit(
+      state.copyWith(
+        governorate: governorate,
+        clearCity: true,
+        clearDistrict: true,
+        districts: const [],
+      ),
+    );
   }
 
   // Property address and postal code.

@@ -42,11 +42,7 @@ class AddPropertyRemoteDataSource {
     final List<dynamic> data = response.data as List<dynamic>;
 
     return data
-        .map(
-          (item) => FilterOptionModel.fromJson(
-            item as Map<String, dynamic>,
-          ),
-        )
+        .map((item) => FilterOptionModel.fromJson(item as Map<String, dynamic>))
         .toList();
   }
 
@@ -55,16 +51,23 @@ class AddPropertyRemoteDataSource {
     required String filePath,
     String? fileName,
   }) async {
+    final mediaType =
+        MultipartFile.lookupMediaType(fileName) ??
+        MultipartFile.lookupMediaType(filePath) ??
+        DioMediaType('image', 'jpeg');
+
     final formData = FormData.fromMap({
-      'file': await MultipartFile.fromFile(
+      'image': await MultipartFile.fromFile(
         filePath,
         filename: fileName,
+        contentType: mediaType,
       ),
     });
 
     final response = await dioClient.post(
       _mediaEndpoint(propertyId),
       data: formData,
+      options: Options(contentType: Headers.multipartFormDataContentType),
     );
 
     final data = response.data;
@@ -91,6 +94,28 @@ class AddPropertyRemoteDataSource {
     }).toList();
   }
 
+  Future<String> getPropertyPublicationState(String propertyId) async {
+    final response = await dioClient.get(
+      '${ApiConstants.propertiesEndpoint}/$propertyId',
+    );
+
+    final data = response.data;
+    if (data is! Map) {
+      throw const FormatException('Unexpected property response format.');
+    }
+
+    final listing = data['listing'];
+    final rawState = listing is Map
+        ? listing['publicationState']
+        : data['publicationState'];
+    final state = rawState?.toString().trim() ?? '';
+    if (state.isEmpty) {
+      throw const FormatException('Missing property publication state.');
+    }
+
+    return state;
+  }
+
   Future<void> updatePropertyStatus({
     required String propertyId,
     required String targetStatus,
@@ -98,10 +123,7 @@ class AddPropertyRemoteDataSource {
   }) async {
     await dioClient.patch(
       '${ApiConstants.propertiesEndpoint}/$propertyId/status',
-      data: {
-        'targetStatus': targetStatus,
-        'reason': reason,
-      },
+      data: {'targetStatus': targetStatus, 'reason': reason},
     );
   }
 }

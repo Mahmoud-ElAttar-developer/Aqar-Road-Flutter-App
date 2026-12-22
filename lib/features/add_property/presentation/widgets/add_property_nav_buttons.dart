@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
+
+import 'add_property_loading.dart';
 
 class AddPropertyNavButtons extends StatelessWidget {
   const AddPropertyNavButtons({
@@ -29,19 +32,35 @@ class AddPropertyNavButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Widget nextButton = CustomPrimaryButton(
-      text: nextText,
-      onPressed: onNext,
-      isEnabled: isNextEnabled,
-      isLoading: isNextLoading,
-      backgroundColor: AppColors.normalGold,
-      textColor: AppColors.colorTextBtn1,
-      hoverColor: AppColors.normalGoldHover,
-      pressedColor: AppColors.normalGoldActive,
-      disabledTextColor: AppColors.normalGold,
-      width: double.infinity,
-      height: 48,
-    );
+    final Widget nextButton = isNextLoading
+        ? SizedBox(
+            width: double.infinity,
+            height: 48,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppColors.normalGold,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Center(
+                child: AddPropertyLoading(
+                  size: 28.r,
+                  color: AppColors.colorTextBtn1,
+                ),
+              ),
+            ),
+          )
+        : CustomPrimaryButton(
+            text: nextText,
+            onPressed: onNext,
+            isEnabled: isNextEnabled,
+            backgroundColor: AppColors.normalGold,
+            textColor: AppColors.colorTextBtn1,
+            hoverColor: AppColors.normalGoldHover,
+            pressedColor: AppColors.normalGoldActive,
+            disabledTextColor: AppColors.normalGold,
+            width: double.infinity,
+            height: 48,
+          );
 
     // First page: only the next button.
     if (onPrevious == null) return nextButton;

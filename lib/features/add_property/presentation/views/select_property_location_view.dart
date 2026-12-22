@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/property_location/property_location_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/property_location/property_location_state.dart';
 
 import 'package:real_estate_app/core/theme/app_colors.dart';
+
+import '../widgets/add_property_loading.dart';
 
 class SelectPropertyLocationView extends StatefulWidget {
   final double? initialLatitude;
@@ -151,12 +154,9 @@ class _SelectPropertyLocationViewState
                             ? null
                             : _getCurrentLocation,
                         child: isGettingLocation
-                            ? const SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
+                            ? AddPropertyLoading(
+                                color: AppColors.normalBlue,
+                                size: 20.r,
                               )
                             : Icon(
                                 Icons.my_location,

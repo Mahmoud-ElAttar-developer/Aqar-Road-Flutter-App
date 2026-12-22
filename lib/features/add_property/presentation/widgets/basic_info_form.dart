@@ -6,9 +6,9 @@ import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/core/validators/form_validators.dart';
 import 'package:real_estate_app/core/widgets/custom_text_field.dart';
-import 'package:real_estate_app/features/add_property/data/models/property_purpose_label.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/basic_info/basic_info_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/basic_info/basic_info_state.dart';
+import 'package:real_estate_app/features/add_property/presentation/widgets/add_property_loading.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/custom_selectable_chips.dart';
 import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
 import 'package:real_estate_app/features/search/data/models/filter_option_model.dart';
@@ -50,6 +50,7 @@ class BasicInfoForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Ad title.
         CustomTextField(
           controller: titleController,
           label: 'عنوان الاعلان',
@@ -61,34 +62,55 @@ class BasicInfoForm extends StatelessWidget {
 
         SizedBox(height: AppSpacing.v24),
 
+        // Property types from API.
         BlocBuilder<BasicInfoCubit, BasicInfoState>(
           buildWhen: (previous, current) =>
+              previous.status != current.status ||
               previous.propertyTypes != current.propertyTypes ||
               previous.propertyType != current.propertyType,
           builder: (context, state) {
-            final types = state.propertyTypes;
+            switch (state.status) {
+              case BasicInfoStatus.initial:
+              case BasicInfoStatus.loading:
+                return const _PropertyTypesLoading();
 
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomSelectableChips<FilterOptionModel>(
-                  label: 'نوع العقار',
-                  options: types,
-                  labelOf: (type) => type.name,
-                  selected: state.propertyType,
-                  columns: 3,
-                  itemHeight: 33,
-                  onSelected: cubit.selectPropertyType,
-                ),
-                if (showSelectionErrors && state.propertyType == null)
-                  const _SelectionError(message: 'اختر نوع العقار'),
-              ],
-            );
+              case BasicInfoStatus.error:
+                return _PropertyTypesError(
+                  message:
+                      state.errorMessage ??
+                      'حدث خطأ أثناء تحميل أنواع العقارات',
+                  onRetry: cubit.loadOptions,
+                );
+
+              case BasicInfoStatus.success:
+                if (state.propertyTypes.isEmpty) {
+                  return const _PropertyTypesEmpty();
+                }
+
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomSelectableChips<FilterOptionModel>(
+                      label: 'نوع العقار',
+                      options: state.propertyTypes,
+                      labelOf: (type) => type.name,
+                      selected: state.propertyType,
+                      columns: 3,
+                      itemHeight: 33,
+                      onSelected: cubit.selectPropertyType,
+                    ),
+
+                    if (showSelectionErrors && state.propertyType == null)
+                      const _SelectionError(message: 'اختر نوع العقار'),
+                  ],
+                );
+            }
           },
         ),
 
         SizedBox(height: AppSpacing.v24),
 
+        // Property purpose and rent period.
         BlocBuilder<BasicInfoCubit, BasicInfoState>(
           buildWhen: (previous, current) =>
               previous.purpose != current.purpose ||
@@ -100,7 +122,18 @@ class BasicInfoForm extends StatelessWidget {
                 CustomSelectableChips<PropertyPurpose>(
                   label: 'الغرض',
                   options: _purposes,
-                  labelOf: (purpose) => purpose.label,
+                  labelOf: (purpose) {
+                    switch (purpose) {
+                      case PropertyPurpose.sale:
+                        return 'بيع';
+                      case PropertyPurpose.rent:
+                        return 'إيجار';
+                      case PropertyPurpose.shared:
+                        return 'مشاركة';
+                      case PropertyPurpose.unknown:
+                        return 'غير محدد';
+                    }
+                  },
                   selected: state.purpose,
                   columns: 2,
                   itemHeight: 58,
@@ -112,6 +145,7 @@ class BasicInfoForm extends StatelessWidget {
 
                 if (state.purpose == PropertyPurpose.rent) ...[
                   SizedBox(height: AppSpacing.v24),
+
                   CustomSelectableChips<String>(
                     label: 'مدة الإيجار',
                     options: _rentPeriods,
@@ -121,6 +155,7 @@ class BasicInfoForm extends StatelessWidget {
                     itemHeight: 45,
                     onSelected: cubit.selectRentPeriod,
                   ),
+
                   if (showSelectionErrors && state.rentPeriod == null)
                     const _SelectionError(message: 'اختر مدة الإيجار'),
                 ],
@@ -133,6 +168,87 @@ class BasicInfoForm extends StatelessWidget {
   }
 }
 
+/// Loading state while fetching property types.
+class _PropertyTypesLoading extends StatelessWidget {
+  const _PropertyTypesLoading();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('نوع العقار'),
+
+        SizedBox(height: AppSpacing.v16),
+
+        const Center(
+          child: AddPropertyLoading(),
+        ),
+
+        SizedBox(height: AppSpacing.v16),
+
+        const Center(child: Text('جاري تحميل أنواع العقارات...')),
+      ],
+    );
+  }
+}
+
+/// Error state with retry button.
+class _PropertyTypesError extends StatelessWidget {
+  const _PropertyTypesError({required this.message, required this.onRetry});
+
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('نوع العقار'),
+
+        SizedBox(height: AppSpacing.v12),
+
+        Text(
+          message,
+          style: const TextStyle(color: AppColors.redColor, fontSize: 12),
+        ),
+
+        SizedBox(height: AppSpacing.v8),
+
+        OutlinedButton.icon(
+          onPressed: onRetry,
+          icon: const Icon(Icons.refresh),
+          label: const Text('إعادة المحاولة'),
+        ),
+      ],
+    );
+  }
+}
+
+/// Empty state when API returns no property types.
+class _PropertyTypesEmpty extends StatelessWidget {
+  const _PropertyTypesEmpty();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('نوع العقار'),
+
+        SizedBox(height: 12),
+
+        Text(
+          'لا توجد أنواع عقارات متاحة حاليًا.',
+          style: TextStyle(fontSize: 12),
+        ),
+      ],
+    );
+  }
+}
+
+/// Validation error displayed below selectable chips.
 class _SelectionError extends StatelessWidget {
   const _SelectionError({required this.message});
 

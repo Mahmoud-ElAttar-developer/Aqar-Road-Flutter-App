@@ -4,7 +4,6 @@ import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 
-
 class CustomFieldLabel extends StatelessWidget {
   const CustomFieldLabel({super.key, required this.label, this.trailing});
 
@@ -24,7 +23,11 @@ class CustomFieldLabel extends StatelessWidget {
 
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: [text, SizedBox(width: AppSpacing.s4), trailing!],
+      children: [
+        text,
+        SizedBox(width: AppSpacing.s4),
+        trailing!,
+      ],
     );
   }
 }

@@ -1,4 +1,3 @@
-
 import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
 
 class AddPropertyRequestModel {
