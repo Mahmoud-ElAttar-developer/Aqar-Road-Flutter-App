@@ -6,6 +6,7 @@ import 'package:real_estate_app/core/localization/language_cubit.dart';
 import 'package:real_estate_app/core/localization/language_state.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
+import 'package:real_estate_app/core/widgets/auth_required_dialog.dart';
 import 'package:real_estate_app/core/widgets/main_layout.dart';
 import 'package:real_estate_app/features/chat/presentation/views/chat_view.dart';
 import 'package:real_estate_app/features/help_and_legal/presentation/views/help_and_support_view.dart';
@@ -52,6 +53,17 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => Size.fromHeight(showSupport ? 70 : kToolbarHeight);
+
+  Future<void> _runProtectedAction(
+    BuildContext context,
+    VoidCallback action,
+  ) async {
+    final canProceed = await AuthRequiredDialog.show(context);
+
+    if (!canProceed || !context.mounted) return;
+
+    action();
+  }
 
   Widget _buildLanguageButton(BuildContext context) {
     return BlocBuilder<LanguageCubit, LanguageState>(
@@ -127,22 +139,24 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   if (showNotifications)
                     NotificationsAction(
                       onPressed: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => const NotificationsView(),
-                          ),
-                        );
+                        _runProtectedAction(context, () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const NotificationsView(),
+                            ),
+                          );
+                        });
                       },
                     ),
                   if (showMessages)
                     IconButton(
                       onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const ChatView(),
-                          ),
-                        );
+                        _runProtectedAction(context, () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => const ChatView()),
+                          );
+                        });
                       },
                       icon: SvgPicture.asset(
                         'assets/images/massage_icon.svg',
@@ -153,16 +167,18 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   if (showFavorites)
                     IconButton(
                       onPressed: () {
-                        final favoritesCubit = context.read<FavoritesCubit>();
+                        _runProtectedAction(context, () {
+                          final favoritesCubit = context.read<FavoritesCubit>();
 
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => BlocProvider.value(
-                              value: favoritesCubit,
-                              child: const FavoritesView(),
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => BlocProvider.value(
+                                value: favoritesCubit,
+                                child: const FavoritesView(),
+                              ),
                             ),
-                          ),
-                        );
+                          );
+                        });
                       },
                       icon: const Icon(
                         Icons.favorite_border_outlined,
@@ -260,7 +276,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
           if (showShare)
             IconButton(
-              onPressed: () {},
+              onPressed: () async {
+                final canProceed = await AuthRequiredDialog.show(context);
+
+                if (!canProceed || !context.mounted) return;
+              },
               icon: SvgPicture.asset(
                 'assets/images/share_icon.svg',
                 width: 20,
@@ -271,16 +291,18 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           if (showProfile)
             IconButton(
               onPressed: () {
-                final favoritesCubit = context.read<FavoritesCubit>();
+                _runProtectedAction(context, () {
+                  final favoritesCubit = context.read<FavoritesCubit>();
 
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => BlocProvider.value(
-                      value: favoritesCubit,
-                      child: const ProfileView(showBackButton: true),
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => BlocProvider.value(
+                        value: favoritesCubit,
+                        child: const ProfileView(showBackButton: true),
+                      ),
                     ),
-                  ),
-                );
+                  );
+                });
               },
               icon: const Icon(
                 Icons.account_circle_outlined,

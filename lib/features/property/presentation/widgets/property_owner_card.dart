@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
+import 'package:real_estate_app/core/widgets/auth_required_dialog.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 import 'package:real_estate_app/features/property/data/models/property_details_model.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
@@ -96,8 +97,11 @@ class PropertyOwnerCard extends StatelessWidget {
               Expanded(
                 child: CustomPrimaryButton(
                   text: l10n.call,
-                  // TODO: call property.ownerPhone (url_launcher)
-                  onPressed: () {},
+                  onPressed: () async {
+                    final canProceed = await AuthRequiredDialog.show(context);
+
+                    if (!canProceed || !context.mounted) return;
+                  },
                   backgroundColor: Colors.transparent,
                   textColor: AppColors.darkBlue,
                   borderColor: AppColors.darkGrey,
@@ -109,8 +113,11 @@ class PropertyOwnerCard extends StatelessWidget {
               Expanded(
                 child: CustomPrimaryButton(
                   text: l10n.chat,
-                  // TODO: open chat with the owner
-                  onPressed: () {},
+                  onPressed: () async {
+                    final canProceed = await AuthRequiredDialog.show(context);
+
+                    if (!canProceed || !context.mounted) return;
+                  },
                   backgroundColor: Colors.transparent,
                   textColor: AppColors.darkBlue,
                   borderColor: AppColors.darkGrey,
@@ -122,8 +129,11 @@ class PropertyOwnerCard extends StatelessWidget {
               Expanded(
                 child: CustomPrimaryButton(
                   text: l10n.whatsapp,
-                  // TODO: open WhatsApp (url_launcher)
-                  onPressed: () {},
+                  onPressed: () async {
+                    final canProceed = await AuthRequiredDialog.show(context);
+
+                    if (!canProceed || !context.mounted) return;
+                  },
                   backgroundColor: Colors.transparent,
                   textColor: AppColors.darkBlue,
                   borderColor: AppColors.darkGrey,
