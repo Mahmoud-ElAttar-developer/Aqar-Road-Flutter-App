@@ -5,7 +5,7 @@ import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
-import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
+import 'package:real_estate_app/core/widgets/auth_required_dialog.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_cubit.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_state.dart';
 import 'package:real_estate_app/features/property/presentation/views/property_details_view.dart';
@@ -30,13 +30,9 @@ class SearchResultCard extends StatelessWidget {
     bool isFavorite,
     String propertyId,
   ) async {
-    final isLoggedIn = getIt<AuthRepository>().isLoggedIn();
-    if (!isLoggedIn) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('يرجى تسجيل الدخول لإدارة المفضلة')),
-      );
-      return;
-    }
+    final canProceed = await AuthRequiredDialog.show(context);
+
+    if (!canProceed || !context.mounted) return;
 
     if (cubit == null || propertyId.isEmpty) return;
 
