@@ -1171,6 +1171,97 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appointmentMethodLabel => 'طريقة الاجتماع';
 
   @override
+  String get searchAndResults => 'البحث والنتائج';
+
+  @override
+  String get filtersTitle => 'الفلاتر';
+
+  @override
+  String get reset => 'إعادة ضبط';
+
+  @override
+  String get country => 'الدولة';
+
+  @override
+  String get allCountries => 'كل الدول';
+
+  @override
+  String get stateGovernorate => 'المحافظة / المنطقة';
+
+  @override
+  String get allStates => 'كل المحافظات';
+
+  @override
+  String get areaRangeSqm => 'نطاق المساحة (م²)';
+
+  @override
+  String get invalidMinimumArea => 'أدخل قيمة صحيحة للحد الأدنى للمساحة';
+
+  @override
+  String get invalidMaximumArea => 'أدخل قيمة صحيحة للحد الأقصى للمساحة';
+
+  @override
+  String get minimumAreaExceedsMaximum =>
+      'الحد الأدنى للمساحة لا يمكن أن يكون أكبر من الحد الأقصى';
+
+  @override
+  String get propertyTypesSignInRequired => 'سجل الدخول للتصفية حسب نوع العقار';
+
+  @override
+  String get sortResultsBy => 'ترتيب النتائج حسب';
+
+  @override
+  String get sortNewest => 'الأحدث إضافة';
+
+  @override
+  String get sortOldest => 'الأقدم إضافة';
+
+  @override
+  String get sortPriceLowToHigh => 'السعر: من الأقل إلى الأعلى';
+
+  @override
+  String get sortPriceHighToLow => 'السعر: من الأعلى إلى الأقل';
+
+  @override
+  String get sortAreaSmallToLarge => 'المساحة: من الأصغر إلى الأكبر';
+
+  @override
+  String get sortAreaLargeToSmall => 'المساحة: من الأكبر إلى الأصغر';
+
+  @override
+  String availableResultsCount(Object count) {
+    return 'النتائج المتاحة ($count)';
+  }
+
+  @override
+  String get noMatchingProperties => 'لا يوجد عقارات مطابقة';
+
+  @override
+  String get tryAdjustingFilters => 'جرب تعديل الفلاتر أو كلمة البحث';
+
+  @override
+  String get searchErrorFallback => 'حدث خطأ أثناء البحث';
+
+  @override
+  String get cityCairo => 'القاهرة';
+
+  @override
+  String get cityZamalek => 'الزمالك';
+
+  @override
+  String get citySahel => 'الساحل';
+
+  @override
+  String get cityRiyadh => 'الرياض';
+
+  @override
+  String get stateGiza => 'الجيزة';
+
+  @override
+  String get countryEgypt => 'مصر';
+
+  @override
+  String get countrySaudiArabia => 'السعودية';
   String get february => 'فبراير';
 
   @override

@@ -1063,41 +1063,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterCurrentPassword => 'Enter your current password';
 
   @override
-  String get allPropertyTypes => 'كل أنواع العقارات';
+  String get allPropertyTypes => 'All property types';
 
   @override
-  String get minimumPrice => 'الحد الأدنى';
+  String get minimumPrice => 'Minimum';
 
   @override
-  String get maximumPrice => 'الحد الأقصى';
+  String get maximumPrice => 'Maximum';
 
   @override
-  String get leaveBlankForAnyPrice => 'اترك الحقل فارغًا لاختيار أي سعر';
+  String get leaveBlankForAnyPrice => 'Leave blank for any price';
 
   @override
-  String get invalidMinimumPrice => 'أدخل قيمة صحيحة للحد الأدنى للسعر';
+  String get invalidMinimumPrice => 'Enter a valid minimum price';
 
   @override
-  String get invalidMaximumPrice => 'أدخل قيمة صحيحة للحد الأقصى للسعر';
+  String get invalidMaximumPrice => 'Enter a valid maximum price';
 
   @override
   String get minimumPriceExceedsMaximum =>
-      'الحد الأدنى للسعر لا يمكن أن يكون أكبر من الحد الأقصى';
+      'Minimum price cannot exceed maximum';
 
   @override
-  String get propertyTypesLoadFailed => 'تعذر تحميل أنواع العقارات';
+  String get propertyTypesLoadFailed => 'Unable to load property types';
 
   @override
-  String get cityArea => 'المدينة / المنطقة';
+  String get cityArea => 'City / Area';
 
   @override
-  String get administrativeCapital => 'العاصمة الإدارية';
+  String get administrativeCapital => 'New Administrative Capital';
 
   @override
-  String get readyToMoveIn => 'جاهز للاستلام';
+  String get readyToMoveIn => 'Ready to move in';
 
   @override
-  String get underConstruction => 'تحت الإنشاء';
+  String get underConstruction => 'Under construction';
 
   @override
   String get noPermissionForAction => 'You don\'t have permission to do this';
@@ -1185,6 +1185,97 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appointmentMethodLabel => 'Meeting method';
 
   @override
+  String get searchAndResults => 'Search & results';
+
+  @override
+  String get filtersTitle => 'Filters';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get country => 'Country';
+
+  @override
+  String get allCountries => 'All countries';
+
+  @override
+  String get stateGovernorate => 'State / Governorate';
+
+  @override
+  String get allStates => 'All states';
+
+  @override
+  String get areaRangeSqm => 'Area range (m²)';
+
+  @override
+  String get invalidMinimumArea => 'Enter a valid minimum area';
+
+  @override
+  String get invalidMaximumArea => 'Enter a valid maximum area';
+
+  @override
+  String get minimumAreaExceedsMaximum => 'Minimum area cannot exceed maximum';
+
+  @override
+  String get propertyTypesSignInRequired =>
+      'Sign in to filter by property type';
+
+  @override
+  String get sortResultsBy => 'Sort results by';
+
+  @override
+  String get sortNewest => 'Newest first';
+
+  @override
+  String get sortOldest => 'Oldest first';
+
+  @override
+  String get sortPriceLowToHigh => 'Price: low to high';
+
+  @override
+  String get sortPriceHighToLow => 'Price: high to low';
+
+  @override
+  String get sortAreaSmallToLarge => 'Area: small to large';
+
+  @override
+  String get sortAreaLargeToSmall => 'Area: large to small';
+
+  @override
+  String availableResultsCount(Object count) {
+    return 'Available results ($count)';
+  }
+
+  @override
+  String get noMatchingProperties => 'No matching properties';
+
+  @override
+  String get tryAdjustingFilters => 'Try adjusting the filters or search query';
+
+  @override
+  String get searchErrorFallback => 'An error occurred while searching';
+
+  @override
+  String get cityCairo => 'Cairo';
+
+  @override
+  String get cityZamalek => 'Zamalek';
+
+  @override
+  String get citySahel => 'Sahel';
+
+  @override
+  String get cityRiyadh => 'Riyadh';
+
+  @override
+  String get stateGiza => 'Giza';
+
+  @override
+  String get countryEgypt => 'Egypt';
+
+  @override
+  String get countrySaudiArabia => 'Saudi Arabia';
   String get february => 'February';
 
   @override
