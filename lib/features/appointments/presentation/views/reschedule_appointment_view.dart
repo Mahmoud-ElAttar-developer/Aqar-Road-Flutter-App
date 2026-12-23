@@ -123,7 +123,12 @@ class _RescheduleAppointmentViewState extends State<RescheduleAppointmentView> {
               style: AppTextStyles.cairoFont14PrimaryRegularW400(),
             ),
             SizedBox(height: AppSpacing.v8),
-            Center(child: CalendarWidget(onDateSelected: _onDateSelected)),
+            Center(
+              child: CalendarWidget(
+                minimumDate: DateUtils.dateOnly(DateTime.now()),
+                onDateSelected: _onDateSelected,
+              ),
+            ),
             SizedBox(height: AppSpacing.v24),
 
             // Time.

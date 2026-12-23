@@ -22,6 +22,11 @@ class AdditionalNotesWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12.r),
+      borderSide: BorderSide(color: const Color(0xffc4c7c7), width: 1.w),
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -31,20 +36,19 @@ class AdditionalNotesWidget extends StatelessWidget {
 
         Container(
           width: double.infinity,
-          height: height?.h ?? 94.h,
-          decoration: BoxDecoration(
-            color: Color(0xffffffff),
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: const Color(0xffc4c7c7), width: 1.w),
-          ),
+          constraints: BoxConstraints(minHeight: height?.h ?? 94.h),
           child: TextFormField(
             controller: controller,
             maxLines: null,
-            expands: true,
+            minLines: height == null ? 3 : 1,
             textAlign: TextAlign.right,
             textAlignVertical: TextAlignVertical.top,
             decoration: InputDecoration(
               hintText: hintText,
+              isDense: true,
+              filled: true,
+              fillColor: const Color(0xffffffff),
+              visualDensity: const VisualDensity(vertical: -1),
               hintStyle: AppTextStyles.cairoFont14PrimaryRegularW400(
                 fontSize: 12,
                 height: 20 / 12,
@@ -54,7 +58,11 @@ class AdditionalNotesWidget extends StatelessWidget {
                 horizontal: 12.w,
                 vertical: 12.h,
               ),
-              border: InputBorder.none,
+              border: border,
+              enabledBorder: border,
+              focusedBorder: border,
+              errorBorder: border,
+              focusedErrorBorder: border,
             ),
             keyboardType: keyboardType,
             validator:

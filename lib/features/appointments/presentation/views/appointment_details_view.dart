@@ -8,10 +8,12 @@ import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/core/widgets/app_messenger.dart';
 import 'package:real_estate_app/core/widgets/custom_dialogs.dart';
+import 'package:real_estate_app/core/widgets/custom_error_state.dart';
 import 'package:real_estate_app/core/widgets/custom_loading_indicator.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_model.dart';
 import 'package:real_estate_app/features/appointments/data/models/appointment_property_model.dart';
+import 'package:real_estate_app/features/appointments/data/models/property_media_model.dart';
 import 'package:real_estate_app/features/appointments/presentation/utils/appointment_failure_messages.dart';
 import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_details_cubit.dart';
 import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_details_state.dart';
@@ -126,10 +128,6 @@ class _AppointmentDetailsBody extends StatelessWidget {
   }
 
   List<Widget> _propertySection(AppointmentPropertyModel property) {
-    final imageUrl = property.media.isNotEmpty
-        ? property.media.first.url
-        : null;
-
     return [
       Padding(
         padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16),
@@ -139,20 +137,7 @@ class _AppointmentDetailsBody extends StatelessWidget {
         ),
       ),
       SizedBox(height: AppSpacing.v4),
-      imageUrl == null
-          ? Container(
-              width: double.infinity,
-              height: 200.h,
-              alignment: Alignment.center,
-              color: Colors.grey,
-              child: Icon(Icons.broken_image, size: 24.sp),
-            )
-          : Image.network(
-              imageUrl,
-              width: double.infinity,
-              height: 200.h,
-              fit: BoxFit.cover,
-            ),
+      AppointmentPropertyImage(media: property.media),
       SizedBox(height: AppSpacing.v32),
       PropertyTitleWidget(title: property.title),
       SizedBox(height: AppSpacing.v16),
@@ -253,7 +238,22 @@ class _AppointmentDetailsBody extends StatelessWidget {
                         color: AppColors.normalGold,
                       ),
                     ),
-                  if (property != null) ..._propertySection(property),
+                  if (state.propertyStatus == PropertyLoadStatus.failure ||
+                      (state.propertyStatus == PropertyLoadStatus.loaded &&
+                          property == null))
+                    CustomErrorState(
+                      title: l10n.associatedEstate,
+                      message: state.propertyErrorMessage ?? l10n.unknownError,
+                      retryLabel: l10n.retry,
+                      onRetry: () => context
+                          .read<AppointmentDetailsCubit>()
+                          .loadProperty(),
+                      iconColor: AppColors.normalGold,
+                      padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+                    ),
+                  if (state.propertyStatus == PropertyLoadStatus.loaded &&
+                      property != null)
+                    ..._propertySection(property),
                   SizedBox(height: AppSpacing.v32),
                   SizedBox(height: AppSpacing.v32),
                 ],
@@ -262,6 +262,46 @@ class _AppointmentDetailsBody extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class AppointmentPropertyImage extends StatelessWidget {
+  const AppointmentPropertyImage({super.key, required this.media});
+
+  final List<PropertyMediaModel> media;
+
+  Widget _placeholder() {
+    return Container(
+      width: double.infinity,
+      height: 200.h,
+      alignment: Alignment.center,
+      color: Colors.grey,
+      child: Icon(Icons.broken_image, size: 24.sp),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final images = media.where((item) {
+      final type = item.type.trim().toLowerCase();
+      final contentType = item.contentType.trim().toLowerCase();
+      return item.url.trim().isNotEmpty &&
+          !type.contains('video') &&
+          !contentType.contains('video');
+    }).toList()..sort((a, b) {
+      if (a.isPrimary != b.isPrimary) return a.isPrimary ? -1 : 1;
+      return a.sortOrder.compareTo(b.sortOrder);
+    });
+
+    if (images.isEmpty) return _placeholder();
+
+    return Image.network(
+      images.first.url.trim(),
+      width: double.infinity,
+      height: 200.h,
+      fit: BoxFit.cover,
+      errorBuilder: (_, _, _) => _placeholder(),
     );
   }
 }

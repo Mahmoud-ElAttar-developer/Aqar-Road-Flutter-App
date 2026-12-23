@@ -47,12 +47,21 @@ class AppointmentDetailsCubit extends Cubit<AppointmentDetailsState> {
   }
 
   Future<void> loadProperty() async {
-    emit(state.copyWith(propertyStatus: PropertyLoadStatus.loading));
+    emit(
+      state.copyWith(
+        propertyStatus: PropertyLoadStatus.loading,
+        clearPropertyErrorMessage: true,
+      ),
+    );
+
+    final propertyId = state.appointment.propertyId.trim();
+    if (propertyId.isEmpty || propertyId.toLowerCase() == 'null') {
+      emit(state.copyWith(propertyStatus: PropertyLoadStatus.failure));
+      return;
+    }
 
     try {
-      final property = await repository.getAppoProp(
-        state.appointment.propertyId,
-      );
+      final property = await repository.getAppoProp(propertyId);
       if (isClosed) return;
 
       emit(
@@ -61,10 +70,17 @@ class AppointmentDetailsCubit extends Cubit<AppointmentDetailsState> {
           propertyStatus: PropertyLoadStatus.loaded,
         ),
       );
-    } catch (_) {
+    } catch (error) {
       if (isClosed) return;
 
-      emit(state.copyWith(propertyStatus: PropertyLoadStatus.failure));
+      emit(
+        state.copyWith(
+          propertyStatus: PropertyLoadStatus.failure,
+          propertyErrorMessage: error is AppointmentException
+              ? error.message
+              : null,
+        ),
+      );
     }
   }
 

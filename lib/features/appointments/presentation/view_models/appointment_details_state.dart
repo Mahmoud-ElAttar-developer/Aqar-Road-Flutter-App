@@ -13,6 +13,7 @@ class AppointmentDetailsState {
     this.currentUserId,
     this.property,
     this.propertyStatus = PropertyLoadStatus.loading,
+    this.propertyErrorMessage,
     this.actionStatus = AppointmentActionStatus.idle,
     this.currentAction,
     this.actionFailure,
@@ -22,6 +23,7 @@ class AppointmentDetailsState {
   final String? currentUserId;
   final AppointmentPropertyModel? property;
   final PropertyLoadStatus propertyStatus;
+  final String? propertyErrorMessage;
   final AppointmentActionStatus actionStatus;
   final AppointmentAction? currentAction;
   final Failure? actionFailure;
@@ -37,6 +39,8 @@ class AppointmentDetailsState {
     String? currentUserId,
     AppointmentPropertyModel? property,
     PropertyLoadStatus? propertyStatus,
+    String? propertyErrorMessage,
+    bool clearPropertyErrorMessage = false,
     AppointmentActionStatus? actionStatus,
     AppointmentAction? currentAction,
     Failure? actionFailure,
@@ -47,6 +51,9 @@ class AppointmentDetailsState {
       currentUserId: currentUserId ?? this.currentUserId,
       property: property ?? this.property,
       propertyStatus: propertyStatus ?? this.propertyStatus,
+      propertyErrorMessage: clearPropertyErrorMessage
+          ? null
+          : propertyErrorMessage ?? this.propertyErrorMessage,
       actionStatus: actionStatus ?? this.actionStatus,
       currentAction: currentAction ?? this.currentAction,
       actionFailure: clearActionFailure
