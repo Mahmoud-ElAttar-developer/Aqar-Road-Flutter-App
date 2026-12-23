@@ -52,7 +52,8 @@ import 'package:real_estate_app/features/profile/presentation/view_models/edit_p
 
 import 'package:real_estate_app/features/search/data/datasources/search_remote_data_source.dart';
 import 'package:real_estate_app/features/search/data/repositories/search_repository.dart';
-import 'package:real_estate_app/features/search/presentation/view_models/search_cubit.dart';
+import 'package:real_estate_app/features/search/presentation/view_models/property_types/property_types_cubit.dart';
+import 'package:real_estate_app/features/search/presentation/view_models/search/search_cubit.dart';
 
 import 'package:real_estate_app/features/appointments/data/datasources/appointment_remote_data_source.dart';
 import 'package:real_estate_app/features/appointments/data/repositories/appointment_repository.dart';
@@ -242,6 +243,10 @@ Future<void> setupDependencies() async {
 
   getIt.registerFactory<SearchCubit>(
     () => SearchCubit(getIt<SearchRepository>()),
+  );
+
+  getIt.registerFactory<PropertyTypesCubit>(
+    () => PropertyTypesCubit(getIt<SearchRepository>()),
   );
 
   // Add Property

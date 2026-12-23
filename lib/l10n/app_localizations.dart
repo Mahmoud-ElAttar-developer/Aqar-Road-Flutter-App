@@ -78,7 +78,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,7 +87,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -2314,6 +2317,186 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'طريقة الاجتماع'**
   String get appointmentMethodLabel;
+
+  /// No description provided for @searchAndResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحث والنتائج'**
+  String get searchAndResults;
+
+  /// No description provided for @filtersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفلاتر'**
+  String get filtersTitle;
+
+  /// No description provided for @reset.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة ضبط'**
+  String get reset;
+
+  /// No description provided for @country.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدولة'**
+  String get country;
+
+  /// No description provided for @allCountries.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الدول'**
+  String get allCountries;
+
+  /// No description provided for @stateGovernorate.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحافظة / المنطقة'**
+  String get stateGovernorate;
+
+  /// No description provided for @allStates.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل المحافظات'**
+  String get allStates;
+
+  /// No description provided for @areaRangeSqm.
+  ///
+  /// In ar, this message translates to:
+  /// **'نطاق المساحة (م²)'**
+  String get areaRangeSqm;
+
+  /// No description provided for @invalidMinimumArea.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل قيمة صحيحة للحد الأدنى للمساحة'**
+  String get invalidMinimumArea;
+
+  /// No description provided for @invalidMaximumArea.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل قيمة صحيحة للحد الأقصى للمساحة'**
+  String get invalidMaximumArea;
+
+  /// No description provided for @minimumAreaExceedsMaximum.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد الأدنى للمساحة لا يمكن أن يكون أكبر من الحد الأقصى'**
+  String get minimumAreaExceedsMaximum;
+
+  /// No description provided for @propertyTypesSignInRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الدخول للتصفية حسب نوع العقار'**
+  String get propertyTypesSignInRequired;
+
+  /// No description provided for @sortResultsBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيب النتائج حسب'**
+  String get sortResultsBy;
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأحدث إضافة'**
+  String get sortNewest;
+
+  /// No description provided for @sortOldest.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقدم إضافة'**
+  String get sortOldest;
+
+  /// No description provided for @sortPriceLowToHigh.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر: من الأقل إلى الأعلى'**
+  String get sortPriceLowToHigh;
+
+  /// No description provided for @sortPriceHighToLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر: من الأعلى إلى الأقل'**
+  String get sortPriceHighToLow;
+
+  /// No description provided for @sortAreaSmallToLarge.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساحة: من الأصغر إلى الأكبر'**
+  String get sortAreaSmallToLarge;
+
+  /// No description provided for @sortAreaLargeToSmall.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساحة: من الأكبر إلى الأصغر'**
+  String get sortAreaLargeToSmall;
+
+  /// No description provided for @availableResultsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'النتائج المتاحة ({count})'**
+  String availableResultsCount(Object count);
+
+  /// No description provided for @noMatchingProperties.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد عقارات مطابقة'**
+  String get noMatchingProperties;
+
+  /// No description provided for @tryAdjustingFilters.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرب تعديل الفلاتر أو كلمة البحث'**
+  String get tryAdjustingFilters;
+
+  /// No description provided for @searchErrorFallback.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ أثناء البحث'**
+  String get searchErrorFallback;
+
+  /// No description provided for @cityCairo.
+  ///
+  /// In ar, this message translates to:
+  /// **'القاهرة'**
+  String get cityCairo;
+
+  /// No description provided for @cityZamalek.
+  ///
+  /// In ar, this message translates to:
+  /// **'الزمالك'**
+  String get cityZamalek;
+
+  /// No description provided for @citySahel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الساحل'**
+  String get citySahel;
+
+  /// No description provided for @cityRiyadh.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرياض'**
+  String get cityRiyadh;
+
+  /// No description provided for @stateGiza.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجيزة'**
+  String get stateGiza;
+
+  /// No description provided for @countryEgypt.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصر'**
+  String get countryEgypt;
+
+  /// No description provided for @countrySaudiArabia.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعودية'**
+  String get countrySaudiArabia;
 }
 
 class _AppLocalizationsDelegate
