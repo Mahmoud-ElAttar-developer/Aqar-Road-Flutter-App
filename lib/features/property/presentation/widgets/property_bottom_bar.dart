@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
+import 'package:real_estate_app/core/widgets/auth_required_dialog.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
+import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class PropertyBottomBar extends StatelessWidget {
   final bool isFavorite;
@@ -16,6 +18,8 @@ class PropertyBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(
@@ -28,9 +32,13 @@ class PropertyBottomBar extends StatelessWidget {
           children: [
             Expanded(
               child: CustomPrimaryButton(
-                text: 'حجز موعد للمعاينة',
+                text: l10n.bookViewingAppointment,
                 // TODO: open the appointment booking screen
-                onPressed: () {},
+                onPressed: () async {
+                  final canProceed = await AuthRequiredDialog.show(context);
+
+                  if (!canProceed || !context.mounted) return;
+                },
                 backgroundColor: AppColors.normalGold,
                 textColor: Colors.white,
                 icon: Icons.calendar_today_outlined,

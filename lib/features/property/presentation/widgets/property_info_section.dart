@@ -4,6 +4,7 @@ import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/features/property/data/models/property_details_model.dart';
+import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class PropertyInfoSection extends StatelessWidget {
   final PropertyDetailsModel property;
@@ -12,14 +13,20 @@ class PropertyInfoSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     final price = property.price
         .toStringAsFixed(0)
         .replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (m) => '.');
-    final currency = property.currency == 'EGP' ? 'ج.م' : property.currency;
+
+    final currency = property.currency == 'EGP'
+        ? l10n.egyptianPound
+        : property.currency;
+
     final periodLabel = switch (property.rentPeriod?.toLowerCase()) {
-      'daily' => 'يومياً',
-      'monthly' => 'شهرياً',
-      'yearly' => 'سنوياً',
+      'daily' => l10n.daily,
+      'monthly' => l10n.monthly,
+      'yearly' => l10n.yearly,
       _ => property.rentPeriod,
     };
 
@@ -48,7 +55,10 @@ class PropertyInfoSection extends StatelessWidget {
           style: AppTextStyles.cairoFont14PrimaryRegularW400(),
         ),
         SizedBox(height: AppSpacing.v16),
-        Text('وصف العقار', style: AppTextStyles.cairoFont16BlueBoldW700()),
+        Text(
+          l10n.propertyDescription,
+          style: AppTextStyles.cairoFont16BlueBoldW700(),
+        ),
         SizedBox(height: AppSpacing.v8),
         Text(
           property.description,

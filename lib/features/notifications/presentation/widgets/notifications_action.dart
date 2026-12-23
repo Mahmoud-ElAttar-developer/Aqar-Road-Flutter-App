@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:real_estate_app/core/di/injection_container.dart';
+import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:real_estate_app/features/notifications/presentation/view_models/cubit/notifications_cubit.dart';
 
 class NotificationsAction extends StatefulWidget {
@@ -18,7 +20,11 @@ class _NotificationsActionState extends State<NotificationsAction> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
+      if (!mounted) return;
+
+      final isLoggedIn = getIt<AuthRepository>().isLoggedIn();
+
+      if (isLoggedIn) {
         context.read<NotificationsCubit>().refreshUnreadCount();
       }
     });

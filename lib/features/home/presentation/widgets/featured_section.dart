@@ -3,10 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' as intl;
 
-import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
-import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
+import 'package:real_estate_app/core/widgets/auth_required_dialog.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_cubit.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_state.dart';
 import 'package:real_estate_app/features/home/data/models/property_card_model.dart';
@@ -204,14 +203,9 @@ class PropertyCard extends StatelessWidget {
     FavoritesCubit? cubit,
     bool isFavorite,
   ) async {
-    final isLoggedIn = getIt<AuthRepository>().isLoggedIn();
+    final canProceed = await AuthRequiredDialog.show(context);
 
-    if (!isLoggedIn) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please login to manage your favorites')),
-      );
-      return;
-    }
+    if (!canProceed || !context.mounted) return;
 
     if (cubit == null) return;
 

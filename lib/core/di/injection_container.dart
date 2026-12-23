@@ -5,7 +5,6 @@ import 'package:real_estate_app/features/add_property/data/repositories/add_prop
 import 'package:real_estate_app/features/add_property/data/repositories/owner_properties_repository.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/basic_info/basic_info_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/owner_properties/owner_properties_cubit.dart';
-import 'package:real_estate_app/features/add_property/presentation/view_models/property_details/property_details_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/property_media/property_media_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/property_pricing/property_pricing_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/add_property/add_property_cubit.dart';
@@ -61,6 +60,14 @@ import 'package:real_estate_app/features/appointments/presentation/view_models/a
 
 import 'package:real_estate_app/features/appointments/data/models/appointment_model.dart';
 import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_details_cubit.dart';
+
+import 'package:real_estate_app/features/property/data/datasources/property_remote_data_source.dart';
+import 'package:real_estate_app/features/property/data/repositories/property_repository.dart';
+import 'package:real_estate_app/features/property/presentation/view_models/property_details_cubit.dart'
+    as property;
+
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_details/property_details_cubit.dart'
+    as add_property;
 
 import '../localization/language_cubit.dart';
 
@@ -247,6 +254,20 @@ Future<void> setupDependencies() async {
 
   getIt.registerFactory<PropertyTypesCubit>(
     () => PropertyTypesCubit(getIt<SearchRepository>()),
+  // Property Details
+  getIt.registerLazySingleton<PropertyRemoteDataSource>(
+    () => PropertyRemoteDataSource(getIt<DioClient>()),
+  );
+
+  getIt.registerLazySingleton<PropertyRepository>(
+    () =>
+        PropertyRepository(remoteDataSource: getIt<PropertyRemoteDataSource>()),
+  );
+
+  getIt.registerFactory<property.PropertyDetailsCubit>(
+    () => property.PropertyDetailsCubit(
+      propertyRepository: getIt<PropertyRepository>(),
+    ),
   );
 
   // Add Property
@@ -270,10 +291,12 @@ Future<void> setupDependencies() async {
   getIt.registerFactory<BasicInfoCubit>(
     () => BasicInfoCubit(repository: getIt<AddPropertyRepository>()),
   );
-  getIt.registerFactory<PropertyDetailsCubit>(PropertyDetailsCubit.new);
   getIt.registerFactory<PropertyLocationCubit>(PropertyLocationCubit.new);
   getIt.registerFactory<PropertyMediaCubit>(
     () => PropertyMediaCubit(repository: getIt<AddPropertyRepository>()),
+  );
+  getIt.registerFactory<add_property.PropertyDetailsCubit>(
+    add_property.PropertyDetailsCubit.new,
   );
   getIt.registerFactory<PropertyPricingCubit>(PropertyPricingCubit.new);
   getIt.registerFactory<AddPropertyCubit>(

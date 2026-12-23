@@ -20,7 +20,6 @@ class CustomBottomNavBar extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
 
     return Container(
-      height: 75.h,
       decoration: BoxDecoration(
         color: Colors.white,
         boxShadow: [
@@ -31,27 +30,45 @@ class CustomBottomNavBar extends StatelessWidget {
           ),
         ],
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          _buildNavItem(index: 0, icon: Icons.home_rounded, label: loc.home),
-          _buildNavItem(
-            index: 1,
-            icon: Icons.apartment_rounded,
-            label: loc.myProperties,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 4.h),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: _buildNavItem(
+                  index: 0,
+                  icon: Icons.home_rounded,
+                  label: loc.home,
+                ),
+              ),
+              Expanded(
+                child: _buildNavItem(
+                  index: 1,
+                  icon: Icons.apartment_rounded,
+                  label: loc.myProperties,
+                ),
+              ),
+              Expanded(child: _buildCenterAddButton(label: loc.addProperty)),
+              Expanded(
+                child: _buildNavItem(
+                  index: 3,
+                  icon: Icons.calendar_today_rounded,
+                  label: loc.appointmentCalendar,
+                ),
+              ),
+              Expanded(
+                child: _buildNavItem(
+                  index: 4,
+                  icon: Icons.person_outline_rounded,
+                  label: loc.myAccount,
+                ),
+              ),
+            ],
           ),
-          _buildCenterAddButton(label: loc.addProperty),
-          _buildNavItem(
-            index: 3,
-            icon: Icons.calendar_today_rounded,
-            label: loc.appointmentCalendar,
-          ),
-          _buildNavItem(
-            index: 4,
-            icon: Icons.person_outline_rounded,
-            label: loc.myAccount,
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -61,71 +78,90 @@ class CustomBottomNavBar extends StatelessWidget {
     required IconData icon,
     required String label,
   }) {
-    final bool isSelected = currentIndex == index;
+    final isSelected = currentIndex == index;
 
-    return GestureDetector(
-      onTap: () => onTap(index),
-      behavior: HitTestBehavior.opaque,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            icon,
-            size: 24.sp,
-            color: isSelected ? goldColor : Colors.grey.shade500,
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label: label,
+      child: GestureDetector(
+        onTap: () => onTap(index),
+        behavior: HitTestBehavior.opaque,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 4.h),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                icon,
+                size: 24.sp,
+                color: isSelected ? goldColor : Colors.grey.shade500,
+              ),
+              SizedBox(height: 4.h),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 11.sp,
+                  fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                  color: isSelected ? goldColor : Colors.grey.shade500,
+                ),
+              ),
+            ],
           ),
-          SizedBox(height: 4.h),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11.sp,
-              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-              color: isSelected ? goldColor : Colors.grey.shade500,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
 
   Widget _buildCenterAddButton({required String label}) {
-    return GestureDetector(
-      onTap: () => onTap(2),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Transform.translate(
-            offset: Offset(0, -14.h),
-            child: Container(
-              width: 48.w,
-              height: 48.w,
-              decoration: const BoxDecoration(
-                color: navyColor,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black26,
-                    blurRadius: 6,
-                    offset: Offset(0, 3),
-                  ),
-                ],
+    return Semantics(
+      button: true,
+      label: label,
+      child: GestureDetector(
+        onTap: () => onTap(2),
+        behavior: HitTestBehavior.opaque,
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 4.h),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 40.w,
+                height: 40.w,
+                decoration: const BoxDecoration(
+                  color: navyColor,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black26,
+                      blurRadius: 6,
+                      offset: Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: Icon(Icons.add, color: Colors.white, size: 24.sp),
               ),
-              child: Icon(Icons.add, color: Colors.white, size: 26.sp),
-            ),
-          ),
-          Transform.translate(
-            offset: Offset(0, -10.h),
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w600,
-                color: navyColor,
+              SizedBox(height: 2.h),
+              Text(
+                label,
+                maxLines: 1,
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 10.sp,
+                  fontWeight: FontWeight.w600,
+                  color: navyColor,
+                ),
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

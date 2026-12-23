@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/features/chat/data/models/fake_message_model.dart';
+import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class MessagesSearchBar extends StatelessWidget {
   final ValueChanged<String> onChanged;
@@ -12,6 +13,8 @@ class MessagesSearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localization = AppLocalizations.of(context)!;
+
     return Container(
       height: 44.h,
       width: double.infinity,
@@ -27,13 +30,13 @@ class MessagesSearchBar extends StatelessWidget {
           Expanded(
             child: TextField(
               onChanged: onChanged,
-              textAlign: TextAlign.right,
+              textAlign: TextAlign.start,
               decoration: InputDecoration(
-                hintText: 'ابحث داخل الرسائل...',
+                hintText: localization.searchMessagesHint,
                 hintStyle: AppTextStyles.cairoFont14PrimaryRegularW400(
                   fontSize: 12,
                   height: 1.0,
-                  color: Color(0xff6b7280),
+                  color: const Color(0xff6b7280),
                 ),
                 border: InputBorder.none,
                 isCollapsed: true,
@@ -56,10 +59,16 @@ class MessagesFilterTabs extends StatelessWidget {
     required this.onChanged,
   });
 
-  static const List<String> filters = ['الكل', 'المقروءة', 'غير مقروءة'];
-
   @override
   Widget build(BuildContext context) {
+    final localization = AppLocalizations.of(context)!;
+
+    final filters = [
+      localization.allMessagesFilter,
+      localization.readMessagesFilter,
+      localization.unreadMessagesFilter,
+    ];
+
     return Row(
       children: List.generate(filters.length, (index) {
         final isSelected = selectedIndex == index;
@@ -86,7 +95,7 @@ class MessagesFilterTabs extends StatelessWidget {
                 filters[index],
                 style: AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(
                   color: isSelected
-                      ? Color(0xfff5f2e8)
+                      ? const Color(0xfff5f2e8)
                       : AppColors.colorTextPrimary,
                   height: 1.0,
                 ),
@@ -146,31 +155,31 @@ class MessageCard extends StatelessWidget {
               children: [
                 Text(
                   message.name,
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.start,
                   style: AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(
                     fontSize: 16,
                     height: 1.0,
-                    color: Color(0xff000000),
+                    color: const Color(0xff000000),
                   ),
                 ),
                 SizedBox(height: 12.h),
                 Text(
                   message.property,
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.start,
                   style: AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(
                     fontSize: 14,
                     height: 1.0,
-                    color: Color(0xff74777f),
+                    color: const Color(0xff74777f),
                   ),
                 ),
                 SizedBox(height: 12.h),
                 Text(
                   message.appointment,
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.start,
                   style: AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(
                     fontSize: 14,
                     height: 1.0,
-                    color: Color(0xff74777f),
+                    color: const Color(0xff74777f),
                   ),
                 ),
               ],

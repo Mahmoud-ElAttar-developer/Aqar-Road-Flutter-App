@@ -4,9 +4,10 @@ import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 
 class TimeSelectionWidget extends StatefulWidget {
-  const TimeSelectionWidget({super.key, this.onChanged});
+  const TimeSelectionWidget({super.key, this.onChanged, this.selectedDate});
 
   final ValueChanged<TimeOfDay>? onChanged;
+  final DateTime? selectedDate;
 
   @override
   State<TimeSelectionWidget> createState() => _TimeSelectionWidgetState();
@@ -26,6 +27,48 @@ class _TimeSelectionWidgetState extends State<TimeSelectionWidget> {
     {'label': '06:00 م', 'time': const TimeOfDay(hour: 18, minute: 0)},
   ];
 
+  bool get _isToday {
+    final date = widget.selectedDate;
+    final now = DateTime.now();
+
+    return date != null &&
+        date.year == now.year &&
+        date.month == now.month &&
+        date.day == now.day;
+  }
+
+  bool _isDisabled(TimeOfDay time) {
+    return _isToday && time.hour < DateTime.now().hour;
+  }
+
+  TimeOfDay? get _firstAvailableTime {
+    for (final option in times) {
+      final time = option['time'] as TimeOfDay;
+
+      if (!_isDisabled(time)) return time;
+    }
+
+    return null;
+  }
+
+  @override
+  void didUpdateWidget(covariant TimeSelectionWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.selectedDate != widget.selectedDate &&
+        _isDisabled(selectedTime)) {
+      final next = _firstAvailableTime;
+
+      if (next != null) {
+        selectedTime = next;
+
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          widget.onChanged?.call(next);
+        });
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -33,6 +76,16 @@ class _TimeSelectionWidgetState extends State<TimeSelectionWidget> {
       children: [
         Text('حدد الوقت', style: AppTextStyles.cairoFont14PrimaryRegularW400()),
         SizedBox(height: 12.h),
+        if (_isToday && _firstAvailableTime == null)
+          Padding(
+            padding: EdgeInsets.only(bottom: 12.h),
+            child: Text(
+              'لا توجد أوقات متاحة اليوم، اختر تاريخاً آخر',
+              style: AppTextStyles.cairoFont14PrimaryRegularW400(
+                color: AppColors.redColor,
+              ),
+            ),
+          ),
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -48,19 +101,23 @@ class _TimeSelectionWidgetState extends State<TimeSelectionWidget> {
             final time = option['time'] as TimeOfDay;
             final label = option['label'] as String;
 
+            final isDisabled = _isDisabled(time);
             final isSelected =
+                !isDisabled &&
                 selectedTime.hour == time.hour &&
                 selectedTime.minute == time.minute;
 
             return InkWell(
               borderRadius: BorderRadius.circular(20.r),
-              onTap: () {
-                setState(() {
-                  selectedTime = time;
-                });
+              onTap: isDisabled
+                  ? null
+                  : () {
+                      setState(() {
+                        selectedTime = time;
+                      });
 
-                widget.onChanged?.call(time);
-              },
+                      widget.onChanged?.call(time);
+                    },
               child: Container(
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
@@ -74,7 +131,11 @@ class _TimeSelectionWidgetState extends State<TimeSelectionWidget> {
                   style: AppTextStyles.cairoFont14PrimaryRegularW400(
                     color: isSelected
                         ? const Color(0xffffffff)
-                        : AppColors.colorTextSecondary,
+                        : (isDisabled
+                              ? AppColors.colorTextSecondary.withValues(
+                                  alpha: 0.35,
+                                )
+                              : AppColors.colorTextSecondary),
                   ),
                 ),
               ),

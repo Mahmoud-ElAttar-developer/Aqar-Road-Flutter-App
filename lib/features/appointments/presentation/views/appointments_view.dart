@@ -12,14 +12,13 @@ import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custo
 import 'package:real_estate_app/features/appointments/data/models/appointment_status.dart';
 import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_cubit.dart';
 import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_state.dart';
-
 import 'package:real_estate_app/features/appointments/presentation/views/add_new_appointment_view.dart';
 import 'package:real_estate_app/features/appointments/presentation/views/appointment_details_view.dart';
-
 import 'package:real_estate_app/features/appointments/presentation/widgets/appointment_card.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/appointments_count_widget.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/calendar_widget.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/show_all_appointments_button.dart';
+import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class AppointmentsView extends StatefulWidget {
   const AppointmentsView({super.key});
@@ -36,28 +35,30 @@ class _AppointmentsViewState extends State<AppointmentsView> {
   int? month;
   DateTime? selectedDate;
 
-  final List<String> months = [
-    'يناير',
-    'فبراير',
-    'مارس',
-    'أبريل',
-    'مايو',
-    'يونيو',
-    'يوليو',
-    'أغسطس',
-    'سبتمبر',
-    'أكتوبر',
-    'نوفمبر',
-    'ديسمبر',
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    final months = [
+      l10n.january,
+      l10n.february,
+      l10n.march,
+      l10n.april,
+      l10n.may,
+      l10n.june,
+      l10n.july,
+      l10n.august,
+      l10n.september,
+      l10n.octoberMonth,
+      l10n.november,
+      l10n.december,
+    ];
+
     return BlocProvider(
       create: (context) => getIt<AppointmentCubit>()..getAppointments(),
       child: Scaffold(
         backgroundColor: const Color(0xffF8F6F0),
-        appBar: CustomAppBar(title: 'التقويم'),
+        appBar: CustomAppBar(title: l10n.appointmentCalendar),
         body: SafeArea(
           child: BlocBuilder<AppointmentCubit, AppointmentState>(
             builder: (context, state) {
@@ -70,13 +71,13 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(state.errorMessage ?? 'حدث خطأ'),
+                      Text(state.errorMessage ?? l10n.unknownError),
                       SizedBox(height: 12.h),
                       ElevatedButton(
                         onPressed: () {
                           context.read<AppointmentCubit>().getAppointments();
                         },
-                        child: const Text('إعادة المحاولة'),
+                        child: Text(l10n.retry),
                       ),
                     ],
                   ),
@@ -117,33 +118,38 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                   SizedBox(height: AppSpacing.v16),
 
                   Padding(
-                    padding: EdgeInsetsGeometry.symmetric(
-                      horizontal: AppSpacing.s16,
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        AppointmentsCountWidget(
-                          svgIcon: 'assets/icons/calender.svg',
-                          count: dateFilteredAppointments.length,
-                          title: 'مواعيد',
+                        Expanded(
+                          child: AppointmentsCountWidget(
+                            svgIcon: 'assets/icons/calender.svg',
+                            count: dateFilteredAppointments.length,
+                            title: l10n.appointmentsCountLabel,
+                          ),
                         ),
-                        AppointmentsCountWidget(
-                          svgIcon: 'assets/icons/done.svg',
-                          count: dateFilteredAppointments
-                              .where(
-                                (appointment) =>
-                                    appointment.status ==
-                                    AppointmentStatus.confirmed,
-                              )
-                              .length,
-                          countColor: AppColors.confirmedAppointmentLine,
-                          title: 'مؤكدة',
+                        SizedBox(width: 8.w),
+                        Expanded(
+                          child: AppointmentsCountWidget(
+                            svgIcon: 'assets/icons/done.svg',
+                            count: dateFilteredAppointments
+                                .where(
+                                  (appointment) =>
+                                      appointment.status ==
+                                      AppointmentStatus.confirmed,
+                                )
+                                .length,
+                            countColor: AppColors.confirmedAppointmentLine,
+                            title: l10n.confirmedCountLabel,
+                          ),
                         ),
-                        AppointmentsCountWidget(
-                          svgIcon: 'assets/icons/clock.svg',
-                          count: completedAppointments.length,
-                          title: 'منتهية',
+                        SizedBox(width: 8.w),
+                        Expanded(
+                          child: AppointmentsCountWidget(
+                            svgIcon: 'assets/icons/clock.svg',
+                            count: completedAppointments.length,
+                            title: l10n.finishedCountLabel,
+                          ),
                         ),
                       ],
                     ),
@@ -152,11 +158,9 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                   SizedBox(height: AppSpacing.v16),
 
                   Padding(
-                    padding: EdgeInsetsGeometry.symmetric(
-                      horizontal: AppSpacing.s16,
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16),
                     child: CustomPrimaryButton(
-                      text: 'موعد جديد +',
+                      text: l10n.addNewAppointment,
                       onPressed: () async {
                         final result = await Navigator.push(
                           context,
@@ -177,18 +181,18 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                   SizedBox(height: AppSpacing.v32),
 
                   Padding(
-                    padding: EdgeInsetsGeometry.symmetric(
-                      horizontal: AppSpacing.s16,
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          'اختر التاريخ لعرض المواعيد المتاحة',
-                          style: AppTextStyles.cairoFont16BlueBoldW700(
-                            fontSize: 12,
-                            height: 16 / 12,
-                            color: const Color(0xff6b7280),
+                        Flexible(
+                          child: Text(
+                            l10n.chooseDateToViewAppointments,
+                            style: AppTextStyles.cairoFont16BlueBoldW700(
+                              fontSize: 12,
+                              height: 16 / 12,
+                              color: const Color(0xff6b7280),
+                            ),
                           ),
                         ),
                         ShowAllApointmentsButton(
@@ -211,7 +215,6 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                   Center(
                     child: CalendarWidget(
                       key: calendarKey,
-
                       onDateSelected: (date) {
                         setState(() {
                           selectedDate = date;
@@ -225,20 +228,18 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                   SizedBox(height: AppSpacing.v16),
 
                   Padding(
-                    padding: EdgeInsetsGeometry.symmetric(
-                      horizontal: AppSpacing.s16,
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
                           day != null && month != null
                               ? '$day ${months[month! - 1]}'
-                              : 'الكل',
+                              : l10n.all,
                           style: AppTextStyles.cairoFont16BlueBoldW700(),
                         ),
                         Text(
-                          '${dateFilteredAppointments.length} مواعيد',
+                          '${dateFilteredAppointments.length} ${l10n.appointmentsCountLabel}',
                           style: AppTextStyles.cairoFont16BlueBoldW700(
                             fontSize: 12,
                             height: 16 / 12,
@@ -250,10 +251,11 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                   ),
 
                   SizedBox(height: AppSpacing.v16),
+
                   dateFilteredAppointments.isEmpty
                       ? Center(
                           child: Text(
-                            'لا توجد مواعيد',
+                            l10n.noAppointments,
                             style:
                                 AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(),
                           ),
@@ -261,13 +263,13 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                       : Column(
                           children: [
                             Padding(
-                              padding: EdgeInsetsGeometry.symmetric(
+                              padding: EdgeInsets.symmetric(
                                 horizontal: AppSpacing.s16,
                               ),
                               child: activeAppointments.isEmpty
                                   ? Center(
                                       child: Text(
-                                        'لا توجد مواعيد نشطة',
+                                        l10n.noActiveAppointments,
                                         style:
                                             AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(),
                                       ),
@@ -307,16 +309,17 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                             ),
 
                             SizedBox(height: 20.h),
+
                             Visibility(
                               visible: completedAppointments.isNotEmpty,
                               child: Padding(
-                                padding: EdgeInsetsGeometry.symmetric(
+                                padding: EdgeInsets.symmetric(
                                   horizontal: AppSpacing.s16,
                                 ),
                                 child: Align(
                                   alignment: Alignment.centerRight,
                                   child: Text(
-                                    'المواعيد المنتهية',
+                                    l10n.expiredAppointments,
                                     style:
                                         AppTextStyles.cairoFont16BlueBoldW700(),
                                   ),
@@ -327,7 +330,7 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                             SizedBox(height: 12.h),
 
                             Padding(
-                              padding: EdgeInsetsGeometry.symmetric(
+                              padding: EdgeInsets.symmetric(
                                 horizontal: AppSpacing.s16,
                               ),
                               child: ListView.builder(

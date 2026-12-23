@@ -4,12 +4,20 @@ import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_font_family.dart';
 import 'package:real_estate_app/core/theme/app_font_weight.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
+import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class CalendarWidget extends StatefulWidget {
-  const CalendarWidget({super.key, this.initialDate, this.onDateSelected});
+  const CalendarWidget({
+    super.key,
+    this.initialDate,
+    this.onDateSelected,
+    this.disablePastDates = false,
+  });
 
   final DateTime? initialDate;
   final ValueChanged<DateTime?>? onDateSelected;
+
+  final bool disablePastDates;
 
   @override
   CalendarWidgetState createState() => CalendarWidgetState();
@@ -19,30 +27,38 @@ class CalendarWidgetState extends State<CalendarWidget> {
   DateTime? _selectedDate;
   late DateTime _displayedMonth;
 
-  static const List<String> _months = [
-    'يناير',
-    'فبراير',
-    'مارس',
-    'أبريل',
-    'مايو',
-    'يونيو',
-    'يوليو',
-    'أغسطس',
-    'سبتمبر',
-    'أكتوبر',
-    'نوفمبر',
-    'ديسمبر',
-  ];
+  List<String> get _months {
+    final l10n = AppLocalizations.of(context)!;
 
-  static const List<String> _weekDays = [
-    'أحد',
-    'إثن',
-    'ثلاث',
-    'أرب',
-    'خمس',
-    'جمع',
-    'سبت',
-  ];
+    return [
+      l10n.january,
+      l10n.february,
+      l10n.march,
+      l10n.april,
+      l10n.may,
+      l10n.june,
+      l10n.july,
+      l10n.august,
+      l10n.september,
+      l10n.octoberMonth,
+      l10n.november,
+      l10n.december,
+    ];
+  }
+
+  List<String> get _weekDays {
+    final l10n = AppLocalizations.of(context)!;
+
+    return [
+      l10n.sundayShort,
+      l10n.mondayShort,
+      l10n.tuesdayShort,
+      l10n.wednesdayShort,
+      l10n.thursdayShort,
+      l10n.fridayShort,
+      l10n.saturdayShort,
+    ];
+  }
 
   @override
   void initState() {
@@ -59,6 +75,20 @@ class CalendarWidgetState extends State<CalendarWidget> {
 
   DateTime _dateOnly(DateTime date) {
     return DateTime(date.year, date.month, date.day);
+  }
+
+  bool _isPast(DateTime date) {
+    if (!widget.disablePastDates) return false;
+
+    return date.isBefore(_dateOnly(DateTime.now()));
+  }
+
+  bool get _canGoToPreviousMonth {
+    if (!widget.disablePastDates) return true;
+
+    final now = DateTime.now();
+
+    return _displayedMonth.isAfter(DateTime(now.year, now.month));
   }
 
   bool _isSelected(DateTime date) {
@@ -96,11 +126,11 @@ class CalendarWidgetState extends State<CalendarWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 358.w,
+      width: double.infinity,
       height: 356.h,
       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 10.h),
       decoration: BoxDecoration(
-        color: Color(0xffffffff),
+        color: const Color(0xffffffff),
         borderRadius: BorderRadius.circular(8.r),
       ),
       child: Directionality(
@@ -108,13 +138,9 @@ class CalendarWidgetState extends State<CalendarWidget> {
         child: Column(
           children: [
             _buildMonthHeader(),
-
             SizedBox(height: 8.h),
-
             _buildWeekDays(),
-
             SizedBox(height: 4.h),
-
             Expanded(child: _buildCalendarGrid()),
           ],
         ),
@@ -129,17 +155,17 @@ class CalendarWidgetState extends State<CalendarWidget> {
         children: [
           _buildNavigationButton(
             icon: Icons.chevron_left_rounded,
-            onPressed: () => _changeMonth(-1),
+            onPressed: _canGoToPreviousMonth ? () => _changeMonth(-1) : null,
           ),
-
           Expanded(
             child: Text(
               '${_months[_displayedMonth.month - 1]} ${_displayedMonth.year}',
               textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: AppTextStyles.cairoFont16BlueBoldW700(),
             ),
           ),
-
           _buildNavigationButton(
             icon: Icons.chevron_right_rounded,
             onPressed: () => _changeMonth(1),
@@ -151,20 +177,26 @@ class CalendarWidgetState extends State<CalendarWidget> {
 
   Widget _buildNavigationButton({
     required IconData icon,
-    required VoidCallback onPressed,
+    required VoidCallback? onPressed,
   }) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Color(0xffeaecef),
-        borderRadius: BorderRadius.circular(9999.r),
-      ),
+    return SizedBox(
       width: 32.w,
       height: 32.h,
-      child: IconButton(
-        onPressed: onPressed,
-        padding: EdgeInsets.zero,
-        visualDensity: VisualDensity.compact,
-        icon: Icon(icon, size: 24.sp, color: AppColors.darkBlueHover),
+      child: Material(
+        color: const Color(0xffeaecef),
+        shape: const CircleBorder(),
+        child: IconButton(
+          onPressed: onPressed,
+          padding: EdgeInsets.zero,
+          visualDensity: VisualDensity.compact,
+          icon: Icon(
+            icon,
+            size: 24.sp,
+            color: onPressed == null
+                ? AppColors.darkBlueHover.withValues(alpha: 0.3)
+                : AppColors.darkBlueHover,
+          ),
+        ),
       ),
     );
   }
@@ -179,12 +211,13 @@ class CalendarWidgetState extends State<CalendarWidget> {
               child: Text(
                 day,
                 maxLines: 1,
-                overflow: TextOverflow.visible,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12.sp,
                   fontWeight: AppFontWeight.bold,
                   fontFamily: AppFontFamily.cairoBold,
-                  color: Color(0xff6b7280),
+                  color: const Color(0xff6b7280),
                   height: 16 / 12,
                 ),
               ),
@@ -202,7 +235,6 @@ class CalendarWidgetState extends State<CalendarWidget> {
       1,
     );
 
-    // Sunday = 0, Monday = 1, ... Saturday = 6.
     final startingWeekday = firstDayOfMonth.weekday % 7;
 
     final daysInMonth = DateTime(
@@ -239,10 +271,11 @@ class CalendarWidgetState extends State<CalendarWidget> {
 
   Widget _buildDayCell(DateTime date) {
     final isSelected = _isSelected(date);
+    final isPast = _isPast(date);
 
     return Center(
       child: InkWell(
-        onTap: () => _selectDate(date),
+        onTap: isPast ? null : () => _selectDate(date),
         borderRadius: BorderRadius.circular(30.r),
         child: Container(
           width: 30.w,
@@ -259,7 +292,11 @@ class CalendarWidgetState extends State<CalendarWidget> {
               fontFamily: AppFontFamily.cairoBold,
               fontWeight: FontWeight.w700,
               height: 18 / 12,
-              color: isSelected ? Color(0xffffffff) : AppColors.darkBlueHover,
+              color: isSelected
+                  ? const Color(0xffffffff)
+                  : (isPast
+                        ? AppColors.darkBlueHover.withValues(alpha: 0.3)
+                        : AppColors.darkBlueHover),
             ),
           ),
         ),

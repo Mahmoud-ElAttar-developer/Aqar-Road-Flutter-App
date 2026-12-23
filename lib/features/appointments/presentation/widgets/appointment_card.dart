@@ -91,7 +91,7 @@ class AppointmentCard extends StatelessWidget {
         onTap: onTap,
         child: Container(
           width: double.infinity,
-          height: 77.5.h,
+          constraints: BoxConstraints(minHeight: 77.5.h),
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             color: Colors.white,

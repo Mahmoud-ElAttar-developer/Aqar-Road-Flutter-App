@@ -4,10 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
+import 'package:real_estate_app/core/widgets/auth_required_dialog.dart';
 import 'package:real_estate_app/core/widgets/custom_error_state.dart';
 import 'package:real_estate_app/core/widgets/custom_loading_indicator.dart';
 import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custom_app_bar.dart';
-import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_cubit.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_state.dart';
 import 'package:real_estate_app/features/property/presentation/view_models/property_details_cubit.dart';
@@ -45,14 +45,9 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
     required String propertyId,
     required bool isFavorite,
   }) async {
-    final isLoggedIn = getIt<AuthRepository>().isLoggedIn();
+    final canProceed = await AuthRequiredDialog.show(context);
 
-    if (!isLoggedIn) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please login to manage your favorites')),
-      );
-      return;
-    }
+    if (!canProceed || !context.mounted) return;
 
     if (isFavorite) {
       await favoritesCubit.removeFavorite(propertyId);

@@ -1276,4 +1276,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get countrySaudiArabia => 'Saudi Arabia';
+  String get february => 'February';
+
+  @override
+  String get march => 'March';
+
+  @override
+  String get april => 'April';
+
+  @override
+  String get may => 'May';
+
+  @override
+  String get june => 'June';
+
+  @override
+  String get july => 'July';
+
+  @override
+  String get september => 'September';
+
+  @override
+  String get octoberMonth => 'October';
+
+  @override
+  String get november => 'November';
+
+  @override
+  String get december => 'December';
+
+  @override
+  String get sundayShort => 'Sun';
+
+  @override
+  String get mondayShort => 'Mon';
+
+  @override
+  String get tuesdayShort => 'Tue';
+
+  @override
+  String get wednesdayShort => 'Wed';
+
+  @override
+  String get thursdayShort => 'Thu';
+
+  @override
+  String get fridayShort => 'Fri';
+
+  @override
+  String get saturdayShort => 'Sat';
+
+  @override
+  String get appointmentsCountLabel => 'Appointments';
+
+  @override
+  String get confirmedCountLabel => 'Confirmed';
+
+  @override
+  String get finishedCountLabel => 'Completed';
+
+  @override
+  String get noAppointments => 'No appointments';
+
+  @override
+  String get noActiveAppointments => 'No active appointments';
+
+  @override
+  String get showAll => 'Show All';
+
+  @override
+  String get egyptianPound => 'EGP';
+
+  @override
+  String get daily => 'Daily';
+
+  @override
+  String get monthly => 'Monthly';
+
+  @override
+  String get yearly => 'Yearly';
+
+  @override
+  String get showOnMap => 'Show on Map';
+
+  @override
+  String get bookViewingAppointment => 'Book a Viewing';
+
+  @override
+  String get loginToManageFavorites => 'Please login to manage your favorites';
+
+  @override
+  String get apartment => 'Apartment';
+
+  @override
+  String get ownerPropertiesTitle => 'My Properties';
+
+  @override
+  String get deletePropertyTitle => 'Delete Property';
+
+  @override
+  String get confirmDeleteProperty =>
+      'Are you sure you want to delete this property?';
+
+  @override
+  String get deletePropertyAction => 'Delete';
+
+  @override
+  String get cancelAction => 'Cancel';
+
+  @override
+  String get propertyDeletedSuccessfully => 'Property deleted successfully';
+
+  @override
+  String get noPropertiesFound => 'No properties found';
+
+  @override
+  String get forSharing => 'For Sharing';
+
+  @override
+  String get editPropertyAction => 'Edit';
+
+  @override
+  String get noNotifications => 'No Notifications Yet';
+
+  @override
+  String get noNotificationsDescription =>
+      'We will notify you when there are new updates or properties';
+
+  @override
+  String get older => 'Older';
+
+  @override
+  String get noMessages => 'No Messages';
+
+  @override
+  String get searchMessagesHint => 'Search messages...';
+
+  @override
+  String get allMessagesFilter => 'All';
+
+  @override
+  String get readMessagesFilter => 'Read';
+
+  @override
+  String get unreadMessagesFilter => 'Unread';
 }

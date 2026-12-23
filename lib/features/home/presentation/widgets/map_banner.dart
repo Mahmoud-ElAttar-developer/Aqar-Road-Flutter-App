@@ -11,11 +11,11 @@ class MapBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
 
     return Container(
       width: double.infinity,
-      height: 130.h,
-      margin: EdgeInsets.symmetric(vertical: 28.h),
+      margin: EdgeInsets.symmetric(vertical: 20.h),
       padding: EdgeInsets.all(12.w),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -23,41 +23,37 @@ class MapBanner extends StatelessWidget {
       ),
       child: Row(
         textDirection: TextDirection.ltr,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          // Map Illustration
-          Image.asset(
-            'assets/images/map_illustration.png',
-            width: 150.w,
-            height: 100.h,
-            fit: BoxFit.contain,
-          ),
-
-          SizedBox(width: 12.w),
-
-          // Text Content
           Expanded(
+            flex: 4,
+            child: Image.asset(
+              'assets/images/map_illustration.png',
+              fit: BoxFit.contain,
+            ),
+          ),
+          SizedBox(width: 10.w),
+          Expanded(
+            flex: 6,
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Title with SVG Icon
                 Row(
                   children: [
                     SvgPicture.asset(
                       'assets/images/location.svg',
                       width: 16.w,
-                      height: 16.h,
-                      fit: BoxFit.contain,
+                      height: 16.w,
                     ),
-                    SizedBox(width: 6.w),
+                    SizedBox(width: 5.w),
                     Expanded(
                       child: Text(
                         loc.chooseLocationOnMap,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.start,
                         style: TextStyle(
-                          fontSize: 13.sp,
+                          fontSize: isEnglish ? 12.sp : 13.sp,
                           fontWeight: FontWeight.w700,
                           color: Colors.black87,
                         ),
@@ -65,60 +61,47 @@ class MapBanner extends StatelessWidget {
                     ),
                   ],
                 ),
-
-                SizedBox(height: 5.h),
-
-                // Description
+                SizedBox(height: isEnglish ? 3.h : 5.h),
                 Text(
                   loc.findNearbyProperties,
-                  maxLines: 2,
+                  maxLines: isEnglish ? 2 : 3,
                   overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.start,
                   style: TextStyle(
                     fontSize: 11.sp,
-                    height: 1.4,
+                    height: isEnglish ? 1.15 : 1.3,
                     color: Colors.black54,
                   ),
                 ),
-
-                SizedBox(height: 6.h),
-
-                // Explore Map Button
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: OutlinedButton(
-                    onPressed:
-                        onExploreMap ??
-                        () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'سيتم تفعيل هذه الميزة في Sprint 3',
-                              ),
-                            ),
-                          );
-                        },
-
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.black87,
-                      side: BorderSide(color: Colors.black26, width: 1.w),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 3.h,
-                      ),
-                      minimumSize: Size(0, 28.h),
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      visualDensity: VisualDensity.compact,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
+                SizedBox(height: isEnglish ? 4.h : 6.h),
+                OutlinedButton(
+                  onPressed:
+                      onExploreMap ??
+                      () {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('سيتم تفعيل هذه الميزة في Sprint 3'),
+                          ),
+                        );
+                      },
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.black87,
+                    side: BorderSide(color: Colors.black26, width: 1.w),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 2.h,
                     ),
-                    child: Text(
-                      loc.exploreMap,
-                      style: TextStyle(
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w600,
-                      ),
+                    minimumSize: Size(0, 26.h),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    visualDensity: VisualDensity.compact,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                  ),
+                  child: Text(
+                    loc.exploreMap,
+                    style: TextStyle(
+                      fontSize: isEnglish ? 10.sp : 11.sp,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),

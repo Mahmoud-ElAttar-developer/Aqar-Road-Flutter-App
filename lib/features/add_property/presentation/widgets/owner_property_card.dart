@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/features/home/data/models/property_card_model.dart';
+import 'package:real_estate_app/l10n/app_localizations.dart';
 
 import 'add_property_loading.dart';
 
@@ -24,10 +25,12 @@ class OwnerPropertyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+
     final badge = switch (property.purpose.trim().toLowerCase()) {
-      'sale' => 'للبيع',
-      'rent' => 'للإيجار',
-      'shared' => 'للمشاركة',
+      'sale' => loc.forSale,
+      'rent' => loc.forRent,
+      'shared' => loc.forSharing,
       _ => '',
     };
 
@@ -59,13 +62,11 @@ class OwnerPropertyCard extends StatelessWidget {
                     ? CachedNetworkImage(
                         imageUrl: property.imageUrl,
                         fit: BoxFit.contain,
-                        placeholder: (_, _) => Center(
-                          child: AddPropertyLoading(size: 28.r),
-                        ),
+                        placeholder: (_, _) =>
+                            Center(child: AddPropertyLoading(size: 28.r)),
                         errorWidget: (_, _, _) => missingImage,
                       )
                     : missingImage,
-
                 badge.isNotEmpty
                     ? PositionedDirectional(
                         top: 8.h,
@@ -97,7 +98,6 @@ class OwnerPropertyCard extends StatelessWidget {
               ],
             ),
           ),
-
           Padding(
             padding: EdgeInsetsDirectional.only(
               start: 8.w,
@@ -116,9 +116,7 @@ class OwnerPropertyCard extends StatelessWidget {
                     color: const Color(0xFF050615),
                   ),
                 ),
-
                 SizedBox(height: 4.h),
-
                 Row(
                   children: [
                     SvgPicture.asset(
@@ -140,27 +138,23 @@ class OwnerPropertyCard extends StatelessWidget {
                     ),
                   ],
                 ),
-
                 SizedBox(height: 4.h),
-
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    '${property.price} جنيه',
+                    '${property.price} ${loc.egyptianPound}',
                     style: AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(
                       fontSize: 18.sp,
                       color: AppColors.normalGold,
                     ),
                   ),
                 ),
-
                 SizedBox(height: 14.h),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     _actionButton(
-                      label: 'تعديل',
+                      label: loc.editPropertyAction,
                       color: AppColors.lightGoldHover,
                       background: AppColors.darkBlueHover,
                       icon: SvgPicture.asset(
@@ -174,11 +168,9 @@ class OwnerPropertyCard extends StatelessWidget {
                       ),
                       onPressed: onEdit,
                     ),
-
                     SizedBox(width: 4.w),
-
                     _actionButton(
-                      label: 'حذف',
+                      label: loc.deletePropertyAction,
                       color: AppColors.errorNotification,
                       background: Colors.transparent,
                       icon: Icon(
@@ -213,9 +205,7 @@ class OwnerPropertyCard extends StatelessWidget {
       minimumSize: Size(106.67.w, 39.h),
       padding: EdgeInsets.symmetric(horizontal: 8.w),
       side: BorderSide(color: color),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12.r),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       textStyle: AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(
         fontSize: 12.sp,
