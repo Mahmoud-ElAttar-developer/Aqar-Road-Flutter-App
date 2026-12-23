@@ -40,6 +40,7 @@ class ChangePasswordView extends StatelessWidget {
           }
         },
         child: Scaffold(
+          backgroundColor: AppColors.lightGold,
           appBar: CustomAppBar(
             title: AppLocalizations.of(context)!.changePassword,
             showBackButton: true,

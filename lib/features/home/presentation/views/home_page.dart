@@ -20,6 +20,7 @@ class HomePage extends StatelessWidget {
       child: Builder(
         builder: (context) {
           return Scaffold(
+            backgroundColor: AppColors.lightGold,
             body: SafeArea(
               bottom: false,
               child: RefreshIndicator(
