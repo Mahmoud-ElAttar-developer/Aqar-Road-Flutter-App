@@ -126,8 +126,16 @@ class AppInterceptors extends Interceptor {
       return;
     }
 
-    if (!_tokenStorage.hasRefreshToken() ||
-        _tokenStorage.isRefreshTokenExpired()) {
+    final hasAccessToken = _tokenStorage.hasToken();
+    final hasRefreshToken = _tokenStorage.hasRefreshToken();
+
+    // Guest users have no session to expire.
+    if (!hasAccessToken && !hasRefreshToken) {
+      handler.next(err);
+      return;
+    }
+
+    if (!hasRefreshToken || _tokenStorage.isRefreshTokenExpired()) {
       await _tokenStorage.clearTokens();
       _endSession();
       handler.next(err);
