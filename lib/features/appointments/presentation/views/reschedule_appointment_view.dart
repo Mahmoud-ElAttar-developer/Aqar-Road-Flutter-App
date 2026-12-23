@@ -125,7 +125,7 @@ class _RescheduleAppointmentViewState extends State<RescheduleAppointmentView> {
             SizedBox(height: AppSpacing.v8),
             Center(
               child: CalendarWidget(
-                minimumDate: DateUtils.dateOnly(DateTime.now()),
+                disablePastDates: true,
                 onDateSelected: _onDateSelected,
               ),
             ),

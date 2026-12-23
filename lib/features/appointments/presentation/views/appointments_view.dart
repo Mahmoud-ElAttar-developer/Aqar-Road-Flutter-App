@@ -20,6 +20,7 @@ import 'package:real_estate_app/features/appointments/presentation/widgets/appoi
 import 'package:real_estate_app/features/appointments/presentation/widgets/appointments_count_widget.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/calendar_widget.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/show_all_appointments_button.dart';
+import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class AppointmentsView extends StatefulWidget {
   const AppointmentsView({super.key});
@@ -35,21 +36,6 @@ class _AppointmentsViewState extends State<AppointmentsView> {
   int? day;
   int? month;
   DateTime? selectedDate;
-
-  final List<String> months = [
-    'يناير',
-    'فبراير',
-    'مارس',
-    'أبريل',
-    'مايو',
-    'يونيو',
-    'يوليو',
-    'أغسطس',
-    'سبتمبر',
-    'أكتوبر',
-    'نوفمبر',
-    'ديسمبر',
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -101,13 +87,6 @@ class _AppointmentsViewState extends State<AppointmentsView> {
               }
 
               final appointments = state.appointments;
-              final enabledDates = appointments
-                  .map(
-                    (appointment) => DateUtils.dateOnly(
-                      appointment.scheduledAtUtc.toLocal(),
-                    ),
-                  )
-                  .toSet();
 
               final dateFilteredAppointments = selectedDate == null
                   ? appointments
