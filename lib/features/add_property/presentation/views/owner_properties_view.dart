@@ -25,8 +25,8 @@ class OwnerPropertiesView extends StatelessWidget {
       context: context,
       title: loc.deletePropertyTitle,
       message: loc.confirmDeleteProperty,
-      confirmLabel: loc.deletePropertyAction,
-      cancelLabel: loc.cancelAction,
+      confirmLabel: loc.delete,
+      cancelLabel: loc.cancel,
       confirmColor: AppColors.errorNotification,
     );
 

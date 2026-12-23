@@ -254,6 +254,8 @@ Future<void> setupDependencies() async {
 
   getIt.registerFactory<PropertyTypesCubit>(
     () => PropertyTypesCubit(getIt<SearchRepository>()),
+  );
+
   // Property Details
   getIt.registerLazySingleton<PropertyRemoteDataSource>(
     () => PropertyRemoteDataSource(getIt<DioClient>()),

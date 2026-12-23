@@ -34,10 +34,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signIn => 'Log in';
 
   @override
-  String get userJourney => 'UserJourney';
+  String get userJourney => 'User Journey';
 
   @override
-  String get smartRealEstateSolutions => 'SmartRealEstateSolutions';
+  String get smartRealEstateSolutions => 'Smart real estate solutions';
 
   @override
   String get guestBrowse => 'Continue as guest';
@@ -723,9 +723,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publishListing => 'Publish listing';
 
   @override
-  String get propertyAdded => 'Property added successfully';
-
-  @override
   String get appointmentCalendar => 'Calendar';
 
   @override
@@ -974,9 +971,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rating => 'Rating';
 
   @override
-  String get viewPropertyDetails => 'Property details';
-
-  @override
   String get developer => 'Developer';
 
   @override
@@ -1158,7 +1152,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirmNewTime => 'Confirm new time';
 
   @override
-  String get associatedEstate => 'Associated Estate';
+  String get associatedEstate => 'Associated property';
 
   @override
   String get statusCancelled => 'Cancelled';
@@ -1276,6 +1270,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get countrySaudiArabia => 'Saudi Arabia';
+
+  @override
   String get february => 'February';
 
   @override
@@ -1357,9 +1353,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yearly => 'Yearly';
 
   @override
-  String get showOnMap => 'Show on Map';
-
-  @override
   String get bookViewingAppointment => 'Book a Viewing';
 
   @override
@@ -1377,12 +1370,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get confirmDeleteProperty =>
       'Are you sure you want to delete this property?';
-
-  @override
-  String get deletePropertyAction => 'Delete';
-
-  @override
-  String get cancelAction => 'Cancel';
 
   @override
   String get propertyDeletedSuccessfully => 'Property deleted successfully';
@@ -1408,16 +1395,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noMessages => 'No Messages';
-
-  @override
-  String get searchMessagesHint => 'Search messages...';
-
-  @override
-  String get allMessagesFilter => 'All';
-
-  @override
-  String get readMessagesFilter => 'Read';
-
-  @override
-  String get unreadMessagesFilter => 'Unread';
 }

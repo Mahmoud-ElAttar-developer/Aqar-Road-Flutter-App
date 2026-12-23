@@ -170,7 +170,7 @@ class OwnerPropertyCard extends StatelessWidget {
                     ),
                     SizedBox(width: 4.w),
                     _actionButton(
-                      label: loc.deletePropertyAction,
+                      label: loc.delete,
                       color: AppColors.errorNotification,
                       background: Colors.transparent,
                       icon: Icon(

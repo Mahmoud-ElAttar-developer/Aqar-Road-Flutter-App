@@ -32,7 +32,7 @@ class MessagesSearchBar extends StatelessWidget {
               onChanged: onChanged,
               textAlign: TextAlign.start,
               decoration: InputDecoration(
-                hintText: localization.searchMessagesHint,
+                hintText: localization.searchMessages,
                 hintStyle: AppTextStyles.cairoFont14PrimaryRegularW400(
                   fontSize: 12,
                   height: 1.0,
@@ -63,11 +63,7 @@ class MessagesFilterTabs extends StatelessWidget {
   Widget build(BuildContext context) {
     final localization = AppLocalizations.of(context)!;
 
-    final filters = [
-      localization.allMessagesFilter,
-      localization.readMessagesFilter,
-      localization.unreadMessagesFilter,
-    ];
+    final filters = [localization.all, localization.read, localization.unread];
 
     return Row(
       children: List.generate(filters.length, (index) {

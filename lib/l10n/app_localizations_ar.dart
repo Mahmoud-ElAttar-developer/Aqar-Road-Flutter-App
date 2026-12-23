@@ -37,7 +37,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get userJourney => 'مسار المستخدم';
 
   @override
-  String get smartRealEstateSolutions => 'حلول ذكية لكل احتياتاجتك العقاريه';
+  String get smartRealEstateSolutions => 'حلول ذكية لكل احتياجاتك العقاريه';
 
   @override
   String get guestBrowse => 'تصفح كزائر';
@@ -712,9 +712,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get publishListing => 'نشر الإعلان';
 
   @override
-  String get propertyAdded => 'تمت إضافة العقار بنجاح';
-
-  @override
   String get appointmentCalendar => 'التقويم';
 
   @override
@@ -960,9 +957,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rating => 'التقييم';
-
-  @override
-  String get viewPropertyDetails => 'تفاصيل العقار';
 
   @override
   String get developer => 'المطور العقاري';
@@ -1262,6 +1256,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get countrySaudiArabia => 'السعودية';
+
+  @override
   String get february => 'فبراير';
 
   @override
@@ -1343,9 +1339,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get yearly => 'سنوياً';
 
   @override
-  String get showOnMap => 'عرض على الخريطة';
-
-  @override
   String get bookViewingAppointment => 'حجز موعد للمعاينة';
 
   @override
@@ -1363,12 +1356,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get confirmDeleteProperty => 'هل أنت متأكد من حذف هذا العقار؟';
-
-  @override
-  String get deletePropertyAction => 'حذف';
-
-  @override
-  String get cancelAction => 'إلغاء';
 
   @override
   String get propertyDeletedSuccessfully => 'تم حذف العقار بنجاح';
@@ -1394,16 +1381,4 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noMessages => 'لا توجد رسائل';
-
-  @override
-  String get searchMessagesHint => 'ابحث داخل الرسائل...';
-
-  @override
-  String get allMessagesFilter => 'الكل';
-
-  @override
-  String get readMessagesFilter => 'المقروءة';
-
-  @override
-  String get unreadMessagesFilter => 'غير مقروءة';
 }

@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -155,7 +152,7 @@ abstract class AppLocalizations {
   /// No description provided for @smartRealEstateSolutions.
   ///
   /// In ar, this message translates to:
-  /// **'حلول ذكية لكل احتياتاجتك العقاريه'**
+  /// **'حلول ذكية لكل احتياجاتك العقاريه'**
   String get smartRealEstateSolutions;
 
   /// No description provided for @guestBrowse.
@@ -1436,12 +1433,6 @@ abstract class AppLocalizations {
   /// **'نشر الإعلان'**
   String get publishListing;
 
-  /// No description provided for @propertyAdded.
-  ///
-  /// In ar, this message translates to:
-  /// **'تمت إضافة العقار بنجاح'**
-  String get propertyAdded;
-
   /// No description provided for @appointmentCalendar.
   ///
   /// In ar, this message translates to:
@@ -1903,12 +1894,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التقييم'**
   String get rating;
-
-  /// No description provided for @viewPropertyDetails.
-  ///
-  /// In ar, this message translates to:
-  /// **'تفاصيل العقار'**
-  String get viewPropertyDetails;
 
   /// No description provided for @developer.
   ///
@@ -2497,6 +2482,7 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'السعودية'**
   String get countrySaudiArabia;
+
   /// No description provided for @february.
   ///
   /// In ar, this message translates to:
@@ -2659,12 +2645,6 @@ abstract class AppLocalizations {
   /// **'سنوياً'**
   String get yearly;
 
-  /// No description provided for @showOnMap.
-  ///
-  /// In ar, this message translates to:
-  /// **'عرض على الخريطة'**
-  String get showOnMap;
-
   /// No description provided for @bookViewingAppointment.
   ///
   /// In ar, this message translates to:
@@ -2700,18 +2680,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'هل أنت متأكد من حذف هذا العقار؟'**
   String get confirmDeleteProperty;
-
-  /// No description provided for @deletePropertyAction.
-  ///
-  /// In ar, this message translates to:
-  /// **'حذف'**
-  String get deletePropertyAction;
-
-  /// No description provided for @cancelAction.
-  ///
-  /// In ar, this message translates to:
-  /// **'إلغاء'**
-  String get cancelAction;
 
   /// No description provided for @propertyDeletedSuccessfully.
   ///
@@ -2760,30 +2728,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا توجد رسائل'**
   String get noMessages;
-
-  /// No description provided for @searchMessagesHint.
-  ///
-  /// In ar, this message translates to:
-  /// **'ابحث داخل الرسائل...'**
-  String get searchMessagesHint;
-
-  /// No description provided for @allMessagesFilter.
-  ///
-  /// In ar, this message translates to:
-  /// **'الكل'**
-  String get allMessagesFilter;
-
-  /// No description provided for @readMessagesFilter.
-  ///
-  /// In ar, this message translates to:
-  /// **'المقروءة'**
-  String get readMessagesFilter;
-
-  /// No description provided for @unreadMessagesFilter.
-  ///
-  /// In ar, this message translates to:
-  /// **'غير مقروءة'**
-  String get unreadMessagesFilter;
 }
 
 class _AppLocalizationsDelegate

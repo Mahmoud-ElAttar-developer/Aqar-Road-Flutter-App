@@ -40,7 +40,7 @@ class PropertyLocationSection extends StatelessWidget {
           // TODO: open the map using property.latitude / longitude
           onTap: () {},
           child: Text(
-            l10n.showOnMap,
+            l10n.viewOnMap,
             style: AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(),
           ),
         ),
