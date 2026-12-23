@@ -31,7 +31,6 @@ class _SelectPropertyLocationViewState
   static const LatLng _defaultCenter = LatLng(30.0444, 31.2357);
 
   late final MapController _mapController;
-
   late final PropertyLocationCubit _cubit;
 
   @override
@@ -59,9 +58,12 @@ class _SelectPropertyLocationViewState
         .showSnackBar(SnackBar(content: Text(message)));
   }
 
-  void _confirmLocation() {
-    final point = _cubit.confirmLocation();
-    if (point != null) Navigator.pop(context, point);
+  Future<void> _confirmLocation() async {
+    final selection = await _cubit.confirmLocation();
+
+    if (!mounted || selection == null) return;
+
+    Navigator.pop<PropertyLocationSelection>(context, selection);
   }
 
   @override
@@ -109,7 +111,6 @@ class _SelectPropertyLocationViewState
                               'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                           userAgentPackageName: 'real_estate_app',
                         ),
-
                         if (selectedLocation != null)
                           MarkerLayer(
                             markers: [
@@ -125,7 +126,6 @@ class _SelectPropertyLocationViewState
                               ),
                             ],
                           ),
-
                         SimpleAttributionLayer(
                           alignment: Alignment.bottomRight,
                           builder: (context) {
@@ -143,7 +143,6 @@ class _SelectPropertyLocationViewState
                         ),
                       ],
                     ),
-
                     Positioned(
                       top: 16,
                       left: 16,
@@ -167,19 +166,18 @@ class _SelectPropertyLocationViewState
                   ],
                 ),
               ),
-
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text(
-                      'اضغطي على الخريطة لتحديد مكان العقار',
+                    Text(
+                      state.placeName ?? 'اضغط على الخريطة لتحديد مكان العقار',
                       textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
-
                     const SizedBox(height: 12),
-
                     ElevatedButton(
                       onPressed: _confirmLocation,
                       style: ElevatedButton.styleFrom(

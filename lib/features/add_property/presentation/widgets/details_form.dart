@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:latlong2/latlong.dart';
@@ -10,6 +9,7 @@ import 'package:real_estate_app/core/validators/form_validators.dart';
 import 'package:real_estate_app/core/widgets/custom_text_field.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/property_details/property_details_cubit.dart';
 import 'package:real_estate_app/features/add_property/presentation/view_models/property_details/property_details_state.dart';
+import 'package:real_estate_app/features/add_property/presentation/view_models/property_location/property_location_state.dart';
 import 'package:real_estate_app/features/add_property/presentation/views/select_property_location_view.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/custom_dropdown_field.dart';
 import 'package:real_estate_app/features/add_property/presentation/widgets/custom_field_label.dart';
@@ -103,8 +103,7 @@ class DetailsForm extends StatelessWidget {
               enabled: state.governorate != null,
               fillColor: AppColors.lightGoldHover,
               onChanged: cubit.selectCity,
-              validator: (city) =>
-                  FormValidators.validateRequired(city?.name),
+              validator: (city) => FormValidators.validateRequired(city?.name),
             );
           },
         ),
@@ -179,21 +178,23 @@ class DetailsForm extends StatelessWidget {
                   width: double.infinity,
                   child: OutlinedButton.icon(
                     onPressed: () async {
-                      final LatLng? location = await Navigator.push<LatLng>(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => SelectPropertyLocationView(
-                            initialLatitude: state.latitude,
-                            initialLongitude: state.longitude,
-                          ),
-                        ),
-                      );
+                      final PropertyLocationSelection? selection =
+                          await Navigator.push<PropertyLocationSelection>(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => SelectPropertyLocationView(
+                                initialLatitude: state.latitude,
+                                initialLongitude: state.longitude,
+                              ),
+                            ),
+                          );
 
-                      if (!context.mounted || location == null) return;
+                      if (!context.mounted || selection == null) return;
 
                       cubit.saveLocation(
-                        latitude: location.latitude,
-                        longitude: location.longitude,
+                        latitude: selection.point.latitude,
+                        longitude: selection.point.longitude,
+                        locationName: selection.placeName,
                       );
                     },
                     icon: Icon(
@@ -225,12 +226,17 @@ class DetailsForm extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: AppSpacing.v4),
-                  Text(
-                    'Latitude: ${state.latitude}\n'
-                    'Longitude: ${state.longitude}',
-                    textDirection: TextDirection.ltr,
-                    style: const TextStyle(fontSize: 12),
-                  ),
+                  if (hasLocation) ...[
+                    SizedBox(height: AppSpacing.v8),
+                    Text(
+                      state.locationName ?? 'جاري تحديد اسم المكان...',
+                      style: AppTextStyles.cairoFont10SecondaryMediumW500(
+                        fontSize: 12,
+                        height: 1.4,
+                        color: AppColors.normalBlue,
+                      ),
+                    ),
+                  ],
                 ],
               ],
             );

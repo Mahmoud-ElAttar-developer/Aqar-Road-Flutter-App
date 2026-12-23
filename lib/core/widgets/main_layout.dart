@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -6,6 +8,7 @@ import 'package:real_estate_app/core/widgets/auth_required_dialog.dart';
 import 'package:real_estate_app/core/widgets/custom_bottom_nav_bar.dart';
 import 'package:real_estate_app/features/appointments/presentation/views/appointments_view.dart';
 import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
+import 'package:real_estate_app/core/services/token_storage.dart';
 import 'package:real_estate_app/features/favorites/presentation/view_models/favorites_cubit.dart';
 import 'package:real_estate_app/features/home/presentation/views/home_page.dart';
 import 'package:real_estate_app/features/profile/presentation/views/profile_view.dart';
@@ -41,6 +44,24 @@ class _MainLayoutState extends State<MainLayout> {
 
     if (!mounted || !canProceed) return;
 
+    if (index == 2 && _isCurrentUserBuyer()) {
+      final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              isArabic
+                  ? 'إضافة العقارات متاحة لحسابات البائعين فقط.'
+                  : 'Only sellers can add properties.',
+            ),
+          ),
+        );
+
+      return;
+    }
+
     if (index == 2) {
       final submitted = await Navigator.push<bool>(
         context,
@@ -63,6 +84,52 @@ class _MainLayoutState extends State<MainLayout> {
     }
 
     setState(() => _currentIndex = index);
+  }
+
+  bool _isCurrentUserBuyer() {
+    final token = getIt<TokenStorage>().getToken();
+
+    if (token == null || token.isEmpty) return false;
+
+    try {
+      final parts = token.split('.');
+      if (parts.length != 3) return false;
+
+      final normalizedPayload = base64Url.normalize(parts[1]);
+      final payload = jsonDecode(
+        utf8.decode(base64Url.decode(normalizedPayload)),
+      );
+
+      if (payload is! Map<String, dynamic>) return false;
+
+      const roleClaimNames = {
+        'role',
+        'roles',
+        'userrole',
+        'user_role',
+        'http://schemas.microsoft.com/ws/2008/06/identity/claims/role',
+      };
+
+      for (final entry in payload.entries) {
+        final key = entry.key.toLowerCase();
+        final isRoleClaim =
+            roleClaimNames.contains(key) || key.endsWith('/role');
+
+        if (!isRoleClaim) continue;
+
+        final values = entry.value is List
+            ? (entry.value as List).map((value) => value.toString())
+            : [entry.value.toString()];
+
+        if (values.any((value) => value.trim().toLowerCase() == 'buyer')) {
+          return true;
+        }
+      }
+    } catch (_) {
+      // If the token has no readable role claim, keep the existing navigation flow.
+    }
+
+    return false;
   }
 
   @override

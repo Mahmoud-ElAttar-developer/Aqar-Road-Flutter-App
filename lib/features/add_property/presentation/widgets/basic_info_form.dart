@@ -13,7 +13,6 @@ import 'package:real_estate_app/features/add_property/presentation/widgets/custo
 import 'package:real_estate_app/features/property/data/models/property_purpose.dart';
 import 'package:real_estate_app/features/search/data/models/filter_option_model.dart';
 
-/// Fields of step 1: ad title, property type and purpose.
 class BasicInfoForm extends StatelessWidget {
   const BasicInfoForm({
     super.key,
@@ -50,7 +49,6 @@ class BasicInfoForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Ad title.
         CustomTextField(
           controller: titleController,
           label: 'عنوان الاعلان',
@@ -59,10 +57,7 @@ class BasicInfoForm extends StatelessWidget {
           textInputAction: TextInputAction.done,
           validator: FormValidators.validateRequired,
         ),
-
         SizedBox(height: AppSpacing.v24),
-
-        // Property types from API.
         BlocBuilder<BasicInfoCubit, BasicInfoState>(
           buildWhen: (previous, current) =>
               previous.status != current.status ||
@@ -87,19 +82,22 @@ class BasicInfoForm extends StatelessWidget {
                   return const _PropertyTypesEmpty();
                 }
 
+                final isArabic =
+                    Localizations.localeOf(context).languageCode == 'ar';
+
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomSelectableChips<FilterOptionModel>(
                       label: 'نوع العقار',
                       options: state.propertyTypes,
-                      labelOf: (type) => type.name,
+                      labelOf: (type) =>
+                          _localizedPropertyType(type.name, isArabic),
                       selected: state.propertyType,
                       columns: 3,
                       itemHeight: 33,
                       onSelected: cubit.selectPropertyType,
                     ),
-
                     if (showSelectionErrors && state.propertyType == null)
                       const _SelectionError(message: 'اختر نوع العقار'),
                   ],
@@ -107,10 +105,7 @@ class BasicInfoForm extends StatelessWidget {
             }
           },
         ),
-
         SizedBox(height: AppSpacing.v24),
-
-        // Property purpose and rent period.
         BlocBuilder<BasicInfoCubit, BasicInfoState>(
           buildWhen: (previous, current) =>
               previous.purpose != current.purpose ||
@@ -139,13 +134,10 @@ class BasicInfoForm extends StatelessWidget {
                   itemHeight: 58,
                   onSelected: cubit.selectPurpose,
                 ),
-
                 if (showSelectionErrors && state.purpose == null)
                   const _SelectionError(message: 'اختر الغرض'),
-
                 if (state.purpose == PropertyPurpose.rent) ...[
                   SizedBox(height: AppSpacing.v24),
-
                   CustomSelectableChips<String>(
                     label: 'مدة الإيجار',
                     options: _rentPeriods,
@@ -155,7 +147,6 @@ class BasicInfoForm extends StatelessWidget {
                     itemHeight: 45,
                     onSelected: cubit.selectRentPeriod,
                   ),
-
                   if (showSelectionErrors && state.rentPeriod == null)
                     const _SelectionError(message: 'اختر مدة الإيجار'),
                 ],
@@ -168,7 +159,51 @@ class BasicInfoForm extends StatelessWidget {
   }
 }
 
-/// Loading state while fetching property types.
+String _localizedPropertyType(String rawName, bool isArabic) {
+  final normalized = rawName.trim().toLowerCase();
+
+  const translations = <String, Map<String, String>>{
+    'apartment': {'ar': 'شقة', 'en': 'Apartment'},
+    'apartments': {'ar': 'شقق', 'en': 'Apartments'},
+    'شقة': {'ar': 'شقة', 'en': 'Apartment'},
+    'شقق': {'ar': 'شقق', 'en': 'Apartments'},
+    'villa': {'ar': 'فيلا', 'en': 'Villa'},
+    'villas': {'ar': 'فلل', 'en': 'Villas'},
+    'فيلا': {'ar': 'فيلا', 'en': 'Villa'},
+    'فلل': {'ar': 'فلل', 'en': 'Villas'},
+    'chalet': {'ar': 'شاليه', 'en': 'Chalet'},
+    'شاليه': {'ar': 'شاليه', 'en': 'Chalet'},
+    'commercial': {'ar': 'تجاري', 'en': 'Commercial'},
+    'تجاري': {'ar': 'تجاري', 'en': 'Commercial'},
+    'duplex': {'ar': 'دوبلكس', 'en': 'Duplex'},
+    'دوبلكس': {'ar': 'دوبلكس', 'en': 'Duplex'},
+    'house': {'ar': 'منزل', 'en': 'House'},
+    'منزل': {'ar': 'منزل', 'en': 'House'},
+    'land': {'ar': 'أرض', 'en': 'Land'},
+    'lands': {'ar': 'أراضٍ', 'en': 'Lands'},
+    'أرض': {'ar': 'أرض', 'en': 'Land'},
+    'office': {'ar': 'مكتب', 'en': 'Office'},
+    'مكتب': {'ar': 'مكتب', 'en': 'Office'},
+    'shop': {'ar': 'محل', 'en': 'Shop'},
+    'store': {'ar': 'محل', 'en': 'Shop'},
+    'محل': {'ar': 'محل', 'en': 'Shop'},
+    'penthouse': {'ar': 'بنتهاوس', 'en': 'Penthouse'},
+    'بنتهاوس': {'ar': 'بنتهاوس', 'en': 'Penthouse'},
+    'studio': {'ar': 'استوديو', 'en': 'Studio'},
+    'استوديو': {'ar': 'استوديو', 'en': 'Studio'},
+    'townhouse': {'ar': 'تاون هاوس', 'en': 'Townhouse'},
+    'تاون هاوس': {'ar': 'تاون هاوس', 'en': 'Townhouse'},
+    'twin house': {'ar': 'توين هاوس', 'en': 'Twin House'},
+    'توين هاوس': {'ar': 'توين هاوس', 'en': 'Twin House'},
+  };
+
+  final translation = translations[normalized];
+
+  return translation == null
+      ? rawName
+      : translation[isArabic ? 'ar' : 'en'] ?? rawName;
+}
+
 class _PropertyTypesLoading extends StatelessWidget {
   const _PropertyTypesLoading();
 
@@ -178,22 +213,15 @@ class _PropertyTypesLoading extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text('نوع العقار'),
-
         SizedBox(height: AppSpacing.v16),
-
-        const Center(
-          child: AddPropertyLoading(),
-        ),
-
+        const Center(child: AddPropertyLoading()),
         SizedBox(height: AppSpacing.v16),
-
         const Center(child: Text('جاري تحميل أنواع العقارات...')),
       ],
     );
   }
 }
 
-/// Error state with retry button.
 class _PropertyTypesError extends StatelessWidget {
   const _PropertyTypesError({required this.message, required this.onRetry});
 
@@ -206,16 +234,12 @@ class _PropertyTypesError extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text('نوع العقار'),
-
         SizedBox(height: AppSpacing.v12),
-
         Text(
           message,
           style: const TextStyle(color: AppColors.redColor, fontSize: 12),
         ),
-
         SizedBox(height: AppSpacing.v8),
-
         OutlinedButton.icon(
           onPressed: onRetry,
           icon: const Icon(Icons.refresh),
@@ -226,7 +250,6 @@ class _PropertyTypesError extends StatelessWidget {
   }
 }
 
-/// Empty state when API returns no property types.
 class _PropertyTypesEmpty extends StatelessWidget {
   const _PropertyTypesEmpty();
 
@@ -236,9 +259,7 @@ class _PropertyTypesEmpty extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('نوع العقار'),
-
         SizedBox(height: 12),
-
         Text(
           'لا توجد أنواع عقارات متاحة حاليًا.',
           style: TextStyle(fontSize: 12),
@@ -248,7 +269,6 @@ class _PropertyTypesEmpty extends StatelessWidget {
   }
 }
 
-/// Validation error displayed below selectable chips.
 class _SelectionError extends StatelessWidget {
   const _SelectionError({required this.message});
 

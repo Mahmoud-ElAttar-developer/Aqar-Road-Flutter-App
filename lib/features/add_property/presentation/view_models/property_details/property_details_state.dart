@@ -9,6 +9,7 @@ class PropertyDetailsState {
     this.country = 'مصر',
     this.governorate,
     this.propertyAddress = '',
+    this.locationName,
     this.postalCode = '',
     this.latitude,
     this.longitude,
@@ -30,12 +31,12 @@ class PropertyDetailsState {
   final FilterOptionModel? governorate;
 
   final String propertyAddress;
+  final String? locationName;
   final String postalCode;
 
   final double? latitude;
   final double? longitude;
 
-  // Property details.
   final String areaUnit;
   final double? areaSqm;
   final int? bedrooms;
@@ -44,7 +45,6 @@ class PropertyDetailsState {
   final FilterOptionModel? finishing;
   final String description;
 
-  // Return only cities belonging to the selected governorate.
   List<FilterOptionModel> get cities {
     if (governorate == null) {
       return const [];
@@ -58,68 +58,51 @@ class PropertyDetailsState {
 
   PropertyDetailsState copyWith({
     List<FilterOptionModel>? districts,
-
     FilterOptionModel? city,
     bool clearCity = false,
-
     FilterOptionModel? district,
     bool clearDistrict = false,
-
     String? country,
-
     FilterOptionModel? governorate,
     bool clearGovernorate = false,
-
     String? propertyAddress,
+    String? locationName,
+    bool clearLocationName = false,
     String? postalCode,
-
     double? latitude,
     bool clearLatitude = false,
-
     double? longitude,
     bool clearLongitude = false,
-
     String? areaUnit,
-
     double? areaSqm,
     bool clearAreaSqm = false,
-
     int? bedrooms,
     bool clearBedrooms = false,
-
     int? bathrooms,
     bool clearBathrooms = false,
-
     int? floor,
     bool clearFloor = false,
-
     FilterOptionModel? finishing,
-
     String? description,
   }) {
     return PropertyDetailsState(
       districts: districts ?? this.districts,
-
       city: clearCity ? null : city ?? this.city,
       district: clearDistrict ? null : district ?? this.district,
-
       country: country ?? this.country,
-
       governorate: clearGovernorate ? null : governorate ?? this.governorate,
-
       propertyAddress: propertyAddress ?? this.propertyAddress,
+      locationName: clearLocationName
+          ? null
+          : locationName ?? this.locationName,
       postalCode: postalCode ?? this.postalCode,
-
       latitude: clearLatitude ? null : latitude ?? this.latitude,
       longitude: clearLongitude ? null : longitude ?? this.longitude,
-
       areaUnit: areaUnit ?? this.areaUnit,
-
       areaSqm: clearAreaSqm ? null : areaSqm ?? this.areaSqm,
       bedrooms: clearBedrooms ? null : bedrooms ?? this.bedrooms,
       bathrooms: clearBathrooms ? null : bathrooms ?? this.bathrooms,
       floor: clearFloor ? null : floor ?? this.floor,
-
       finishing: finishing ?? this.finishing,
       description: description ?? this.description,
     );
