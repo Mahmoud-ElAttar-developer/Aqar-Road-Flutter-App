@@ -7,10 +7,17 @@ import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class CalendarWidget extends StatefulWidget {
-  const CalendarWidget({super.key, this.initialDate, this.onDateSelected});
+  const CalendarWidget({
+    super.key,
+    this.initialDate,
+    this.onDateSelected,
+    this.disablePastDates = false,
+  });
 
   final DateTime? initialDate;
   final ValueChanged<DateTime?>? onDateSelected;
+
+  final bool disablePastDates;
 
   @override
   CalendarWidgetState createState() => CalendarWidgetState();
@@ -68,6 +75,20 @@ class CalendarWidgetState extends State<CalendarWidget> {
 
   DateTime _dateOnly(DateTime date) {
     return DateTime(date.year, date.month, date.day);
+  }
+
+  bool _isPast(DateTime date) {
+    if (!widget.disablePastDates) return false;
+
+    return date.isBefore(_dateOnly(DateTime.now()));
+  }
+
+  bool get _canGoToPreviousMonth {
+    if (!widget.disablePastDates) return true;
+
+    final now = DateTime.now();
+
+    return _displayedMonth.isAfter(DateTime(now.year, now.month));
   }
 
   bool _isSelected(DateTime date) {
@@ -134,7 +155,7 @@ class CalendarWidgetState extends State<CalendarWidget> {
         children: [
           _buildNavigationButton(
             icon: Icons.chevron_left_rounded,
-            onPressed: () => _changeMonth(-1),
+            onPressed: _canGoToPreviousMonth ? () => _changeMonth(-1) : null,
           ),
           Expanded(
             child: Text(
@@ -156,7 +177,7 @@ class CalendarWidgetState extends State<CalendarWidget> {
 
   Widget _buildNavigationButton({
     required IconData icon,
-    required VoidCallback onPressed,
+    required VoidCallback? onPressed,
   }) {
     return SizedBox(
       width: 32.w,
@@ -168,7 +189,13 @@ class CalendarWidgetState extends State<CalendarWidget> {
           onPressed: onPressed,
           padding: EdgeInsets.zero,
           visualDensity: VisualDensity.compact,
-          icon: Icon(icon, size: 24.sp, color: AppColors.darkBlueHover),
+          icon: Icon(
+            icon,
+            size: 24.sp,
+            color: onPressed == null
+                ? AppColors.darkBlueHover.withValues(alpha: 0.3)
+                : AppColors.darkBlueHover,
+          ),
         ),
       ),
     );
@@ -244,10 +271,11 @@ class CalendarWidgetState extends State<CalendarWidget> {
 
   Widget _buildDayCell(DateTime date) {
     final isSelected = _isSelected(date);
+    final isPast = _isPast(date);
 
     return Center(
       child: InkWell(
-        onTap: () => _selectDate(date),
+        onTap: isPast ? null : () => _selectDate(date),
         borderRadius: BorderRadius.circular(30.r),
         child: Container(
           width: 30.w,
@@ -266,7 +294,9 @@ class CalendarWidgetState extends State<CalendarWidget> {
               height: 18 / 12,
               color: isSelected
                   ? const Color(0xffffffff)
-                  : AppColors.darkBlueHover,
+                  : (isPast
+                        ? AppColors.darkBlueHover.withValues(alpha: 0.3)
+                        : AppColors.darkBlueHover),
             ),
           ),
         ),
