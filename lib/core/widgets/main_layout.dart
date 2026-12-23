@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:real_estate_app/core/di/injection_container.dart';
+import 'package:real_estate_app/core/widgets/auth_required_dialog.dart';
 import 'package:real_estate_app/core/widgets/custom_bottom_nav_bar.dart';
 import 'package:real_estate_app/features/appointments/presentation/views/appointments_view.dart';
 import 'package:real_estate_app/features/auth/data/repositories/auth_repository.dart';
@@ -20,8 +21,6 @@ class MainLayout extends StatefulWidget {
 }
 
 class _MainLayoutState extends State<MainLayout> {
-  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
-
   int _currentIndex = 0;
 
   late final List<Widget> _pages = [
@@ -32,22 +31,19 @@ class _MainLayoutState extends State<MainLayout> {
     const ProfileView(),
   ];
 
-  Widget _buildMainTabs() {
-    return IndexedStack(index: _currentIndex, children: _pages);
-  }
-
-  Future<void> _onNavigationTap(int index) async {
-    final navigator = _navigatorKey.currentState;
-
-    if (navigator == null) return;
-
-    // Return to the main tabs before switching navigation items.
-    if (navigator.canPop()) {
-      navigator.popUntil((route) => route.isFirst);
+  Future<void> _handleNavigation(int index) async {
+    if (index == 0) {
+      setState(() => _currentIndex = 0);
+      return;
     }
 
+    final canProceed = await AuthRequiredDialog.show(context);
+
+    if (!mounted || !canProceed) return;
+
     if (index == 2) {
-      final submitted = await navigator.push<bool>(
+      final submitted = await Navigator.push<bool>(
+        context,
         MaterialPageRoute(
           settings: const RouteSettings(name: '/add-property'),
           builder: (_) => const AddPropertyBasicInfoView(),
@@ -66,11 +62,7 @@ class _MainLayoutState extends State<MainLayout> {
       return;
     }
 
-    if (index == _currentIndex) return;
-
-    setState(() {
-      _currentIndex = index;
-    });
+    setState(() => _currentIndex = index);
   }
 
   @override
@@ -85,18 +77,10 @@ class _MainLayoutState extends State<MainLayout> {
         return favoritesCubit;
       },
       child: Scaffold(
-        body: Navigator(
-          key: _navigatorKey,
-          onGenerateRoute: (settings) {
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => _buildMainTabs(),
-            );
-          },
-        ),
+        body: IndexedStack(index: _currentIndex, children: _pages),
         bottomNavigationBar: CustomBottomNavBar(
           currentIndex: _currentIndex,
-          onTap: _onNavigationTap,
+          onTap: _handleNavigation,
         ),
       ),
     );
