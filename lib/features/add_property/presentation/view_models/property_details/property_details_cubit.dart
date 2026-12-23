@@ -7,13 +7,10 @@ import 'property_details_state.dart';
 class PropertyDetailsCubit extends Cubit<PropertyDetailsState> {
   PropertyDetailsCubit() : super(const PropertyDetailsState());
 
-  // Temporary mock governorates list.
   List<FilterOptionModel> get governorates => AddPropertyMockData.governorates;
 
-  // Cities are filtered according to the selected governorate.
   List<FilterOptionModel> get cities => state.cities;
 
-  // Districts remain mock data until the API supports them.
   void selectCity(FilterOptionModel city) {
     emit(
       state.copyWith(
@@ -28,7 +25,6 @@ class PropertyDetailsCubit extends Cubit<PropertyDetailsState> {
     emit(state.copyWith(district: district));
   }
 
-  // Country and governorate.
   void selectCountry(String country) {
     emit(
       state.copyWith(
@@ -41,7 +37,6 @@ class PropertyDetailsCubit extends Cubit<PropertyDetailsState> {
     );
   }
 
-  // When governorate changes, clear the old city and district.
   void selectGovernorate(FilterOptionModel governorate) {
     emit(
       state.copyWith(
@@ -53,7 +48,6 @@ class PropertyDetailsCubit extends Cubit<PropertyDetailsState> {
     );
   }
 
-  // Property address and postal code.
   void savePropertyAddress(String address) {
     emit(state.copyWith(propertyAddress: address.trim()));
   }
@@ -62,26 +56,39 @@ class PropertyDetailsCubit extends Cubit<PropertyDetailsState> {
     emit(state.copyWith(postalCode: postalCode.trim()));
   }
 
-  // Map location.
-  void saveLocation({required double latitude, required double longitude}) {
-    emit(state.copyWith(latitude: latitude, longitude: longitude));
+  void saveLocation({
+    required double latitude,
+    required double longitude,
+    String? locationName,
+  }) {
+    emit(
+      state.copyWith(
+        latitude: latitude,
+        longitude: longitude,
+        locationName: locationName,
+        clearLocationName: locationName == null,
+      ),
+    );
   }
 
   void clearLocation() {
-    emit(state.copyWith(clearLatitude: true, clearLongitude: true));
+    emit(
+      state.copyWith(
+        clearLatitude: true,
+        clearLongitude: true,
+        clearLocationName: true,
+      ),
+    );
   }
 
-  // Area unit.
   void selectAreaUnit(String areaUnit) {
     emit(state.copyWith(areaUnit: areaUnit));
   }
 
-  // Finishing remains mock data for now.
   void selectFinishing(FilterOptionModel finishing) {
     emit(state.copyWith(finishing: finishing));
   }
 
-  // Save all step 2 details.
   void saveDetails({
     double? areaSqm,
     int? bedrooms,

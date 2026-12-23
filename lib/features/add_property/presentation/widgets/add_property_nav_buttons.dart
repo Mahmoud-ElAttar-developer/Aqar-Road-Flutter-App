@@ -19,14 +19,9 @@ class AddPropertyNavButtons extends StatelessWidget {
   });
 
   final VoidCallback onNext;
-
-  // When null, the previous button is not shown.
   final VoidCallback? onPrevious;
-
   final String nextText;
   final String previousText;
-
-  // Next button states.
   final bool isNextEnabled;
   final bool isNextLoading;
 
@@ -62,7 +57,6 @@ class AddPropertyNavButtons extends StatelessWidget {
             height: 48,
           );
 
-    // First page: only the next button.
     if (onPrevious == null) return nextButton;
 
     final Widget previousButton = CustomPrimaryButton(
@@ -78,6 +72,7 @@ class AddPropertyNavButtons extends StatelessWidget {
     );
 
     return Row(
+      textDirection: TextDirection.ltr,
       children: [
         Expanded(child: nextButton),
         SizedBox(width: AppSpacing.s16),
