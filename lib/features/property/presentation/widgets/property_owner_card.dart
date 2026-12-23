@@ -6,30 +6,34 @@ import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/core/widgets/custom_primary_button.dart';
 import 'package:real_estate_app/features/property/data/models/property_details_model.dart';
+import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class PropertyOwnerCard extends StatelessWidget {
   final PropertyDetailsModel property;
 
   const PropertyOwnerCard({super.key, required this.property});
 
-  static const List<String> _months = [
-    'يناير',
-    'فبراير',
-    'مارس',
-    'أبريل',
-    'مايو',
-    'يونيو',
-    'يوليو',
-    'أغسطس',
-    'سبتمبر',
-    'أكتوبر',
-    'نوفمبر',
-    'ديسمبر',
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    final months = [
+      l10n.january,
+      l10n.february,
+      l10n.march,
+      l10n.april,
+      l10n.may,
+      l10n.june,
+      l10n.july,
+      l10n.august,
+      l10n.september,
+      l10n.octoberMonth,
+      l10n.november,
+      l10n.december,
+    ];
+
     final memberSince = property.ownerMemberSince;
+
     final avatarPlaceholder = Container(
       width: 72.w,
       height: 72.h,
@@ -71,12 +75,14 @@ class PropertyOwnerCard extends StatelessWidget {
                       style: AppTextStyles.cairoFont16BlueBoldW700(),
                     ),
                     Text(
-                      property.ownerRole ?? 'مالك العقار',
+                      property.ownerRole ?? l10n.propertyOwner,
                       style: AppTextStyles.cairoFont14SecondaryMediumW500(),
                     ),
                     if (memberSince != null)
                       Text(
-                        'عضو منذ ${_months[memberSince.month - 1]} ${memberSince.year}',
+                        l10n.memberSince(
+                          '${months[memberSince.month - 1]} ${memberSince.year}',
+                        ),
                         style: AppTextStyles.cairoFont10SecondaryMediumW500(),
                       ),
                   ],
@@ -89,7 +95,7 @@ class PropertyOwnerCard extends StatelessWidget {
             children: [
               Expanded(
                 child: CustomPrimaryButton(
-                  text: 'اتصال',
+                  text: l10n.call,
                   // TODO: call property.ownerPhone (url_launcher)
                   onPressed: () {},
                   backgroundColor: Colors.transparent,
@@ -102,7 +108,7 @@ class PropertyOwnerCard extends StatelessWidget {
               SizedBox(width: AppSpacing.s8),
               Expanded(
                 child: CustomPrimaryButton(
-                  text: 'دردشة',
+                  text: l10n.chat,
                   // TODO: open chat with the owner
                   onPressed: () {},
                   backgroundColor: Colors.transparent,
@@ -115,7 +121,7 @@ class PropertyOwnerCard extends StatelessWidget {
               SizedBox(width: AppSpacing.s8),
               Expanded(
                 child: CustomPrimaryButton(
-                  text: 'واتساب',
+                  text: l10n.whatsapp,
                   // TODO: open WhatsApp (url_launcher)
                   onPressed: () {},
                   backgroundColor: Colors.transparent,

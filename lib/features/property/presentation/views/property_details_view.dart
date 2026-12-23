@@ -46,11 +46,11 @@ class _PropertyDetailsViewState extends State<PropertyDetailsView> {
     required bool isFavorite,
   }) async {
     final isLoggedIn = getIt<AuthRepository>().isLoggedIn();
+    final loc = AppLocalizations.of(context)!;
 
     if (!isLoggedIn) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please login to manage your favorites')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(loc.loginToManageFavorites)));
       return;
     }
 

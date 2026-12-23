@@ -14,7 +14,6 @@ import 'package:real_estate_app/features/forgot_password/presentation/widgets/au
 import 'package:real_estate_app/features/forgot_password/presentation/widgets/auth_stepper.dart';
 import 'package:real_estate_app/l10n/app_localizations.dart';
 import 'package:real_estate_app/core/widgets/app_messenger.dart';
-import 'package:real_estate_app/features/auth/presentation/views/login_page.dart';
 
 class ResetPasswordView extends StatefulWidget {
   const ResetPasswordView({super.key});
@@ -54,11 +53,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
 
     cubit.resetFlow();
 
-    // Remove the previous screens and open LoginPage.
-    navigator.pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => const LoginPage()),
-      (route) => false,
-    );
+    navigator.pop();
   }
 
   int _passwordStrength(String password) {

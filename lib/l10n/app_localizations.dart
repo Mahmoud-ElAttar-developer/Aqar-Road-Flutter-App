@@ -2314,6 +2314,294 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'طريقة الاجتماع'**
   String get appointmentMethodLabel;
+
+  /// No description provided for @february.
+  ///
+  /// In ar, this message translates to:
+  /// **'فبراير'**
+  String get february;
+
+  /// No description provided for @march.
+  ///
+  /// In ar, this message translates to:
+  /// **'مارس'**
+  String get march;
+
+  /// No description provided for @april.
+  ///
+  /// In ar, this message translates to:
+  /// **'أبريل'**
+  String get april;
+
+  /// No description provided for @may.
+  ///
+  /// In ar, this message translates to:
+  /// **'مايو'**
+  String get may;
+
+  /// No description provided for @june.
+  ///
+  /// In ar, this message translates to:
+  /// **'يونيو'**
+  String get june;
+
+  /// No description provided for @july.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوليو'**
+  String get july;
+
+  /// No description provided for @september.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبتمبر'**
+  String get september;
+
+  /// No description provided for @octoberMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكتوبر'**
+  String get octoberMonth;
+
+  /// No description provided for @november.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوفمبر'**
+  String get november;
+
+  /// No description provided for @december.
+  ///
+  /// In ar, this message translates to:
+  /// **'ديسمبر'**
+  String get december;
+
+  /// No description provided for @sundayShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحد'**
+  String get sundayShort;
+
+  /// No description provided for @mondayShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'إثن'**
+  String get mondayShort;
+
+  /// No description provided for @tuesdayShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثلاث'**
+  String get tuesdayShort;
+
+  /// No description provided for @wednesdayShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرب'**
+  String get wednesdayShort;
+
+  /// No description provided for @thursdayShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'خمس'**
+  String get thursdayShort;
+
+  /// No description provided for @fridayShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'جمع'**
+  String get fridayShort;
+
+  /// No description provided for @saturdayShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبت'**
+  String get saturdayShort;
+
+  /// No description provided for @appointmentsCountLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواعيد'**
+  String get appointmentsCountLabel;
+
+  /// No description provided for @confirmedCountLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤكدة'**
+  String get confirmedCountLabel;
+
+  /// No description provided for @finishedCountLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'منتهية'**
+  String get finishedCountLabel;
+
+  /// No description provided for @noAppointments.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مواعيد'**
+  String get noAppointments;
+
+  /// No description provided for @noActiveAppointments.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مواعيد نشطة'**
+  String get noActiveAppointments;
+
+  /// No description provided for @showAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الكل'**
+  String get showAll;
+
+  /// No description provided for @egyptianPound.
+  ///
+  /// In ar, this message translates to:
+  /// **'ج.م'**
+  String get egyptianPound;
+
+  /// No description provided for @daily.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومياً'**
+  String get daily;
+
+  /// No description provided for @monthly.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهرياً'**
+  String get monthly;
+
+  /// No description provided for @yearly.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنوياً'**
+  String get yearly;
+
+  /// No description provided for @showOnMap.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض على الخريطة'**
+  String get showOnMap;
+
+  /// No description provided for @bookViewingAppointment.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجز موعد للمعاينة'**
+  String get bookViewingAppointment;
+
+  /// No description provided for @loginToManageFavorites.
+  ///
+  /// In ar, this message translates to:
+  /// **'من فضلك سجل الدخول لإدارة العقارات المفضلة'**
+  String get loginToManageFavorites;
+
+  /// No description provided for @apartment.
+  ///
+  /// In ar, this message translates to:
+  /// **'شقة'**
+  String get apartment;
+
+  /// No description provided for @ownerPropertiesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عقاراتي'**
+  String get ownerPropertiesTitle;
+
+  /// No description provided for @deletePropertyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف العقار'**
+  String get deletePropertyTitle;
+
+  /// No description provided for @confirmDeleteProperty.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل أنت متأكد من حذف هذا العقار؟'**
+  String get confirmDeleteProperty;
+
+  /// No description provided for @deletePropertyAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get deletePropertyAction;
+
+  /// No description provided for @cancelAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get cancelAction;
+
+  /// No description provided for @propertyDeletedSuccessfully.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف العقار بنجاح'**
+  String get propertyDeletedSuccessfully;
+
+  /// No description provided for @noPropertiesFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد عقارات'**
+  String get noPropertiesFound;
+
+  /// No description provided for @forSharing.
+  ///
+  /// In ar, this message translates to:
+  /// **'للمشاركة'**
+  String get forSharing;
+
+  /// No description provided for @editPropertyAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get editPropertyAction;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إشعارات حالياً'**
+  String get noNotifications;
+
+  /// No description provided for @noNotificationsDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنقوم بإشعارك فور توفر تحديثات أو عقارات جديدة'**
+  String get noNotificationsDescription;
+
+  /// No description provided for @older.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقدم'**
+  String get older;
+
+  /// No description provided for @noMessages.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد رسائل'**
+  String get noMessages;
+
+  /// No description provided for @searchMessagesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث داخل الرسائل...'**
+  String get searchMessagesHint;
+
+  /// No description provided for @allMessagesFilter.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get allMessagesFilter;
+
+  /// No description provided for @readMessagesFilter.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقروءة'**
+  String get readMessagesFilter;
+
+  /// No description provided for @unreadMessagesFilter.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مقروءة'**
+  String get unreadMessagesFilter;
 }
 
 class _AppLocalizationsDelegate

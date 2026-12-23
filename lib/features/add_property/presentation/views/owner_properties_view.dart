@@ -9,6 +9,7 @@ import 'package:real_estate_app/core/widgets/app_messenger.dart';
 import 'package:real_estate_app/core/widgets/custom_dialogs.dart';
 import 'package:real_estate_app/features/edit_property/presentation/views/edit_property_view.dart';
 import 'package:real_estate_app/features/home/data/models/property_card_model.dart';
+import 'package:real_estate_app/l10n/app_localizations.dart';
 
 import '../view_models/owner_properties/owner_properties_cubit.dart';
 import '../widgets/add_property_loading.dart';
@@ -18,14 +19,17 @@ class OwnerPropertiesView extends StatelessWidget {
   const OwnerPropertiesView({super.key});
 
   Future<void> _confirmDelete(BuildContext context, String propertyId) async {
+    final loc = AppLocalizations.of(context)!;
+
     final confirmed = await CustomDialogs.showConfirmation(
       context: context,
-      title: 'حذف العقار',
-      message: 'هل أنت متأكد من حذف هذا العقار؟',
-      confirmLabel: 'حذف',
-      cancelLabel: 'إلغاء',
+      title: loc.deletePropertyTitle,
+      message: loc.confirmDeleteProperty,
+      confirmLabel: loc.deletePropertyAction,
+      cancelLabel: loc.cancelAction,
       confirmColor: AppColors.errorNotification,
     );
+
     if (confirmed == true && context.mounted) {
       context.read<OwnerPropertiesCubit>().deleteProperty(propertyId);
     }
@@ -41,6 +45,7 @@ class OwnerPropertiesView extends StatelessWidget {
             EditPropertyView(propertyId: property.id, property: property),
       ),
     );
+
     if (didSave == true && context.mounted) {
       await context.read<OwnerPropertiesCubit>().loadProperties();
     }
@@ -48,6 +53,8 @@ class OwnerPropertiesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+
     return BlocProvider(
       create: (_) => getIt<OwnerPropertiesCubit>()..loadProperties(),
       child: Container(
@@ -70,7 +77,8 @@ class OwnerPropertiesView extends StatelessWidget {
                   );
                 return;
               }
-              AppMessenger.showSuccess('تم حذف العقار بنجاح');
+
+              AppMessenger.showSuccess(loc.propertyDeletedSuccessfully);
             },
             builder: (context, state) {
               return Column(
@@ -82,7 +90,7 @@ class OwnerPropertiesView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'عقاراتي',
+                          loc.ownerPropertiesTitle,
                           style:
                               AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(
                                 fontSize: 18.sp,
@@ -91,7 +99,7 @@ class OwnerPropertiesView extends StatelessWidget {
                         ),
                         SizedBox(height: AppSpacing.v16),
                         Text(
-                          'إدارة عقاراتك',
+                          loc.manageYourProperties,
                           style: AppTextStyles.cairoFont14PrimaryRegularW400(
                             fontSize: 16.sp,
                             color: const Color(0xFF43474E),
@@ -105,13 +113,12 @@ class OwnerPropertiesView extends StatelessWidget {
                       OwnerPropertiesStatus.loading => Center(
                         child: AddPropertyLoading(size: 42.r),
                       ),
-
                       OwnerPropertiesStatus.failure => Center(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              state.errorMessage ?? 'حدث خطأ غير متوقع',
+                              state.errorMessage ?? loc.unknownError,
                               textAlign: TextAlign.center,
                               style: TextStyle(fontSize: 14.sp),
                             ),
@@ -120,21 +127,19 @@ class OwnerPropertiesView extends StatelessWidget {
                                   .read<OwnerPropertiesCubit>()
                                   .loadProperties,
                               child: Text(
-                                'إعادة المحاولة',
+                                loc.retry,
                                 style: TextStyle(fontSize: 14.sp),
                               ),
                             ),
                           ],
                         ),
                       ),
-
                       OwnerPropertiesStatus.empty => Center(
                         child: Text(
-                          'لا توجد عقارات',
+                          loc.noPropertiesFound,
                           style: TextStyle(fontSize: 14.sp),
                         ),
                       ),
-
                       OwnerPropertiesStatus.success => ListView.separated(
                         padding: EdgeInsets.symmetric(
                           horizontal: AppSpacing.s16,
@@ -144,6 +149,7 @@ class OwnerPropertiesView extends StatelessWidget {
                             SizedBox(height: AppSpacing.v16),
                         itemBuilder: (context, index) {
                           final property = state.items[index];
+
                           return OwnerPropertyCard(
                             property: property,
                             isDeleting: state.deletingPropertyId == property.id,

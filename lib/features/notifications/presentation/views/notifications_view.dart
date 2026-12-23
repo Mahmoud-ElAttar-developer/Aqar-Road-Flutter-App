@@ -60,6 +60,7 @@ class _NotificationsViewState extends State<NotificationsView> {
   @override
   Widget build(BuildContext context) {
     final localization = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: AppColors.lightGold,
       appBar: CustomAppBar(
@@ -81,7 +82,7 @@ class _NotificationsViewState extends State<NotificationsView> {
                 return CustomErrorState(
                   title: localization.unknownError,
                   message: state.errorMessage == 'unknownError'
-                      ? AppLocalizations.of(context)!.unknownError
+                      ? localization.unknownError
                       : state.errorMessage,
                   retryLabel: localization.retry,
                   onRetry: () {
@@ -100,20 +101,22 @@ class _NotificationsViewState extends State<NotificationsView> {
                       .getNotifications(refresh: true),
                   child: ListView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    children: const [
-                      SizedBox(height: 150),
+                    children: [
+                      const SizedBox(height: 150),
                       CustomEmptyState(
                         icon: Icons.notifications_off_outlined,
-                        title: 'لا توجد إشعارات حالياً',
-                        description:
-                            'سنقوم بإشعارك فور توفر تحديثات أو عقارات جديدة',
+                        title: localization.noNotifications,
+                        description: localization.noNotificationsDescription,
                       ),
                     ],
                   ),
                 );
               }
 
-              final groups = _groupNotifications(state.notifications);
+              final groups = _groupNotifications(
+                state.notifications,
+                localization,
+              );
 
               return RefreshIndicator(
                 onRefresh: () => context
@@ -153,7 +156,6 @@ class _NotificationsViewState extends State<NotificationsView> {
                         ),
                       );
                     }),
-
                     if (state.isLoadingMore)
                       const Padding(
                         padding: EdgeInsets.all(16),
@@ -171,6 +173,7 @@ class _NotificationsViewState extends State<NotificationsView> {
 
   Map<String, List<NotificationModel>> _groupNotifications(
     List<NotificationModel> notifications,
+    AppLocalizations localization,
   ) {
     final now = DateTime.now();
 
@@ -196,15 +199,15 @@ class _NotificationsViewState extends State<NotificationsView> {
     final groups = <String, List<NotificationModel>>{};
 
     if (today.isNotEmpty) {
-      groups['اليوم'] = today;
+      groups[localization.today] = today;
     }
 
     if (yesterday.isNotEmpty) {
-      groups['الأمس'] = yesterday;
+      groups[localization.yesterday] = yesterday;
     }
 
     if (older.isNotEmpty) {
-      groups['الأقدم'] = older;
+      groups[localization.older] = older;
     }
 
     return groups;

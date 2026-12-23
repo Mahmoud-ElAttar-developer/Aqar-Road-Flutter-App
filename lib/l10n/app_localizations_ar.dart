@@ -1169,4 +1169,150 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appointmentMethodLabel => 'طريقة الاجتماع';
+
+  @override
+  String get february => 'فبراير';
+
+  @override
+  String get march => 'مارس';
+
+  @override
+  String get april => 'أبريل';
+
+  @override
+  String get may => 'مايو';
+
+  @override
+  String get june => 'يونيو';
+
+  @override
+  String get july => 'يوليو';
+
+  @override
+  String get september => 'سبتمبر';
+
+  @override
+  String get octoberMonth => 'أكتوبر';
+
+  @override
+  String get november => 'نوفمبر';
+
+  @override
+  String get december => 'ديسمبر';
+
+  @override
+  String get sundayShort => 'أحد';
+
+  @override
+  String get mondayShort => 'إثن';
+
+  @override
+  String get tuesdayShort => 'ثلاث';
+
+  @override
+  String get wednesdayShort => 'أرب';
+
+  @override
+  String get thursdayShort => 'خمس';
+
+  @override
+  String get fridayShort => 'جمع';
+
+  @override
+  String get saturdayShort => 'سبت';
+
+  @override
+  String get appointmentsCountLabel => 'مواعيد';
+
+  @override
+  String get confirmedCountLabel => 'مؤكدة';
+
+  @override
+  String get finishedCountLabel => 'منتهية';
+
+  @override
+  String get noAppointments => 'لا توجد مواعيد';
+
+  @override
+  String get noActiveAppointments => 'لا توجد مواعيد نشطة';
+
+  @override
+  String get showAll => 'عرض الكل';
+
+  @override
+  String get egyptianPound => 'ج.م';
+
+  @override
+  String get daily => 'يومياً';
+
+  @override
+  String get monthly => 'شهرياً';
+
+  @override
+  String get yearly => 'سنوياً';
+
+  @override
+  String get showOnMap => 'عرض على الخريطة';
+
+  @override
+  String get bookViewingAppointment => 'حجز موعد للمعاينة';
+
+  @override
+  String get loginToManageFavorites =>
+      'من فضلك سجل الدخول لإدارة العقارات المفضلة';
+
+  @override
+  String get apartment => 'شقة';
+
+  @override
+  String get ownerPropertiesTitle => 'عقاراتي';
+
+  @override
+  String get deletePropertyTitle => 'حذف العقار';
+
+  @override
+  String get confirmDeleteProperty => 'هل أنت متأكد من حذف هذا العقار؟';
+
+  @override
+  String get deletePropertyAction => 'حذف';
+
+  @override
+  String get cancelAction => 'إلغاء';
+
+  @override
+  String get propertyDeletedSuccessfully => 'تم حذف العقار بنجاح';
+
+  @override
+  String get noPropertiesFound => 'لا توجد عقارات';
+
+  @override
+  String get forSharing => 'للمشاركة';
+
+  @override
+  String get editPropertyAction => 'تعديل';
+
+  @override
+  String get noNotifications => 'لا توجد إشعارات حالياً';
+
+  @override
+  String get noNotificationsDescription =>
+      'سنقوم بإشعارك فور توفر تحديثات أو عقارات جديدة';
+
+  @override
+  String get older => 'الأقدم';
+
+  @override
+  String get noMessages => 'لا توجد رسائل';
+
+  @override
+  String get searchMessagesHint => 'ابحث داخل الرسائل...';
+
+  @override
+  String get allMessagesFilter => 'الكل';
+
+  @override
+  String get readMessagesFilter => 'المقروءة';
+
+  @override
+  String get unreadMessagesFilter => 'غير مقروءة';
 }

@@ -4,6 +4,7 @@ import 'package:real_estate_app/core/theme/app_colors.dart';
 import 'package:real_estate_app/core/theme/app_spacing.dart';
 import 'package:real_estate_app/core/theme/app_text_styles.dart';
 import 'package:real_estate_app/features/property/data/models/property_details_model.dart';
+import 'package:real_estate_app/l10n/app_localizations.dart';
 
 class PropertyLocationSection extends StatelessWidget {
   final PropertyDetailsModel property;
@@ -12,6 +13,8 @@ class PropertyLocationSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -37,7 +40,7 @@ class PropertyLocationSection extends StatelessWidget {
           // TODO: open the map using property.latitude / longitude
           onTap: () {},
           child: Text(
-            'عرض على الخريطة',
+            l10n.showOnMap,
             style: AppTextStyles.cairoFont12DarkBlueHoverSemiBoldW600(),
           ),
         ),

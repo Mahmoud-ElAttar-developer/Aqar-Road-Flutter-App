@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:real_estate_app/core/di/injection_container.dart';
 import 'package:real_estate_app/core/widgets/custom_bottom_nav_bar.dart';
 import 'package:real_estate_app/features/appointments/presentation/views/appointments_view.dart';
@@ -19,15 +20,58 @@ class MainLayout extends StatefulWidget {
 }
 
 class _MainLayoutState extends State<MainLayout> {
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
+
   int _currentIndex = 0;
 
-  final List<Widget> _pages = [
+  late final List<Widget> _pages = [
     const HomePage(),
     const OwnerPropertiesView(),
-    const SizedBox(),
+    const SizedBox.shrink(),
     const AppointmentsView(),
     const ProfileView(),
   ];
+
+  Widget _buildMainTabs() {
+    return IndexedStack(index: _currentIndex, children: _pages);
+  }
+
+  Future<void> _onNavigationTap(int index) async {
+    final navigator = _navigatorKey.currentState;
+
+    if (navigator == null) return;
+
+    // Return to the main tabs before switching navigation items.
+    if (navigator.canPop()) {
+      navigator.popUntil((route) => route.isFirst);
+    }
+
+    if (index == 2) {
+      final submitted = await navigator.push<bool>(
+        MaterialPageRoute(
+          settings: const RouteSettings(name: '/add-property'),
+          builder: (_) => const AddPropertyBasicInfoView(),
+        ),
+      );
+
+      if (!mounted) return;
+
+      if (submitted == true) {
+        setState(() {
+          _pages[1] = OwnerPropertiesView(key: UniqueKey());
+          _currentIndex = 1;
+        });
+      }
+
+      return;
+    }
+
+    if (index == _currentIndex) return;
+
+    setState(() {
+      _currentIndex = index;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,31 +85,18 @@ class _MainLayoutState extends State<MainLayout> {
         return favoritesCubit;
       },
       child: Scaffold(
-        body: _pages[_currentIndex],
+        body: Navigator(
+          key: _navigatorKey,
+          onGenerateRoute: (settings) {
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => _buildMainTabs(),
+            );
+          },
+        ),
         bottomNavigationBar: CustomBottomNavBar(
           currentIndex: _currentIndex,
-          onTap: (index) async {
-            if (index == 2) {
-              final submitted = await Navigator.push<bool>(
-                context,
-                MaterialPageRoute(
-                  settings: const RouteSettings(name: '/add-property'),
-                  builder: (context) => const AddPropertyBasicInfoView(),
-                ),
-              );
-              if (mounted && submitted == true) {
-                setState(() {
-                  // Reload even when submission started on the owner's tab.
-                  _pages[1] = OwnerPropertiesView(key: UniqueKey());
-                  _currentIndex = 1;
-                });
-              }
-            } else {
-              setState(() {
-                _currentIndex = index;
-              });
-            }
-          },
+          onTap: _onNavigationTap,
         ),
       ),
     );
