@@ -100,10 +100,10 @@ class _AddNewAppointmentViewState extends State<AddNewAppointmentView> {
                       imageUrl: selectedProperty?.primaryImage,
                       onTap: () async {
                         final property =
-                            await PropertySelectionBottomSheet.show(
-                              context,
-                              properties: properties,
-                            );
+                        await PropertySelectionBottomSheet.show(
+                          context,
+                          properties: properties,
+                        );
 
                         if (property != null) {
                           setState(() {
@@ -133,6 +133,7 @@ class _AddNewAppointmentViewState extends State<AddNewAppointmentView> {
                     SizedBox(height: AppSpacing.s8),
                     Center(
                       child: CalendarWidget(
+                        disablePastDates: true,
                         onDateSelected: (date) {
                           setState(() {
                             selectedDate = date;
@@ -142,6 +143,7 @@ class _AddNewAppointmentViewState extends State<AddNewAppointmentView> {
                     ),
                     SizedBox(height: AppSpacing.s32),
                     TimeSelectionWidget(
+                      selectedDate: selectedDate,
                       onChanged: (time) {
                         selectedTime = time;
                       },
@@ -192,7 +194,7 @@ class _AddNewAppointmentViewState extends State<AddNewAppointmentView> {
                           SizedBox(height: AppSpacing.s32),
                           CustomPrimaryButton(
                             isLoading:
-                                state.inquiryStatus == InquiryStatus.loading ||
+                            state.inquiryStatus == InquiryStatus.loading ||
                                 state.appointmentCreateStatus ==
                                     AppointmentCreateStatus.loading,
                             text: 'تأكيد الموعد',
