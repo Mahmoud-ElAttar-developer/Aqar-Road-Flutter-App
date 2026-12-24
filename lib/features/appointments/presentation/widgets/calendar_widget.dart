@@ -11,11 +11,13 @@ class CalendarWidget extends StatefulWidget {
     super.key,
     this.initialDate,
     this.onDateSelected,
+    this.enabledDates,
     this.disablePastDates = false,
   });
 
   final DateTime? initialDate;
   final ValueChanged<DateTime?>? onDateSelected;
+  final Set<DateTime>? enabledDates;
 
   final bool disablePastDates;
 
@@ -272,33 +274,60 @@ class CalendarWidgetState extends State<CalendarWidget> {
   Widget _buildDayCell(DateTime date) {
     final isSelected = _isSelected(date);
     final isPast = _isPast(date);
+    final hasAppointment =
+        widget.enabledDates?.contains(DateUtils.dateOnly(date)) ?? false;
+    final isEnabled = widget.enabledDates != null ? hasAppointment : !isPast;
 
     return Center(
       child: InkWell(
-        onTap: isPast ? null : () => _selectDate(date),
+        onTap: isEnabled ? () => _selectDate(date) : null,
         borderRadius: BorderRadius.circular(30.r),
-        child: Container(
-          width: 30.w,
-          height: 30.h,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: isSelected ? AppColors.normalGold : Colors.transparent,
-            shape: BoxShape.circle,
-          ),
-          child: Text(
-            '${date.day}',
-            style: TextStyle(
-              fontSize: 12.sp,
-              fontFamily: AppFontFamily.cairoBold,
-              fontWeight: FontWeight.w700,
-              height: 18 / 12,
-              color: isSelected
-                  ? const Color(0xffffffff)
-                  : (isPast
-                        ? AppColors.darkBlueHover.withValues(alpha: 0.3)
-                        : AppColors.darkBlueHover),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 30.w,
+              height: 30.h,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: isSelected
+                    ? AppColors.normalGold
+                    : hasAppointment
+                    ? AppColors.lightGold
+                    : Colors.transparent,
+                shape: BoxShape.circle,
+                border: hasAppointment && !isSelected
+                    ? Border.all(
+                        color: AppColors.normalGold.withValues(alpha: 0.6),
+                        width: 0.7,
+                      )
+                    : null,
+              ),
+              child: Text(
+                '${date.day}',
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  fontFamily: AppFontFamily.cairoBold,
+                  fontWeight: FontWeight.w700,
+                  height: 18 / 12,
+                  color: isSelected
+                      ? const Color(0xffffffff)
+                      : (isPast
+                            ? AppColors.darkBlueHover.withValues(alpha: 0.3)
+                            : AppColors.darkBlueHover),
+                ),
+              ),
             ),
-          ),
+            if (hasAppointment)
+              Container(
+                width: 5.w,
+                height: 5.h,
+                decoration: BoxDecoration(
+                  color: AppColors.darkGold,
+                  shape: BoxShape.circle,
+                ),
+              ),
+          ],
         ),
       ),
     );

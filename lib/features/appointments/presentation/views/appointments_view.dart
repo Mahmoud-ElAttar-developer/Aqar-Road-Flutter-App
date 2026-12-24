@@ -87,6 +87,13 @@ class _AppointmentsViewState extends State<AppointmentsView> {
               }
 
               final appointments = state.appointments;
+              final enabledDates = appointments
+                  .map(
+                    (appointment) => DateUtils.dateOnly(
+                      appointment.scheduledAtUtc.toLocal(),
+                    ),
+                  )
+                  .toSet();
 
               final dateFilteredAppointments = selectedDate == null
                   ? appointments
@@ -218,6 +225,7 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                   Center(
                     child: CalendarWidget(
                       key: calendarKey,
+                      enabledDates: enabledDates,
 
                       onDateSelected: (date) {
                         setState(() {
