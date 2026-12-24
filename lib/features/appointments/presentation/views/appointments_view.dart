@@ -12,8 +12,10 @@ import 'package:real_estate_app/core/widgets/shared_widgets/app_bar_shared/custo
 import 'package:real_estate_app/features/appointments/data/models/appointment_status.dart';
 import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_cubit.dart';
 import 'package:real_estate_app/features/appointments/presentation/view_models/appointment_state.dart';
+
 import 'package:real_estate_app/features/appointments/presentation/views/add_new_appointment_view.dart';
 import 'package:real_estate_app/features/appointments/presentation/views/appointment_details_view.dart';
+
 import 'package:real_estate_app/features/appointments/presentation/widgets/appointment_card.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/appointments_count_widget.dart';
 import 'package:real_estate_app/features/appointments/presentation/widgets/calendar_widget.dart';
@@ -120,6 +122,7 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: AppSpacing.s16),
                     child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
                           child: AppointmentsCountWidget(
@@ -215,6 +218,7 @@ class _AppointmentsViewState extends State<AppointmentsView> {
                   Center(
                     child: CalendarWidget(
                       key: calendarKey,
+
                       onDateSelected: (date) {
                         setState(() {
                           selectedDate = date;
