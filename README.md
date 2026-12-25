@@ -1,33 +1,42 @@
-Aqar Road (عقار رود) — Real Estate Mobile App
+# 🏢 Aqar Road (عقار رود) - Real Estate Mobile Application
 
-A comprehensive Real Estate mobile application built with Flutter using Feature-First Clean Architecture and Cubit / BLoC for state management. Developed collaboratively as part of a cross-functional Agile/Scrum team.
+A comprehensive, full-featured real estate mobile application built with **Flutter** using **Feature-First Clean Architecture** and **Cubit / BLoC**, developed collaboratively as part of an Agile/Scrum team for seamless property discovery, filtering, and management.
 
-Key Features
+## ✨ Key Features
 
-• Authentication & Security: Login, registration, guest browsing mode, secure token storage, and automatic token refresh via Dio Interceptors.
-• Property Discovery & Home: Featured listings, interactive map/location integration, and quick access to property categories.
-• Advanced Search & Filtering: Real-time keyword search with debounce, multi-criteria filtering (property type, price range, city/area, sale/rent purpose), and dynamic sorting.
-• Property Details & Management: Full property specifications, image galleries, add/edit property flows, and user property listings ("My Properties").
-• Favorites & Appointments: Save favorite properties (with auth protection) and book property viewing appointments.
-• Localization & Responsive UI: Full Arabic & English support (l10n) with responsive scaling across screen sizes (flutter_screenutil).
+* **Authentication & Guest Access:** Complete login, registration, and guest browsing flows with secure token storage and automatic token refresh using `Dio` interceptors.
+* **Advanced Search & Multi-Criteria Filtering:** Real-time keyword search with debounce (`Timer`), dynamic property type filtering (`PropertyTypes` API), price range bounds, city/area filtering, and multi-option sorting.
+* **Property Discovery & Interactive Details:** Featured property listings, full property specification views, image galleries, and location integration.
+* **Property Management (CRUD):** Add new property listings, edit existing properties, and manage personal listings via the **My Properties** dashboard.
+* **Favorites & Viewing Appointments:** Save and manage favorite properties (`FavoritesCubit`) and schedule property viewing appointments with calendar integration.
+* **Bilingual & Responsive UI:** Full Arabic and English localization (`flutter_localizations` / `l10n`) paired with responsive screen adaptation (`flutter_screenutil`).
 
-Tech Stack & Architecture
+## 🛠 Tech Stack
 
-• Framework: Flutter & Dart
-• Architecture: Feature-First Clean Architecture (Presentation, Domain, Data layers)
-• State Management: flutter_bloc (Cubit)
-• Networking: dio with custom DioClient and AppInterceptors
-• Dependency Injection: get_it
-• Localization: Flutter intl / l10n (Arabic & English)
+* **Frontend:** Flutter, Dart, `flutter_bloc` (Cubit), `flutter_screenutil`
+* **Architecture & DI:** Feature-First Clean Architecture, `get_it`
+* **Networking & Storage:** `dio`, RESTful API integration, `shared_preferences` / Secure Token Storage
+* **Localization:** Flutter `intl` & `l10n` (Arabic & English)
 
-Getting Started
+## 🚀 Getting Started
 
-1. Clone the repository:bash
-git clone https://github.com/Mahmoud-ElAttar-developer/Aqar-Road-Flutter-App.git
-Use code with caution.
-2. Install dependencies:bash
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com
+cd Aqar-Road-Flutter-App
+```
+
+### 2. Install Dependencies & Run
+
+```bash
 flutter pub get
-Use code with caution.
-3. Run the app:bash
 flutter run
-Use code with caution.
+```
+
+*(Note: Ensure your device has an active internet connection to fetch live property listings and property types from the backend API).*
+
+## 👨‍💻 Author
+
+**Mahmoud ElAttar**  
+[GitHub Profile](https://github.com)
